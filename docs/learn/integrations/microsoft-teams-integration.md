@@ -16,7 +16,7 @@ The Microsoft Teams integration is configured at team level and is available on 
 
 - Automatic Teams notifications when builds are created, reviewed, approved, or rejected.
 - Fine-grained control over notifications using automation conditions.
-- Notifications rendered as adaptive cards, with the build status, project, screenshot counts, commit, branch, and a direct link to the build.
+- Notifications rendered as adaptive cards, with the build status, project, screenshot counts, pull request, commit with its title and author, branch, and a direct link to the build. See [what a notification shows](../review-workflow/automations.md#what-a-notification-shows).
 
 ![Microsoft Teams notification sent by Argos](../../.gitbook/assets/msteams-notification-example.png)
 

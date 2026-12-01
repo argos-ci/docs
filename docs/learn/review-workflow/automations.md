@@ -48,6 +48,19 @@ Conditions are combined with AND. To notify on two unrelated cases — say, fail
 
 If the destination isn't connected yet, the action offers the connection flow.
 
+### What a notification shows
+
+Slack, Microsoft Teams and Discord notifications carry the same details: the build status and a link to the build, the project, the screenshot counts, the pull request when there is one, the commit, the branch, and the commit's author.
+
+The commit is shown by its short SHA, linked to your repository, followed by its title. On a pull request, it is the pull request's head commit, the one that was pushed, rather than the merge commit GitHub Actions checks out.
+
+Argos records the commit's title and author when the build is created:
+
+* The Argos CLI sends them, read from the Git checkout in your CI.
+* Otherwise, when the project has an automation, Argos reads them from GitHub, with or without content access, or from GitLab.
+
+When neither can tell, the notification shows the commit SHA alone.
+
 ### Create an automation
 
 {% stepper %}

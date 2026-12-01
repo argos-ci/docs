@@ -25,7 +25,7 @@ Notifications are driven by [**automations**](../review-workflow/automations.md)
 * A build is auto-approved on main.
 * Only failed or blocking builds.
 
-Notifications include the build status, branch, author, and a direct link to the build.
+Notifications include the build status, the commit with its title and author, the branch, the pull request, and a direct link to the build. See [what a notification shows](../review-workflow/automations.md#what-a-notification-shows).
 
 ![Slack notification sent by Argos](<../../.gitbook/assets/slack notification example 937c6480622562c1b7b2641fd364e254.png>)
 
