@@ -166,6 +166,8 @@ The settings that apply are used as a whole, never merged. Custom detectors set 
 
 In **Project Settings → Diff sensitivity**, a slider picks one of the five presets. Hover a step to see what it reports. Turn on **Custom detectors** to edit the detectors and the anti-aliasing mode, starting from the preset selected on the slider. Only project admins can change this setting.
 
+![The Diff sensitivity settings, with a slider over the five presets and the Custom detectors switch](../../.gitbook/assets/project-diff-sensitivity-settings.png)
+
 The [API](https://argos-ci.com/docs/api-reference) exposes it as the project's `diffConfig`: a preset name or custom detectors, `"standard"` by default. Set it to `null` to restore the default.
 
 Only new builds use new settings. Each diff keeps the settings it was computed with, so builds already compared don't change.
