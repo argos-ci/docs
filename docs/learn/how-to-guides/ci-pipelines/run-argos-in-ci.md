@@ -1,11 +1,12 @@
 ---
 description: >-
-  Run Argos visual tests in GitHub Actions, GitLab CI, CircleCI, Buildkite, or
-  any other CI: working pipeline examples, the CI providers Argos detects
-  automatically, and the environment variables to set everywhere else.
+  Run Argos visual tests in GitHub Actions, GitLab CI, CircleCI, Buildkite,
+  Azure Pipelines, or any other CI: working pipeline examples, the CI providers
+  Argos detects automatically, and the environment variables to set everywhere
+  else.
 ---
 
-# Run Argos in CI (GitHub Actions, GitLab CI, CircleCI, Buildkite)
+# Run Argos in CI (GitHub Actions, GitLab CI, CircleCI, Buildkite, Azure Pipelines)
 
 To run Argos in CI, run your tests as usual with the `ARGOS_TOKEN` environment variable set. The Argos SDK or CLI reads the commit, the branch, and the pull request from your CI provider, uploads the screenshots, and Argos compares them with the [baseline build](../../platform-fundamentals/baseline-build.md). On a CI provider that Argos doesn't detect, set `ARGOS_BRANCH` (and `ARGOS_COMMIT` if needed) yourself.
 
@@ -126,9 +127,56 @@ steps:
 
 Buildkite runs the step on your own agents, so the agent needs Node.js 22 or later. The `secrets` key exposes a [Buildkite secret](https://buildkite.com/docs/pipelines/security/secrets/buildkite-secrets) named `ARGOS_TOKEN` as an environment variable; it requires Buildkite agent 3.106.0 or later. If your step runs inside a container, pass the `BUILDKITE_*` environment variables through so Argos can read them.
 
+### Azure Pipelines
+
+Argos doesn't detect Azure Pipelines, so it falls back to the Git checkout: it finds the commit, but no branch and no pull request. Pass them from the pipeline's predefined variables:
+
+{% code title="azure-pipelines.yml" %}
+```yaml
+trigger:
+  - main
+
+pool:
+  vmImage: ubuntu-latest
+
+steps:
+  - checkout: self
+    persistCredentials: true
+  - task: UseNode@1
+    inputs:
+      version: "22.x"
+  - script: npm ci
+  - script: npx playwright install --with-deps chromium
+  - bash: |
+      if [ "$BUILD_REASON" = "PullRequest" ]; then
+        export ARGOS_BRANCH="${SYSTEM_PULLREQUEST_SOURCEBRANCH#refs/heads/}"
+        export ARGOS_PR_NUMBER="$SYSTEM_PULLREQUEST_PULLREQUESTID"
+        export ARGOS_PR_BASE_BRANCH="${SYSTEM_PULLREQUEST_TARGETBRANCH#refs/heads/}"
+      else
+        export ARGOS_BRANCH="${BUILD_SOURCEBRANCH#refs/heads/}"
+      fi
+      npx playwright test
+    displayName: Run visual tests
+    env:
+      ARGOS_TOKEN: $(ARGOS_TOKEN)
+```
+{% endcode %}
+
+* **`ARGOS_TOKEN`**: add it to the pipeline's **Variables** with **Keep this value secret**. Azure doesn't expose secret variables to scripts, so the `env` key maps it.
+* **`ARGOS_BRANCH`**: Azure checks out a detached `HEAD`, which has no branch name. The script passes the pull request's source branch, or the pushed branch.
+* **`ARGOS_PR_BASE_BRANCH`**: the pull request's target branch. Argos looks for the [baseline](../../platform-fundamentals/baseline-build.md) from the point where your branch forked from it, instead of from the project's default baseline branch.
+* **`ARGOS_PR_NUMBER`**: the ID of the pull request. Argos records it on the build.
+* **`persistCredentials: true`**: keeps the checkout's credentials in the Git config, so Argos can fetch both branches from `origin` to find the baseline. Without it, Argos can't fetch from a private repository: the upload warns "Argos failed to fetch … from origin", and the build may have no baseline.
+
+On Azure Repos, pull request builds come from a build validation [branch policy](https://learn.microsoft.com/en-us/azure/devops/repos/git/branch-policies) on the target branch, not from a `pr` trigger. They check out a merge commit of the pull request into its target branch, and Argos records that commit as the build commit, the merged result you tested. Azure Repos has no Argos integration, so Argos posts no commit status or pull request comment there: review builds in the Argos dashboard. See [Other Git providers](../../integrations/other-git-providers.md#azure-devops).
+
+If your repository is on GitHub, read the number from `SYSTEM_PULLREQUEST_PULLREQUESTNUMBER` instead: the ID of a GitHub pull request isn't its number. The [GitHub integration](../../integrations/github-integration.md) posts its status on the build commit, here the merge commit, unless you set `ARGOS_PR_HEAD_COMMIT` to the pull request's head commit.
+
+To split the tests across [parallel jobs](parallel-testing-sharding.md), also set `ARGOS_PARALLEL_NONCE` to `$(Build.BuildId)`: on Azure Pipelines, Argos can't derive the nonce from the run.
+
 ### Any other CI
 
-On a CI provider that isn't in the table above, such as Jenkins, Azure Pipelines, or Bitbucket Pipelines, Argos reads the commit and the branch from the Git checkout. Many CI systems check out a detached `HEAD`, which has no branch name, so set `ARGOS_BRANCH` from your CI's branch variable. Outside a Git checkout, set both `ARGOS_BRANCH` and `ARGOS_COMMIT`; without them, the upload fails with "Argos requires a branch and a commit to be set".
+On a CI provider that isn't in the table above, such as Jenkins or Bitbucket Pipelines, Argos reads the commit and the branch from the Git checkout. Many CI systems check out a detached `HEAD`, which has no branch name, so set `ARGOS_BRANCH` from your CI's branch variable, as the [Azure Pipelines](#azure-pipelines) example does. Outside a Git checkout, set both `ARGOS_BRANCH` and `ARGOS_COMMIT`; without them, the upload fails with "Argos requires a branch and a commit to be set".
 
 | Environment variable                                                  | Description                                                                                                                 |
 | --------------------------------------------------------------------- | --------------------------------------------------------------------------------------------------------------------------- |
@@ -137,6 +185,7 @@ On a CI provider that isn't in the table above, such as Jenkins, Azure Pipelines
 | `ARGOS_BRANCH`                                                        | Branch of the build.                                                                                                        |
 | `ARGOS_COMMIT`                                                        | Commit of the build, as a full 40-character SHA.                                                                            |
 | `ARGOS_PR_NUMBER`                                                     | Number of the pull request associated with the build.                                                                       |
+| `ARGOS_PR_HEAD_COMMIT`                                                | Head commit of the pull request, when the build commit is a merge commit. Argos posts its status there.                    |
 | `ARGOS_PR_BASE_BRANCH`                                                | Base branch of the pull request.                                                                                            |
 | `ARGOS_BUILD_NAME`                                                    | Name of the build, to run [several builds per commit](monorepos-setup.md).                                                  |
 | `ARGOS_PARALLEL`, `ARGOS_PARALLEL_TOTAL`, `ARGOS_PARALLEL_INDEX`, `ARGOS_PARALLEL_NONCE` | Collect the uploads of [parallel jobs](parallel-testing-sharding.md) into one build.                     |

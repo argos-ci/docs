@@ -147,14 +147,16 @@ Snapshots are written to the same `./snapshots` folder as screenshots and upload
 
 ### Tests Sharding
 
-Argos integrates with [Vitest sharding](https://vitest.dev/guide/improving-performance#sharding) (`vitest --shard=<index>/<count>`). When a shard is detected, [Argos Sharding/Parallel mode](../learn/how-to-guides/ci-pipelines/parallel-testing-sharding.md) is configured automatically — you only need to set the `ARGOS_PARALLEL_NONCE` environment variable to a value shared across the shards.
+Argos integrates with [Vitest sharding](https://vitest.dev/guide/improving-performance#sharding) (`vitest --shard=<index>/<count>`). When the reporter detects a shard, it turns on [parallel mode](../learn/how-to-guides/ci-pipelines/parallel-testing-sharding.md), and the shards upload into a single Argos build:
 
 ```bash
 # Each machine runs a shard; they upload into a single Argos build.
-ARGOS_PARALLEL_NONCE=$CI_RUN_ID vitest run --shard=1/4
-ARGOS_PARALLEL_NONCE=$CI_RUN_ID vitest run --shard=2/4
+vitest run --shard=1/4
+vitest run --shard=2/4
 # …
 ```
+
+The shards join the same build through a nonce. On most [CI providers Argos detects](../learn/how-to-guides/ci-pipelines/run-argos-in-ci.md#ci-providers-detected-automatically), Argos derives it from the CI run, such as `CIRCLE_WORKFLOW_ID` on CircleCI or `CI_PIPELINE_ID` on GitLab CI, so `--shard` is all you add. Otherwise, set `ARGOS_PARALLEL_NONCE` to a value the shards share, such as the pipeline run ID. Without a nonce, the upload fails with "Vitest shard mode detected. Please specify the ARGOS_PARALLEL_NONCE environment variable."
 
 The parallel `total` and `index` default to the shard's `count` and `index`, and can be overridden with `ARGOS_PARALLEL_TOTAL` and `ARGOS_PARALLEL_INDEX` if needed.
 
