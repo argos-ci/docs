@@ -190,7 +190,7 @@ The body is a JSON object:
 `data` always contains the `project` the event happened in: its `id`, `name`, `url` in Argos, and the `account` that owns it (`id` and `slug`). It also contains:
 
 * `build` for `build.completed` and `build.reviewed`: the build, in the same shape as a build returned by the [REST API](https://argos-ci.com/docs/api-reference), with its `status`, `conclusion`, screenshot `stats`, `head` and `base` commits, and `url`.
-* `review` for `build.reviewed`: the review, with its `state` (`approved`, `rejected` or `commented`), the `user` who submitted it, and the coding `agent` that submitted it on their behalf, if any.
+* `review` for `build.reviewed`: the review, with its `state` (`approved`, `rejected` or `commented`), the `user` who submitted it, and the coding `agent` that submitted it on their behalf, if any. See [Agent attribution](https://argos-ci.com/docs/api-reference/agent-attribution) for how `agent` is filled.
 * `deployment` for `deployment.created` and `deployment.ready`: the deployment, with its `status`, `environment`, `branch`, `commitSha` and `url`.
 
 `data` describes the objects as they were when the event happened: a `build.completed` event delivered after a retry still shows the build before anyone reviewed it.

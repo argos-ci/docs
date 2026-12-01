@@ -72,6 +72,8 @@ Two read-only commands are the exception: `project contributor list` and `review
 
 `baseline download` is the opposite exception: it only accepts a project token, and reads that token's project. It looks the baseline up the way an upload does, so the token needs both **Read projects** and **Upload builds**: use **Standard**, or pick both under **Advanced**.
 
+Tell the two apart by their prefix: a project token starts with `argos_`, a personal access token with `arp_`. Both are 40 characters long. See [Authentication](https://argos-ci.com/docs/api-reference/authentication) in the API reference for every kind of token and the endpoints each one reaches.
+
 To create a personal access token manually, go to your personal account settings, open **Tokens**, then select **Generate new token**.
 
 ![Personal settings tokens page](<../.gitbook/assets/personal settings tokens d3d1a5de5368576c1caf5660d0041e07.png>)
@@ -340,6 +342,8 @@ argos test comment create <testId> --project team/project --body "Flaky since th
 ```
 
 Run `argos comment --help` or `argos test comment --help` for each subcommand's arguments.
+
+When a coding agent runs these commands, the CLI says so in its `User-Agent`, and Argos records the agent on the comments and reviews it creates, in their `agent` field, with an agent badge in the app. The CLI detects the agent from its environment: `AI_AGENT` if it is set, otherwise the variables agents such as Claude Code set themselves. Set `AI_AGENT` to name an agent the CLI doesn't detect. See [Agent attribution](https://argos-ci.com/docs/api-reference/agent-attribution) for how the field is filled.
 
 `review reviewer` handles the review requests standing on a build. Requesting someone notifies them; requesting someone already requested is a no-op, and users without access to the project are ignored:
 

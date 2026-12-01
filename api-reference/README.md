@@ -31,19 +31,28 @@ The Argos API authenticates requests with a **bearer token**. Add an `Authorizat
 Authorization: Bearer <your-token>
 ```
 
-In most cases this is a **project token**. Create one in your project's **Settings → Authentication** on [argos-ci.com](https://app.argos-ci.com), or in **Team Settings → Tokens** for a token linked to several projects. Argos shows it only once: copy it when you create it. A project token only reaches the projects it is linked to, and only the endpoints its permissions cover, so it's safe to use in your CI environment. See [Project tokens](https://argos-ci.com/docs/learn/account-and-access/project-tokens) for permissions, expiration, and rotation.
+Argos issues four kinds of token, which you can tell apart by their prefix:
+
+| Credential                | Format                        | Used by                                      |
+| ------------------------- | ----------------------------- | -------------------------------------------- |
+| Project token             | `argos_` + 34 characters (40) | CI uploads                                   |
+| Personal access token     | `arp_` + 36 characters (40)   | User actions, the CLI                        |
+| OAuth access token        | `argos_oat_…`                 | The CLI after `argos login`, and MCP clients |
+| Short-lived project token | `argos_tmp_…`                 | GitHub Actions OIDC and tokenless uploads    |
+
+A **project token** acts as a project: it uploads builds and deployments, and reads project data. Create one in your project's **Settings → Authentication** on [argos-ci.com](https://app.argos-ci.com), or in **Team Settings → Tokens** for a token linked to several projects. Argos shows it only once: copy it when you create it. A project token only reaches the projects it is linked to, and only the endpoints its permissions cover, so it's safe to use in your CI environment. See [Project tokens](https://argos-ci.com/docs/learn/account-and-access/project-tokens) for permissions, expiration, and rotation.
 
 {% hint style="warning" %}
 Your token can create and update builds in your project, depending on its permissions. Keep it secret: store it as a CI secret or environment variable, and never commit it to version control or expose it in client-side code.
 {% endhint %}
 
-Some endpoints act on behalf of a user rather than a project — for example, submitting a review, posting a comment, or resolving a thread. These require a **personal access token**, which is attributed to your Argos user and checked against your project permissions. You can create one in your personal settings on [argos-ci.com](https://argos-ci.com).
+A **personal access token** acts as you: Argos checks each request against your permissions and records you as the author. Endpoints that act on behalf of a user, such as submitting a review, posting a comment, or resolving a thread, require one, or an OAuth access token. Create one in your personal account's **Settings → Tokens**.
 
-Requests without a valid token return a [`401 Unauthorized`](errors.md) response.
+Each endpoint only accepts some kinds of token: uploads take a project token only, user actions a personal access token or an OAuth access token, and reading builds, tests and media any of them. A token of a kind the endpoint doesn't accept gets a [`401 Unauthorized`](errors.md) response, such as "This endpoint requires a project token". See [Authentication](authentication.md) for how to create each token, which endpoints accept it, and what each authentication error means.
 
 ## Making a request
 
-Here's a complete example that fetches the project associated with your token:
+Here's a complete example that fetches the project your project token is linked to:
 
 {% tabs %}
 {% tab title="cURL" %}
@@ -65,6 +74,8 @@ const project = await response.json();
 ```
 {% endtab %}
 {% endtabs %}
+
+`GET /project` only takes a project token. With a personal access token, fetch the project by its owner and name instead: `GET /projects/{owner}/{project}`.
 
 ## Response codes
 
@@ -108,6 +119,10 @@ https://api.argos-ci.com/v2/openapi.yaml
   </thead>
   <tbody>
     <tr>
+      <td><strong>Authentication</strong> — pick the right token for each endpoint.</td>
+      <td><a href="authentication.md">Authentication</a></td>
+    </tr>
+    <tr>
       <td><strong>Pagination</strong> — page through large lists of results.</td>
       <td><a href="pagination.md">Pagination</a></td>
     </tr>
@@ -118,6 +133,10 @@ https://api.argos-ci.com/v2/openapi.yaml
     <tr>
       <td><strong>Errors</strong> — handle error responses gracefully.</td>
       <td><a href="errors.md">Errors</a></td>
+    </tr>
+    <tr>
+      <td><strong>Agent attribution</strong> — see which coding agent posted a comment or review.</td>
+      <td><a href="agent-attribution.md">Agent attribution</a></td>
     </tr>
   </tbody>
 </table>
