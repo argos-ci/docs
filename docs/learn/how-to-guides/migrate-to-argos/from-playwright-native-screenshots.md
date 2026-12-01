@@ -30,7 +30,7 @@ With native snapshots, a visual difference **fails the test**. With Argos, `argo
 | `expect(locator).toHaveScreenshot()`               | `argosScreenshot(page, "name", { element: locator })`                   |
 | Committed `*-snapshots/` PNG folders               | Cloud baselines from [Git history](../../platform-fundamentals/baseline-build.md) |
 | `--update-snapshots`                               | Approve in the [Argos review UI](../../review-workflow/review-a-build.md) |
-| `maxDiffPixels` / `threshold`                      | [Diff algorithm](../../platform-fundamentals/how-argos-detects-visual-differences.md) |
+| `maxDiffPixels` / `threshold`                      | The `diff` option of `argosScreenshot`, see [diff settings](../../platform-fundamentals/how-argos-detects-visual-differences.md#diff-settings) |
 | Diff fails the test                                | Diff becomes a PR check to review + approve                              |
 
 ## Migrate the project
@@ -188,7 +188,17 @@ Open the build in Argos and approve it in the [review UI](../../review-workflow/
 
 <summary>What about <code>maxDiffPixels</code> and <code>threshold</code>?</summary>
 
-Argos applies its own [diff algorithm](../../platform-fundamentals/how-argos-detects-visual-differences.md) with tolerance for anti-aliasing and sub-pixel noise, so you rarely need per-assertion tuning. If a specific screenshot needs a different sensitivity, pass the [`threshold` option](../../platform-fundamentals/how-argos-detects-visual-differences.md#sensitivity-threshold) to `argosScreenshot` (between 0 and 1).
+Argos applies its own [diff settings](../../platform-fundamentals/how-argos-detects-visual-differences.md#diff-settings) with tolerance for anti-aliasing and sub-pixel noise, so you rarely need per-assertion tuning. When a screenshot does, pass a [preset](../../platform-fundamentals/how-argos-detects-visual-differences.md#presets) such as `"sensitive"`, or map Playwright's options to a [custom detector](../../platform-fundamentals/how-argos-detects-visual-differences.md#custom-detectors) in the `diff` option of `argosScreenshot`:
+
+* `threshold` is `colorThreshold`: both measure color differences the same way, from 0 to 1.
+* `maxDiffPixels` and `maxDiffPixelRatio` are the pixels allowed to differ, while `minDiffArea` is the area that gets reported. Add one pixel: `maxDiffPixels: 100` becomes `"101px"`, and `maxDiffPixelRatio: 0.01` becomes `"1%"`.
+
+```js
+// Before: await expect(page).toHaveScreenshot({ threshold: 0.2, maxDiffPixels: 100 });
+await argosScreenshot(page, "home", {
+  diff: { detectors: [{ colorThreshold: 0.2, minDiffArea: "101px" }] },
+});
+```
 
 </details>
 

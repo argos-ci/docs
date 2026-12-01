@@ -32,7 +32,7 @@ On April 22, 2026, the Lost Pixel team [announced](https://lost-pixel.com/blog/l
 | `failOnDifference`                                  | The Argos commit status on your pull request                                                                  |
 | `breakpoints`                                       | The `viewports` option — see [Responsive viewports](../visual-coverage/responsive-viewports.md)               |
 | `mask`                                              | [`data-visual-test` helpers](../../reliability-and-flakiness/flaky-tests/argos-helpers.md), or Playwright's `mask` screenshot option |
-| `threshold`                                         | The `threshold` option of `argosScreenshot` (a sensitivity between 0 and 1)                                   |
+| `threshold`                                         | The `diff` option of `argosScreenshot`, see [diff settings](../../platform-fundamentals/how-argos-detects-visual-differences.md#diff-settings)                                |
 | `waitBeforeScreenshot` / `waitForSelector`          | Argos [stabilization](../../reliability-and-flakiness/flaky-tests/README.md), plus Playwright waits before `argosScreenshot` |
 | `lost-pixel/lost-pixel` GitHub Action               | Your test command in CI, with `ARGOS_TOKEN` set                                                               |
 
@@ -235,7 +235,15 @@ Add a [`data-visual-test` helper](../../reliability-and-flakiness/flaky-tests/ar
 
 <summary>Threshold (<code>threshold</code>)</summary>
 
-Lost Pixel's `threshold` is the share or number of pixels allowed to differ. Argos's `threshold` option is different: it sets the sensitivity of the [diff algorithm](../../platform-fundamentals/how-argos-detects-visual-differences.md), between 0 and 1, and defaults to 0.5. Start without it, and only raise it for a screenshot that needs it.
+Lost Pixel's `threshold` is how much of the image may differ: a share of the image below 1, or a number of pixels from 1. In Argos, that is the `minDiffArea` of a [custom detector](../../platform-fundamentals/how-argos-detects-visual-differences.md#custom-detectors), passed with the `diff` option: `threshold: 0.01` maps to `"1%"`, and `threshold: 100` to `"100px"`. Keep the `colorThreshold` of the default `standard` preset:
+
+```js
+await argosScreenshot(page, "dashboard", {
+  diff: { detectors: [{ colorThreshold: 0.15, minDiffArea: "1%" }] },
+});
+```
+
+Start without it: the default [`standard` preset](../../platform-fundamentals/how-argos-detects-visual-differences.md#presets) already ignores anti-aliasing and isolated noise. Only set `diff` for a screenshot that needs it.
 
 </details>
 

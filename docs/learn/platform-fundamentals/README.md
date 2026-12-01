@@ -33,7 +33,7 @@ When a build concludes with **Changes detected**, your team [reviews it](../revi
 
 ### Go deeper
 
-* [How Argos detects visual differences](how-argos-detects-visual-differences.md) – The deterministic diff algorithm behind comparisons
+* [How Argos detects visual differences](how-argos-detects-visual-differences.md) – The deterministic diff algorithm behind comparisons, and the diff settings that tune it
 * [Baseline build](baseline-build.md) – How Argos chooses the build to compare against
 * [Build modes](build-modes.md) – CI mode and Monitoring mode, and when to use each
 

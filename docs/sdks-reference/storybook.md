@@ -128,9 +128,31 @@ export default preview;
 * **`fitToContent.padding`**: Sets padding around the content in pixels (default: `16`).
 * **`fitToContent.zoom`**: Specifies the zoom level (default: `2`).
 
+### Diff settings
+
+By default, stories are compared with the project's [diff settings](../learn/platform-fundamentals/how-argos-detects-visual-differences.md#diff-settings). Set `parameters.argos.diff` to compare a story differently, with a preset name such as `"relaxed"` or custom detectors:
+
+`src/components/RevenueChart/RevenueChart.stories.js`
+
+```ts
+import { RevenueChart } from "./RevenueChart";
+
+export default {
+  title: "Charts/RevenueChart",
+  component: RevenueChart,
+  parameters: {
+    argos: {
+      diff: "relaxed",
+    },
+  },
+};
+```
+
+Set it in `.storybook/preview.js` to apply it to every story. A story's `diff` wins over the `diff` option of the plugin. `diff` replaces the `threshold` option, see [Migrate from threshold](../learn/platform-fundamentals/how-argos-detects-visual-differences.md#migrate-from-threshold).
+
 ### Choose which stories are captured
 
-With the Vitest addon, Argos takes a screenshot after each story test that `@storybook/addon-vitest` runs. A story that doesn't run as a test is not captured. Argos has no parameter of its own to skip a story: `parameters.argos` only reads `modes` and `fitToContent`, and Chromatic's `disableSnapshot` is not supported. Use Storybook's test filters instead.
+With the Vitest addon, Argos takes a screenshot after each story test that `@storybook/addon-vitest` runs. A story that doesn't run as a test is not captured. Argos has no parameter of its own to skip a story: `parameters.argos` only reads `modes`, `fitToContent` and `diff`, and Chromatic's `disableSnapshot` is not supported. Use Storybook's test filters instead.
 
 #### Exclude stories with tags
 
