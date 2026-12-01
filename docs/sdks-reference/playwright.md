@@ -121,6 +121,27 @@ export default defineConfig({
 ```
 {% endcode %}
 
+### Automatic artifacts
+
+Besides your `argosScreenshot` screenshots, the reporter uploads what Playwright records for each attempt of a test, retries included, according to its [`screenshot`](https://playwright.dev/docs/api/class-testoptions#test-options-screenshot) and [`trace`](https://playwright.dev/docs/api/class-testoptions#test-options-trace) options:
+
+| Artifact           | Uploaded                                           | Turn it off         |
+| ------------------ | -------------------------------------------------- | ------------------- |
+| Failure screenshot | For every failed attempt                           | `screenshot: "off"` |
+| Trace              | With the snapshots of the attempt that recorded it | `trace: "off"`      |
+| Video              | Never                                              | —                   |
+
+* **Failure screenshots** are named after the test's title path, followed by ` #N` from the second attempt and by ` (failed)`: `chromium checkout.spec.ts pays (failed)`, then `chromium checkout.spec.ts pays #2 (failed)`. Argos never compares them with a baseline. A failure of the last retry is listed under **Framework test failures**, failures of earlier attempts under **Framework retried failures**.
+* **A trace** goes with every snapshot of its attempt: the `argosScreenshot` screenshots and the failure screenshot. With `trace: "on-first-retry"`, only attempt #2 records a trace.
+* **An `argosScreenshot` taken in several attempts** keeps its name, so Argos receives the one from the last attempt that took it.
+* **`screenshot: "on"`** also records a screenshot of every passing test. The reporter uploads it without ` (failed)`, and Argos compares it with a baseline like your own screenshots. Use `"only-on-failure"` to keep failures only.
+
+The reporter has no option of its own for these artifacts: turning them off in Playwright keeps your `argosScreenshot` screenshots, while `uploadToArgos: false` stops the whole upload.
+
+#### Open a trace
+
+In a build, a snapshot with a trace shows a **Trace** link in the **Metadata** panel of the right sidebar. It opens the trace in the hosted [Playwright Trace Viewer](https://trace.playwright.dev), so you don't download it or run `npx playwright show-trace`. When the snapshot has no trace of its own, the link can open the trace of another attempt and says so, for example **Trace from retry #2**.
+
 ### Tests Sharding
 
 Argos integrates with [Playwright test sharding](https://playwright.dev/docs/test-sharding), enabling efficient test distribution without the need for manual configuration. [Argos Sharding/Parallel mode](../learn/how-to-guides/ci-pipelines/parallel-testing-sharding.md) is automatically configured for you.
@@ -501,13 +522,15 @@ Returns the Content-Security-Policy script hash used by Argos (ex: `'sha256-xaC9
 
 #### Playwright reporter
 
-The Argos reporter offers extensive configuration options. Specifically, all [upload parameters](https://js-sdk-reference.argos-ci.com/interfaces/UploadParameters.html) are available for customizing the reporter.
+The Argos reporter accepts every [upload parameter](https://js-sdk-reference.argos-ci.com/interfaces/UploadParameters.html), such as `subset`, `parallel`, `mode`, `diff` or `referenceBranch`, except `files`, `root` and `metadata`, which it sets itself.
 
 The reporter also has its own options:
 
 * `uploadToArgos`: Upload the screenshots to Argos at the end of the run. Defaults to `true`.
 * `ignoreUploadFailures`: When `true`, an upload error is logged and doesn't fail the test run. Defaults to `false`: a failed upload marks the run as failed.
 * `buildName`: Name of the Argos build, or a dynamic name to [create multiple builds](#create-multiple-argos-builds-from-a-single-suite-of-tests).
+
+To stop uploading failure screenshots or traces, use Playwright's options, see [Automatic artifacts](#automatic-artifacts).
 
 The `createArgosReporterOptions` ensures that your options are correctly typed.
 
