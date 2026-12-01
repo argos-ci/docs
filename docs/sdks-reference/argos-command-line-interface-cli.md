@@ -89,7 +89,7 @@ Run `argos <command> --help` for a command's exact arguments, flags, and default
 | `upload <directory>`                       | Upload snapshots from a directory and create a build.               |
 | `finalize`                                 | Close a parallel build once every shard has uploaded.               |
 | `skip`                                     | Create a skipped build so a required check still reports success.   |
-| `deploy <directory>`                       | Deploy a static build (Storybook or any static site).               |
+| `deploy [directory]`                       | Deploy a static build, or link a deployment hosted elsewhere.       |
 | `build list`                               | List a project's builds, most recent first.                         |
 | `build get <buildReference>`               | Fetch a build's status, branch, commit, stats, and URL.             |
 | `build snapshots <buildReference>`         | Fetch a build's snapshot diffs, with flakiness data on each.        |
@@ -139,7 +139,7 @@ Run `argos <command> --help` for a command's exact arguments, flags, and default
 argos upload ./screenshots
 ```
 
-By default it uploads `**/*.{png,jpg,jpeg}`; narrow or widen that with `--files` and `--ignore`. Several flags map onto concepts documented elsewhere:
+By default it uploads `**/*.{png,jpg,jpeg}`; narrow or widen that with `--files` and `--ignore` (see [Choose the files to upload](#choose-the-files-to-upload)). Several flags map onto concepts documented elsewhere:
 
 - `--mode` switches between [build modes](../learn/platform-fundamentals/build-modes.md) (`ci` by default, or `monitoring`).
 - `--parallel`, `--parallel-total`, `--parallel-index` and `--parallel-nonce` drive [parallel testing](../learn/how-to-guides/ci-pipelines/parallel-testing-sharding.md).
@@ -149,6 +149,24 @@ By default it uploads `**/*.{png,jpg,jpeg}`; narrow or widen that with `--files`
 - `--diff` (or `ARGOS_DIFF`) sets the [diff settings](../learn/platform-fundamentals/how-argos-detects-visual-differences.md#diff-settings) of every screenshot that doesn't set its own, as a preset name such as `--diff sensitive` or custom detectors as JSON, such as `ARGOS_DIFF='{"detectors":[{"colorThreshold":0.1,"minDiffArea":"10px"}]}'`. An invalid value fails before the upload starts. It wins over the project's **Diff sensitivity** setting, and replaces `--threshold` and `ARGOS_THRESHOLD`.
 
 Most of these also read an `ARGOS_*` environment variable, which is usually how you set them in CI.
+
+For example, this GitHub Actions step uploads the PNG screenshots your tests already saved in `./screenshots` as the `e2e` build. It takes the baseline from `main`, compares with the `sensitive` diff preset, and leaves out diff images and temporary files:
+
+{% code title=".github/workflows/argos.yml" %}
+```yaml
+- name: Upload screenshots to Argos
+  run: >-
+    npm exec -- argos upload ./screenshots
+    --build-name e2e
+    --reference-branch main
+    --diff sensitive
+    --ignore "**/*-diff.png" "**/tmp/**"
+  env:
+    ARGOS_TOKEN: ${{ secrets.ARGOS_TOKEN }}
+```
+{% endcode %}
+
+See [Visual testing with any test framework](../quickstart/any-test-framework.md) for the complete workflow.
 
 **`finalize`** closes a [parallel build](../learn/how-to-guides/ci-pipelines/parallel-testing-sharding.md) running in finalize mode (`ARGOS_PARALLEL_TOTAL=-1`). Run it once every upload has completed — Argos then aggregates the shards and starts the comparison:
 
@@ -170,15 +188,44 @@ Here `--build-name` only names the skipped build. It doesn't limit which builds 
 
 **`skip`** creates that same [skipped build](../learn/how-to-guides/ci-pipelines/skipping-a-build.md) directly: no screenshots, no comparison, an immediately successful status. It keeps a required Argos check green on commits where you intentionally don't run visual tests. Use `--build-name` to match the check you want to satisfy.
 
+#### Choose the files to upload
+
+`-f, --files` and `-i, --ignore` each take one or more [fast-glob](https://github.com/mrmlnc/fast-glob#pattern-syntax) patterns. `--files` selects the files to upload, `**/*.{png,jpg,jpeg}` by default, and `--ignore` leaves some of them out. Quote each pattern so that your shell passes it to the CLI instead of expanding it.
+
+Both flags read every argument that follows them, up to the next flag, so put the directory first:
+
+```bash
+argos upload ./screenshots --ignore "**/*-diff.png" "**/tmp/**"
+```
+
+Written as `argos upload --ignore "**/*-diff.png" ./screenshots`, the command reads `./screenshots` as a second pattern, and fails with "missing required argument 'directory'".
+
+Patterns match paths relative to the upload directory. To leave out `./screenshots/drafts/home.png`, ignore `drafts/**` or `**/drafts/**`, not `./screenshots/drafts/**`.
+
+You don't need to match the files Argos attaches to a screenshot. When an uploaded image has a [metadata file](screenshot-metadata.md) (`<image>.argos.json`) or a Playwright trace (`<image>.pw-trace.zip`) next to it, the CLI attaches them whatever `--files` and `--ignore` say.
+
+#### Compare non-image files
+
+Use `-f` or `--files` to upload text-based artifacts such as JSON, YAML, XML, HTML, Markdown, CSS, or JavaScript files. See [Compare non-image files](../learn/how-to-guides/visual-coverage/compare-non-image-files.md) for examples and the full list of supported content types.
+
 #### Snapshot size limit
 
 Each snapshot uploaded to Argos is limited to **50 MB**. This applies to every artifact type — a screenshot, a [non-image snapshot](#compare-non-image-files), or a [Playwright trace](playwright.md). Files larger than 50 MB are skipped and won't appear in your build.
 
 A build is also limited to **5,000 screenshots**. Beyond that, the upload is rejected with an error — use [parallel mode](../learn/how-to-guides/ci-pipelines/parallel-testing-sharding.md) to split a larger test suite across several uploads.
 
-#### Compare non-image files
+#### Retries and failed uploads
 
-Use `-f` or `--files` to upload text-based artifacts such as JSON, YAML, XML, HTML, Markdown, CSS, or JavaScript files. See [Compare non-image files](../learn/how-to-guides/visual-coverage/compare-non-image-files.md) for examples and the full list of supported content types.
+The CLI retries its requests to the Argos API, but not the files it uploads:
+
+- **API requests** time out after 30 seconds. A request that times out, fails on the network, or gets a `5xx` response is retried up to 3 times, with a growing delay. A `429 Too Many Requests` response is retried separately, up to 5 times, after the `Retry-After` delay it carries, capped at one minute. See [Rate limits](https://argos-ci.com/docs/api-reference/rate-limits).
+- **Files**, such as screenshots, Playwright traces, and the files of a [deployment](#deploying-a-static-build), go straight to storage, 10 at a time. Each one has 30 seconds to upload and isn't retried: a single failed file fails the command.
+
+`TypeError: fetch failed` is a network error: the connection between the runner and Argos, or its storage, broke. Rerun the job. Argos doesn't ask again for files that an earlier build already stored, so a rerun usually uploads only the screenshots that changed. If the error comes back on every run, it isn't transient: check the runner's proxy, firewall, and DNS settings, and run the upload with `DEBUG=@argos-ci/core` to see which request fails.
+
+A large suite is more robust in [parallel mode](../learn/how-to-guides/ci-pipelines/parallel-testing-sharding.md): each job uploads its own shard, so a network error fails a single job. Its FAQ explains what happens when you rerun one.
+
+To keep the pipeline green when Argos can't be reached, add `--ignore-upload-failures`, or set `ARGOS_IGNORE_UPLOAD_FAILURES=true`: `upload` logs the error and exits with `0`. The commit then has no complete build, so a required Argos check doesn't pass until an upload succeeds.
 
 #### Specify the project
 
@@ -224,7 +271,13 @@ argos deploy ./storybook-static
 
 By default this creates a **preview** deployment. Add `--prod` to force a **production** one regardless of the branch. If the branch matches the project's production branch pattern, it is created as production even without the flag — see [Environments](../learn/deployments/environments.md) for the full rules.
 
-`deploy` uses the same [authentication](#authentication) as `upload`.
+To [link a deployment hosted elsewhere](../learn/deployments/report-external-deployments.md), such as a Vercel or Netlify preview, pass its URL instead of a directory:
+
+```bash
+argos deploy --url https://my-app-git-feature.vercel.app
+```
+
+`deploy` uses the same [authentication](#authentication) as `upload`. To deploy from a Node.js script, use [`deploy()`](node.js-sdk.md#deploying-a-static-build) from `@argos-ci/core`.
 
 ### Inspecting builds and tests
 
@@ -245,7 +298,7 @@ argos build get https://app.argos-ci.com/team/project/builds/72652
 argos build snapshots 72652 --project team/project --needs-review --json
 ```
 
-`build get` returns the build's status, branch, commit, stats, and URL. `build snapshots` returns its diffs — each with a status, score, diff mask URL, baseline file, current file, and the metadata your SDK provided. Add `--needs-review` to get only the diffs awaiting a decision.
+`build get` returns the build's status, branch, commit, stats, and URL. `build snapshots` returns its diffs — each with a status, score, diff mask URL, baseline file, current file, and the metadata your SDK provided. Add `--needs-review` to get only the diffs awaiting a decision. See [JSON output and exit codes](#json-output-and-exit-codes) for the schemas of their `--json` output.
 
 When a diff belongs to a tracked test it also carries that test's [flakiness metrics](../learn/reliability-and-flakiness/flaky-test-detection.md) under `test.metrics`, and — when the diff is a change — its ignore state and occurrence count under `change`. `--metrics-period` sets the window those are computed over (`24h`, `3d`, `7d`, `30d`, `90d`; defaults to `7d`).
 
@@ -524,6 +577,29 @@ Every `webhook` command needs a [personal access token](#project-tokens-and-pers
 ```bash
 argos project deployments --project team/project --limit 500 --json
 ```
+
+### JSON output and exit codes
+
+With `--json`, a command prints the objects the API returned, as is, as indented JSON on standard output. The [API reference](https://argos-ci.com/docs/api-reference) documents every field:
+
+| Command           | Prints                     | Schema                                                                                                                                                 |
+| ----------------- | -------------------------- | ------------------------------------------------------------------------------------------------------------------------------------------------------ |
+| `build get`       | A build                    | [Get a build](https://argos-ci.com/docs/api-reference/reference/visual-testing/builds#get-projects-owner-project-builds-buildnumber)                   |
+| `build list`      | An array of builds         | [List a project's builds](https://argos-ci.com/docs/api-reference/reference/visual-testing/builds#get-projects-owner-project-builds)                   |
+| `build snapshots` | An array of snapshot diffs | [List a build's screenshot diffs](https://argos-ci.com/docs/api-reference/reference/visual-testing/builds#get-projects-owner-project-builds-buildnumber-diffs) |
+
+`build list` and the other list commands print the results of every page they fetch, up to `--limit` (see [Paginated lists](#paginated-lists)), as a single array without the API's `pageInfo`. `build snapshots` prints every diff of the build. `build download`, `baseline download`, and `docs search` print their own shape, described in their sections. `upload` and `deploy` take no `--json`: they print the URL of the build or deployment.
+
+Pipe the output to a tool such as `jq` to read a field:
+
+```bash
+argos build get 72652 --project team/project --json | jq -r '.status'
+```
+
+Every command exits with `0` when it succeeds and `1` when anything fails: an invalid flag or argument, a missing or rejected token, an API error, or a network error. Error messages go to standard error, so standard output only holds the result. Two cases are worth knowing in a script:
+
+- While Argos is still processing a build, `build snapshots --json` exits with `1` and "Build #\<number> is still processing". Without `--json`, it prints the same message and exits with `0`. Wait until `build get` no longer reports a `pending` or `progress` `status`, then try again.
+- `upload --ignore-upload-failures` exits with `0` even when the upload fails. See [Retries and failed uploads](#retries-and-failed-uploads).
 
 ### Managing your session
 
