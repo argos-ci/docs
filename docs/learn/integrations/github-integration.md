@@ -184,13 +184,13 @@ You don't need to be an owner of the GitHub organization to connect a repository
 
 * **Import a repository as a new project**: an [owner](../account-and-access/team-members-and-roles.md#owner-role) of the Argos team, since only owners create projects.
 * **Link a repository to an existing project**, in the project's **Settings → Connected Git Repository**: a [project administrator](../account-and-access/team-members-and-roles.md#project-administrator).
-* **Install the Argos GitHub App, or add a repository to it**: an owner of the GitHub organization.
+* **Install the Argos GitHub App, or add a repository to it**: this happens on GitHub. An owner of the organization can do both, and an admin of a repository can add that repository to an existing installation. See [GitHub's documentation](https://docs.github.com/en/apps/using-github-apps/reviewing-and-modifying-installed-github-apps).
 
 To import or link a repository, your Argos account must also be connected to a GitHub account that can access the repository; Argos asks you to sign in with GitHub if it isn't. Argos only lists the organizations and repositories that this GitHub account can access.
 
-If the repository isn't in the list, check that your GitHub account can access it. If it can, the app doesn't cover the repository yet: **Manage repositories**, at the bottom of the list, opens the app's settings on GitHub, where an owner of the organization [adds it](#update-the-repositories-shared-with-argos).
+If the repository isn't in the list, check that your GitHub account can access it. If it can, the app doesn't cover the repository yet: **Manage repositories**, at the bottom of the list, opens the Argos app on GitHub, where an owner of the organization or an admin of the repository [adds it](#update-the-repositories-shared-with-argos).
 
-With [GitHub without content access](#github-integration-without-content-permission), Argos lists the repositories of your team's installation instead, whatever your GitHub account can access.
+With [GitHub without content access](#github-integration-without-content-permission), Argos lists every repository of your team's installation instead, whatever your GitHub account can access, and only to owners of the Argos team.
 
 ### Required GitHub App permissions
 

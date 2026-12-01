@@ -164,13 +164,13 @@ steps:
 
 * **`ARGOS_TOKEN`**: add it to the pipeline's **Variables** with **Keep this value secret**. Azure doesn't expose secret variables to scripts, so the `env` key maps it.
 * **`ARGOS_BRANCH`**: Azure checks out a detached `HEAD`, which has no branch name. The script passes the pull request's source branch, or the pushed branch.
-* **`ARGOS_PR_BASE_BRANCH`**: the pull request's target branch. Argos looks for the [baseline](../../platform-fundamentals/baseline-build.md) on it, instead of on the project's default baseline branch.
-* **`ARGOS_PR_NUMBER`**: the pull request ID, the number at the end of the pull request's URL on Azure Repos. Argos records it on the build.
-* **`persistCredentials: true`**: keeps the checkout's credentials, so Argos can fetch both branches from `origin` to find the baseline. Without it, the upload warns "Argos failed to fetch … from origin" and the build may have no baseline.
+* **`ARGOS_PR_BASE_BRANCH`**: the pull request's target branch. Argos looks for the [baseline](../../platform-fundamentals/baseline-build.md) from the point where your branch forked from it, instead of from the project's default baseline branch.
+* **`ARGOS_PR_NUMBER`**: the ID of the pull request. Argos records it on the build.
+* **`persistCredentials: true`**: keeps the checkout's credentials in the Git config, so Argos can fetch both branches from `origin` to find the baseline. Without it, Argos can't fetch from a private repository: the upload warns "Argos failed to fetch … from origin", and the build may have no baseline.
 
 On Azure Repos, pull request builds come from a build validation [branch policy](https://learn.microsoft.com/en-us/azure/devops/repos/git/branch-policies) on the target branch, not from a `pr` trigger. They check out a merge commit of the pull request into its target branch, and Argos records that commit as the build commit, the merged result you tested. Azure Repos has no Argos integration, so Argos posts no commit status or pull request comment there: review builds in the Argos dashboard. See [Other Git providers](../../integrations/other-git-providers.md#azure-devops).
 
-If your repository is on GitHub, read the number from `SYSTEM_PULLREQUEST_PULLREQUESTNUMBER` instead (the ID of a GitHub pull request isn't its number), and set `ARGOS_PR_HEAD_COMMIT` to `$SYSTEM_PULLREQUEST_SOURCECOMMITID`, so the [GitHub integration](../../integrations/github-integration.md) posts its status on the pull request's head commit rather than on the merge commit.
+If your repository is on GitHub, read the number from `SYSTEM_PULLREQUEST_PULLREQUESTNUMBER` instead: the ID of a GitHub pull request isn't its number. The [GitHub integration](../../integrations/github-integration.md) posts its status on the build commit, here the merge commit, unless you set `ARGOS_PR_HEAD_COMMIT` to the pull request's head commit.
 
 To split the tests across [parallel jobs](parallel-testing-sharding.md), also set `ARGOS_PARALLEL_NONCE` to `$(Build.BuildId)`: on Azure Pipelines, Argos can't derive the nonce from the run.
 

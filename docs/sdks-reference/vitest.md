@@ -156,7 +156,7 @@ vitest run --shard=2/4
 # …
 ```
 
-The shards join the same build through a nonce. On the [CI providers Argos detects](../learn/how-to-guides/ci-pipelines/run-argos-in-ci.md#ci-providers-detected-automatically), it comes from the CI run, such as `CIRCLE_WORKFLOW_ID` on CircleCI or `CI_PIPELINE_ID` on GitLab CI, so `--shard` is all you add. On any other CI, set `ARGOS_PARALLEL_NONCE` to a value the shards share, such as the pipeline run ID. Without a nonce, the upload fails with "Vitest shard mode detected. Please specify the ARGOS_PARALLEL_NONCE environment variable."
+The shards join the same build through a nonce. On most [CI providers Argos detects](../learn/how-to-guides/ci-pipelines/run-argos-in-ci.md#ci-providers-detected-automatically), Argos derives it from the CI run, such as `CIRCLE_WORKFLOW_ID` on CircleCI or `CI_PIPELINE_ID` on GitLab CI, so `--shard` is all you add. Otherwise, set `ARGOS_PARALLEL_NONCE` to a value the shards share, such as the pipeline run ID. Without a nonce, the upload fails with "Vitest shard mode detected. Please specify the ARGOS_PARALLEL_NONCE environment variable."
 
 The parallel `total` and `index` default to the shard's `count` and `index`, and can be overridden with `ARGOS_PARALLEL_TOTAL` and `ARGOS_PARALLEL_INDEX` if needed.
 

@@ -314,7 +314,7 @@ workflows:
 ```
 {% endcode %}
 
-`CIRCLE_NODE_INDEX` starts at 0 and Vitest shards at 1, hence the `+ 1`. The only variable to add is `ARGOS_TOKEN`, in the project settings or a context. On a CI provider that Argos doesn't [detect](../learn/how-to-guides/ci-pipelines/run-argos-in-ci.md#ci-providers-detected-automatically), also set `ARGOS_PARALLEL_NONCE` to a value the shards share.
+`CIRCLE_NODE_INDEX` starts at 0 and Vitest shards at 1, hence the `+ 1`. The only variable to add is `ARGOS_TOKEN`, in the project settings or a context. On a CI where Argos can't derive the nonce from the run, also set `ARGOS_PARALLEL_NONCE` to a value the shards share: see [Tests Sharding](vitest.md#tests-sharding).
 
 With Test Runner, upload each shard with `argos upload` in [parallel mode](../learn/how-to-guides/ci-pipelines/parallel-testing-sharding.md#other-sdks).
 
