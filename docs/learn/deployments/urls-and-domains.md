@@ -71,7 +71,7 @@ Production deployments can also be served from a domain you own, such as `storyb
 Once a custom domain is live, Argos uses it in the links it publishes back to GitHub, so the commit status, the pull request comment and the [GitHub deployment](../integrations/github-integration.md#github-deployments) point at your domain rather than at the generated URL.
 
 {% hint style="info" %}
-Custom domains are included in paid plans and require a team. A personal account has no plan to upgrade—create a team and transfer the project to it first.
+Custom domains are included in paid plans and require a team. A personal account has no plan to upgrade—create a team and transfer the project to it first. During the Pro trial, custom domains unlock once you add a payment method.
 {% endhint %}
 
 {% hint style="warning" %}

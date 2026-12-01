@@ -16,7 +16,7 @@ Argos supports three modes:
 | ----------------------- | ----------------- | ----------------- | ------------ |
 | **Public**              | No login required | No login required | All plans    |
 | **Standard protection** | Login required    | No login required | All plans    |
-| **All deployments**     | Login required    | Login required    | Team plans   |
+| **All deployments**     | Login required    | Login required    | Pro and Enterprise |
 
 When login is required, only Argos users who have access to the project can open the deployment. Everyone else sees the Argos sign-in screen.
 
@@ -34,7 +34,7 @@ This is the right default for most teams: production is browsable by anyone (des
 
 Login required for **all** URLs, including the production domain. Use this when the production build itself contains sensitive material—for example, internal tools or a Storybook for unreleased features.
 
-This option requires a Team plan.
+This option requires a team, on the Pro or Enterprise plan. Projects of a personal account, on the Hobby plan, can use Public and Standard protection.
 
 ### Configure access protection
 
