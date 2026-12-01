@@ -16,7 +16,7 @@ The Discord integration is configured at team level and is available on Pro and 
 
 - Automatic Discord notifications when builds are created, reviewed, approved, or rejected.
 - Fine-grained control over notifications using automation conditions.
-- Notifications rendered as embeds, with the build status, project, commit, branch, pull request, and a direct link to the build.
+- Notifications rendered as embeds, with the build status, project, commit with its title and author, branch, pull request, and a direct link to the build. See [what a notification shows](../review-workflow/automations.md#what-a-notification-shows).
 
 ### How it works
 
