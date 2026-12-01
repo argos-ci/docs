@@ -31,7 +31,7 @@ With `toMatchScreenshot()`, a visual difference **fails the test**. With Argos, 
 | A screenshot of one element                                          | `await argosScreenshot("button", { element: "button" })` (a CSS selector)                |
 | `__screenshots__/` folders committed to Git                          | Baselines from [Git history](../../platform-fundamentals/baseline-build.md)             |
 | `vitest --update`                                                    | Approve in the [Argos review UI](../../review-workflow/review-a-build.md)               |
-| `comparatorOptions` (`threshold`, `allowedMismatchedPixelRatio`, …) | The `threshold` option of `argosScreenshot`, and the [diff algorithm](../../platform-fundamentals/how-argos-detects-visual-differences.md) |
+| `comparatorOptions` (`threshold`, `allowedMismatchedPixelRatio`, …) | The `diff` option of `argosScreenshot`, see [diff settings](../../platform-fundamentals/how-argos-detects-visual-differences.md#diff-settings) |
 | `screenshotOptions.mask`                                             | The `argosCSS` option, for example `visibility: hidden` on dynamic elements             |
 | `timeout` (retries until the screenshot is stable)                   | Argos stabilization: waits for fonts, images, and `aria-busy` elements                  |
 | Diff images in `.vitest/attachments/`                                | The [build page](../../review-workflow/review-a-build.md) and the pull request comment  |
@@ -208,7 +208,18 @@ Open the build in Argos and approve it in the [review UI](../../review-workflow/
 
 <summary>What about <code>threshold</code> and <code>allowedMismatchedPixelRatio</code>?</summary>
 
-Argos applies its own [diff algorithm](../../platform-fundamentals/how-argos-detects-visual-differences.md), so you rarely need per-assertion tuning. If a screenshot needs a different sensitivity, pass the `threshold` option to `argosScreenshot`: a value between 0 and 1, where higher is less sensitive. It defaults to 0.5 and doesn't use the same scale as the pixelmatch `threshold`.
+Argos applies its own [diff settings](../../platform-fundamentals/how-argos-detects-visual-differences.md#diff-settings), so you rarely need per-assertion tuning. When a screenshot does, pass a [preset](../../platform-fundamentals/how-argos-detects-visual-differences.md#presets) such as `"sensitive"`, or map the pixelmatch `comparatorOptions` to a [custom detector](../../platform-fundamentals/how-argos-detects-visual-differences.md#custom-detectors) in the `diff` option of `argosScreenshot`:
+
+* `threshold` is `colorThreshold`: Argos measures color differences the same way as pixelmatch.
+* `allowedMismatchedPixels` and `allowedMismatchedPixelRatio` are the pixels allowed to differ, while `minDiffArea` is the area that gets reported. Add one pixel: `allowedMismatchedPixels: 100` becomes `"101px"`, and `allowedMismatchedPixelRatio: 0.01` becomes `"1%"`.
+* `includeAA: true` is `antialiasing: "off"`.
+
+```js
+// Before: toMatchScreenshot("card", { comparatorOptions: { threshold: 0.1, allowedMismatchedPixelRatio: 0.01 } })
+await argosScreenshot("card", {
+  diff: { detectors: [{ colorThreshold: 0.1, minDiffArea: "1%" }] },
+});
+```
 
 </details>
 

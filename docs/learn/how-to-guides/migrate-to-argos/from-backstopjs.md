@@ -31,7 +31,7 @@ Argos keeps the same idea — visit a page, screenshot it, diff it — but selec
 | `bitmaps_reference/` (local baselines)         | Cloud baselines from [Git history](../../platform-fundamentals/baseline-build.md) |
 | Local HTML report                              | [Build review](../../review-workflow/review-a-build.md) + PR comment              |
 | `hideSelectors` / `removeSelectors`            | [Injected CSS](../visual-coverage/injecting-css.md) / stabilization               |
-| `misMatchThreshold`                            | [Diff algorithm](../../platform-fundamentals/how-argos-detects-visual-differences.md) |
+| `misMatchThreshold`                            | The `diff` option of `argosScreenshot`, see [diff settings](../../platform-fundamentals/how-argos-detects-visual-differences.md#diff-settings) |
 | `clickSelector` / `hoverSelector` / `onReadyScript` | Playwright interactions before the screenshot                                |
 
 ## Migrate the project
@@ -195,7 +195,15 @@ Replace these with normal Playwright waits — `await page.waitForSelector(...)`
 
 <summary>Mismatch threshold (<code>misMatchThreshold</code>)</summary>
 
-Argos uses its own [diff algorithm](../../platform-fundamentals/how-argos-detects-visual-differences.md) with anti-aliasing tolerance, so you don't set a per-scenario threshold.
+Argos compares with its own [diff settings](../../platform-fundamentals/how-argos-detects-visual-differences.md#diff-settings), with anti-aliasing tolerance, so most scenarios don't need a threshold.
+
+`misMatchThreshold` is the percentage of pixels allowed to differ, `0.1` by default. When a scenario needs one, it maps to the `minDiffArea` of a [custom detector](../../platform-fundamentals/how-argos-detects-visual-differences.md#custom-detectors), passed with the `diff` option: `misMatchThreshold: 0.5` becomes `"0.5%"`. BackstopJS measures color differences on another scale, so keep the `colorThreshold` of the default `standard` preset:
+
+```js
+await argosScreenshot(page, "checkout", {
+  diff: { detectors: [{ colorThreshold: 0.15, minDiffArea: "0.5%" }] },
+});
+```
 
 </details>
 

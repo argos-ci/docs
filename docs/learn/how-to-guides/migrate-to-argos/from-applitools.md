@@ -192,7 +192,7 @@ Full setup is in the [Cypress quickstart](../../../quickstart/cypress-quickstart
 
 <summary>Match levels (Layout / Content / Strict)</summary>
 
-Argos uses a single [pixel diff algorithm](../../platform-fundamentals/how-argos-detects-visual-differences.md) with tolerance for anti-aliasing and rendering noise, rather than selectable match levels. To handle content that legitimately changes (dates, avatars, ads), stabilize it before the screenshot — see the [flaky test playbook](../../reliability-and-flakiness/flaky-tests/) and [Argos helpers](../../reliability-and-flakiness/flaky-tests/argos-helpers.md).
+Argos uses a single [pixel diff algorithm](../../platform-fundamentals/how-argos-detects-visual-differences.md) with tolerance for anti-aliasing and rendering noise, rather than selectable match levels. Its [diff settings](../../platform-fundamentals/how-argos-detects-visual-differences.md#presets) set how sensitive it is, from `strict` to `relaxed`, for a project or a single screenshot. To handle content that legitimately changes (dates, avatars, ads), stabilize it before the screenshot — see the [flaky test playbook](../../reliability-and-flakiness/flaky-tests/) and [Argos helpers](../../reliability-and-flakiness/flaky-tests/argos-helpers.md).
 
 </details>
 
