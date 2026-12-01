@@ -16,6 +16,8 @@ A project can have several tokens. Each one has:
 
 Argos shows a token once, when it is created, and only stores a hash of it. Nobody can display it again, administrators included. If you lose a token, create a new one and revoke the old one.
 
+A project token is 40 characters long and starts with `argos_`. A token that starts with `arp_` is a personal access token: it acts as a user and can't upload builds. See [Authentication](https://argos-ci.com/docs/api-reference/authentication) for every kind of token the API accepts.
+
 {% hint style="info" %}
 On GitHub Actions, you can skip the token: [OIDC or tokenless authentication](../integrations/github-actions-authentication.md) authenticates uploads without a secret to store or rotate.
 {% endhint %}

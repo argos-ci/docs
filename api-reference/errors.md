@@ -34,8 +34,8 @@ When a request fails, the response body contains an `error` message. For validat
 | Status | Meaning | What to do |
 | --- | --- | --- |
 | `400 Bad Request` | The request body or a query parameter was invalid. | Check the `details` array and fix the offending fields. |
-| `401 Unauthorized` | The token is missing or invalid. | Verify the `Authorization` header and that your token is correct. |
-| `403 Forbidden` | The token is valid but lacks access to this resource. | Make sure the token belongs to the project you're targeting. |
+| `401 Unauthorized` | The token is missing, invalid, or not a kind this endpoint accepts. | Verify the `Authorization` header, and that the endpoint takes this kind of token. See [Authentication errors](authentication.md#authentication-errors). |
+| `403 Forbidden` | The token is valid but lacks access to this resource. | Make sure the token belongs to the project you're targeting, and has the permission or scope the `error` names. |
 | `404 Not Found` | The requested resource doesn't exist. | Check the URL, including the owner and project slugs. |
 | `409 Conflict` | The request conflicts with the resource's current state. | For example, finalizing a build that's already finalized — fetch the latest state and retry if needed. |
 | `429 Too Many Requests` | You've exceeded the [rate limit](rate-limits.md). | Wait for the `Retry-After` window, then retry. |
