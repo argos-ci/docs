@@ -249,6 +249,67 @@ To narrow a project for good, point `storybookTest({ configDir })` at a Storyboo
 
 If only some runs capture part of your stories, for example on pull requests, mark those builds as [subset builds](../learn/how-to-guides/ci-pipelines/subset-builds.md) so the stories you didn't capture are not reported as removed.
 
+#### Capture only changed stories
+
+Vitest's [`--changed`](https://vitest.dev/guide/cli.html#changed) option runs only the test files affected by your changes. With the Vitest addon your story files are the test files, so Vitest picks the stories and Argos uploads the screenshots of the ones that ran. Mark the build as a [subset build](../learn/how-to-guides/ci-pipelines/subset-builds.md) so the stories that didn't run are not reported as removed:
+
+```bash
+ARGOS_SUBSET=true npx vitest run --project=storybook --changed origin/main
+```
+
+* **Pass the base branch.** `--changed origin/main` looks at the files changed since your branch left `origin/main`, plus uncommitted changes. Without a branch, `--changed` only looks at uncommitted changes, so it runs no story on a clean CI checkout. The checkout needs the base branch's history: set `fetch-depth: 0` on `actions/checkout`.
+* **When no story is affected**, the run passes and Argos creates a subset build with no screenshots.
+
+A story runs when its story file imports a changed file, directly or through other files. Vitest only follows imports, so a change to `.storybook/preview.ts`, or to a global stylesheet it loads, runs no story. Vitest runs every test when a `package.json`, a Vite or Vitest config, or a setup file changes. Add your Storybook configuration to these triggers with `forceRerunTriggers`:
+
+{% code title="vitest.config.ts" %}
+```ts
+import { configDefaults, defineConfig } from "vitest/config";
+
+export default defineConfig({
+  test: {
+    // Run every story when the Storybook configuration changes.
+    forceRerunTriggers: [
+      ...configDefaults.forceRerunTriggers,
+      "**/.storybook/**",
+    ],
+    projects: [
+      // ...your Storybook project
+    ],
+  },
+});
+```
+{% endcode %}
+
+Keep running every story on your base branch, without `ARGOS_SUBSET`: subset builds are never used as baselines. On GitHub Actions:
+
+{% code title=".github/workflows/argos.yml" %}
+```yaml
+steps:
+  - uses: actions/checkout@v6
+    with:
+      fetch-depth: 0 # --changed compares with the base branch
+  - uses: actions/setup-node@v6
+    with:
+      node-version: 22
+  - run: npm ci
+  - run: npx playwright install --with-deps chromium
+
+  # Pull requests: the stories affected by the changes
+  - if: github.event_name == 'pull_request'
+    run: npx vitest run --project=storybook --changed origin/${{ github.base_ref }}
+    env:
+      ARGOS_SUBSET: "true"
+      ARGOS_TOKEN: ${{ secrets.ARGOS_TOKEN }}
+
+  # Base branch: every story, to update the baseline
+  - if: github.event_name != 'pull_request'
+    run: npx vitest run --project=storybook
+    env:
+      ARGOS_TOKEN: ${{ secrets.ARGOS_TOKEN }}
+```
+{% endcode %}
+
 #### With Test Runner
 
 `argosScreenshot` only runs where you call it, so return early in `postVisit` for the stories you don't want captured. Their tests still run:

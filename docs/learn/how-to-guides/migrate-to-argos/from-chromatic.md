@@ -22,7 +22,7 @@ Both select baselines automatically and gate the pull request, so the review wor
 | `chromatic` CLI + `@chromatic-com/storybook`       | `@argos-ci/storybook` + `argos deploy`                                            |
 | `npx chromatic --project-token=<token>`            | `npx vitest run --project=storybook` + `npx argos deploy ./storybook-static`         |
 | `CHROMATIC_PROJECT_TOKEN`                          | `ARGOS_TOKEN`                                                                      |
-| TurboSnap (`--only-changed`)                       | [Subset builds](../ci-pipelines/subset-builds.md) / [sharding](../ci-pipelines/parallel-testing-sharding.md) |
+| TurboSnap (`--only-changed`)                       | [`vitest --changed` + subset builds](../../../sdks-reference/storybook.md#capture-only-changed-stories) / [sharding](../ci-pipelines/parallel-testing-sharding.md) |
 | Modes (viewports, themes, globals)                 | [Storybook story modes](../visual-coverage/storybook-story-modes.md)             |
 | Publish Storybook (`chromatic` hosting + permalinks) | `argos deploy ./storybook-static` → [Deployments](../../deployments/)          |
 | `@chromatic-com/playwright` + `--playwright`       | `@argos-ci/playwright` reporter + `argosScreenshot`                              |
@@ -196,7 +196,7 @@ Chromatic's E2E integrations (`@chromatic-com/playwright`, `@chromatic-com/cypre
 
 <summary>TurboSnap (only test changed stories)</summary>
 
-Argos doesn't use TurboSnap's git-diff story selection. Instead it runs your test runner, so you scope work with the tools you already have: [subset builds](../ci-pipelines/subset-builds.md) to run part of the suite, and [parallel testing and sharding](../ci-pipelines/parallel-testing-sharding.md) to spread it across CI machines.
+Argos has no story selection of its own: Vitest picks the stories to run. Its `--changed` option runs only the stories whose files import a changed file, and a [subset build](../ci-pipelines/subset-builds.md) keeps the stories that didn't run out of the comparison. See [Capture only changed stories](../../../sdks-reference/storybook.md#capture-only-changed-stories). To spread the full suite across CI machines, use [parallel testing and sharding](../ci-pipelines/parallel-testing-sharding.md).
 
 </details>
 
