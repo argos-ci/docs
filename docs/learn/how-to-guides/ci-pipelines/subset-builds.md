@@ -115,6 +115,16 @@ steps:
 ```
 {% endcode %}
 
+#### Storybook
+
+With the Storybook Vitest addon, Vitest's `--changed` option captures only the stories affected by a pull request. Run it as a subset build:
+
+```bash
+ARGOS_SUBSET=true npx vitest run --project=storybook --changed origin/main
+```
+
+See [Capture only changed stories](../../../sdks-reference/storybook.md#capture-only-changed-stories) for the CI setup.
+
 ### Troubleshooting / FAQ
 
 <details>
