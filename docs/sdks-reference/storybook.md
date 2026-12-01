@@ -286,6 +286,38 @@ The plugin uploads them to Argos at the end of the run only when `uploadToArgos`
 
 With Test Runner, `argosScreenshot` also writes to `./screenshots`, and you upload the directory with `argos upload ./screenshots`. See the [Test Runner quickstart](../quickstart/storybook-quickstart/storybook-test-runner-quickstart.md).
 
+### Shard stories across CI jobs
+
+With the Vitest addon, run each job with Vitest's `--shard=<index>/<count>` flag. The plugin uploads through the [Argos Vitest reporter](vitest.md#tests-sharding), which detects the shard, so the jobs upload into a single Argos build. You don't set any `ARGOS_PARALLEL_*` variable.
+
+On CircleCI, `parallelism` runs the job on several nodes, and Argos groups their uploads by `CIRCLE_WORKFLOW_ID`:
+
+{% code title=".circleci/config.yml" %}
+```yaml
+version: 2.1
+
+jobs:
+  storybook:
+    docker:
+      - image: cimg/node:22.23
+    parallelism: 4
+    steps:
+      - checkout
+      - run: npm ci
+      - run: npx playwright install --with-deps chromium
+      - run: npx vitest run --project=storybook --shard=$((CIRCLE_NODE_INDEX + 1))/$CIRCLE_NODE_TOTAL
+
+workflows:
+  visual-tests:
+    jobs:
+      - storybook
+```
+{% endcode %}
+
+`CIRCLE_NODE_INDEX` starts at 0 and Vitest shards at 1, hence the `+ 1`. The only variable to add is `ARGOS_TOKEN`, in the project settings or a context. On a CI provider that Argos doesn't [detect](../learn/how-to-guides/ci-pipelines/run-argos-in-ci.md#ci-providers-detected-automatically), also set `ARGOS_PARALLEL_NONCE` to a value the shards share.
+
+With Test Runner, upload each shard with `argos upload` in [parallel mode](../learn/how-to-guides/ci-pipelines/parallel-testing-sharding.md#other-sdks).
+
 ### Capture several browsers
 
 Screenshot names come from the story ID (and the mode), not from the browser. If one Vitest project lists several browser `instances`, they write the same files and overwrite each other, so capturing several browsers in one build is not supported.
