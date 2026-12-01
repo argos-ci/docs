@@ -82,7 +82,7 @@ Leaving comments requires a role that can review — see [Team members & roles](
 
 ### Fix the flakiness with an AI agent
 
-The **Fix with AI** card gives you a prompt to copy into a coding agent working in your repository — Claude Code, Codex, Cursor, or any other. The prompt names the test, carries the flakiness Argos measured, and tells the agent how to pull the recurring changes and their screenshots for itself before it starts editing.
+The **Fix with AI** card gives you a prompt to copy into a coding agent working in your repository — Claude Code, Codex, Grok Build (formerly Cursor), or any other. The prompt names the test, carries the flakiness Argos measured, and tells the agent how to pull the recurring changes and their screenshots for itself before it starts editing.
 
 1. Select **Copy prompt**. Use **Preview the prompt** first if you want to read it.
 2. Paste it into your agent, in a session that has access to the repository.
