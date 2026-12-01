@@ -8,7 +8,7 @@ description: >-
 
 Connect your AI tools to Argos using the [Model Context Protocol (MCP)](https://modelcontextprotocol.io), an open standard that lets AI assistants interact with your Argos projects.
 
-MCP defines a common way for an AI assistant to discover the tools a service exposes and call them on your behalf. Instead of a bespoke plugin for each assistant, a service publishes one MCP server, and every MCP-compatible client — Claude, Cursor, VS Code, and others — can use it.
+MCP defines a common way for an AI assistant to discover the tools a service exposes and call them on your behalf. Instead of a bespoke plugin for each assistant, a service publishes one MCP server, and every MCP-compatible client — Claude, Grok Build (formerly Cursor), VS Code, and others — can use it.
 
 ## What is the Argos MCP server?
 
@@ -68,9 +68,9 @@ Project tokens (the ones used by CI to upload screenshots) are not accepted by t
 
 ### Cloud and headless agents
 
-Agents that run in the cloud can use the Argos MCP server too. Hosted agents that support MCP OAuth, such as Cursor's cloud agents, go through the same sign-in: you authorize them once in your browser.
+Agents that run in the cloud can use the Argos MCP server too. Hosted agents that support MCP OAuth, such as Grok Build's cloud agents, go through the same sign-in: you authorize them once in your browser.
 
-When an agent can't complete the browser sign-in, for example in CI or another headless environment, pass a personal access token in the `headers` of its MCP server configuration. In Cursor's `mcp.json`:
+When an agent can't complete the browser sign-in, for example in CI or another headless environment, pass a personal access token in the `headers` of its MCP server configuration. In Grok Build's `mcp.json`:
 
 ```json
 {
@@ -85,7 +85,7 @@ When an agent can't complete the browser sign-in, for example in CI or another h
 }
 ```
 
-Cursor replaces `${env:ARGOS_PERSONAL_ACCESS_TOKEN}` with that environment variable, so the token stays out of the file. For Cursor's cloud agents, set the same header when you add the server from [cursor.com/agents](https://cursor.com/agents). See the [Cursor MCP documentation](https://cursor.com/docs/mcp) for details.
+Grok Build replaces `${env:ARGOS_PERSONAL_ACCESS_TOKEN}` with that environment variable, so the token stays out of the file. For Grok Build's cloud agents, set the same header when you add the server from [cursor.com/agents](https://cursor.com/agents). See the [Grok Build MCP documentation](https://docs.grok.com/build/agents-window/mcp) for details.
 
 ## Setup
 
@@ -110,9 +110,9 @@ claude
    - Name: `Argos`
    - URL: `https://mcp.argos-ci.com`
 
-### Cursor
+### Grok Build (Cursor)
 
-Add the snippet below to your project-specific or global `.cursor/mcp.json` file. See the [Cursor documentation](https://cursor.com/docs/mcp) for details.
+Add the snippet below to your project-specific or global `.cursor/mcp.json` file. See the [Grok Build documentation](https://docs.grok.com/build/agents-window/mcp) for details.
 
 ```json
 {
@@ -124,7 +124,7 @@ Add the snippet below to your project-specific or global `.cursor/mcp.json` file
 }
 ```
 
-Once the server is added, Cursor displays a `Needs login` prompt. Click it to authorize Cursor to access your Argos account.
+Once the server is added, Grok Build displays a `Needs login` prompt. Click it to authorize Grok Build to access your Argos account.
 
 ### VS Code with Copilot
 
