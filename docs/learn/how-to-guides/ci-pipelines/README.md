@@ -1,14 +1,15 @@
 ---
 description: >-
-  Run Argos in GitHub Actions, GitLab CI, CircleCI, Buildkite, or any other CI,
-  with patterns for monorepos, sharding, preview deployments, and subset builds.
+  Run Argos in GitHub Actions, GitLab CI, CircleCI, Buildkite, Azure Pipelines,
+  or any other CI, with patterns for monorepos, sharding, preview deployments,
+  and subset builds.
 ---
 
 # CI pipelines
 
 Patterns for running Argos efficiently inside your continuous integration pipeline.
 
-* [Run Argos in CI](run-argos-in-ci.md) — pipeline examples for GitHub Actions, GitLab CI, CircleCI, and Buildkite, the CI providers Argos detects, and the environment variables for any other CI.
+* [Run Argos in CI](run-argos-in-ci.md) — pipeline examples for GitHub Actions, GitLab CI, CircleCI, Buildkite, and Azure Pipelines, the CI providers Argos detects, and the environment variables for any other CI.
 * [Monorepos setup](monorepos-setup.md) — run Argos for multiple projects in a single repository.
 * [Parallel testing (sharding)](parallel-testing-sharding.md) — collect screenshots from sharded or parallelized test runs into a single build.
 * [Cached CI pipelines (Turborepo, Nx)](cached-pipelines.md) — keep builds, baselines, and required checks reliable when a task cache decides which suites run.
