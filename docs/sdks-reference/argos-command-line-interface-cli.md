@@ -200,6 +200,10 @@ argos upload ./screenshots --project my-account/my-project
 
 In a non-Git environment, `ARGOS_COMMIT` and `ARGOS_BRANCH` are required — without them the upload fails with "Argos requires a branch and a commit to be set".
 
+{% hint style="warning" %}
+A local upload, from the CLI or an SDK, is attributed to the commit at `HEAD` and the current branch, whatever you haven't committed yet. It posts commit statuses like a CI build, and on an [auto-approved branch](../learn/platform-fundamentals/baseline-build.md#auto-approved-branches) it can become the baseline. To try uploads without touching your checks or baselines, upload to a separate Argos project that isn't linked to a repository.
+{% endhint %}
+
 To find the [baseline](../learn/platform-fundamentals/baseline-build.md), Argos resolves ancestor commits. When your project is connected to GitLab, or to GitHub with [full access](../learn/integrations/github-integration.md#choose-your-access-level), this happens server-side. Otherwise the CLI fetches history from the `origin` remote. In a repository without `origin` (for example a local mirror), it falls back to the local history, so make sure enough history is available locally, or pin the baseline explicitly with `--reference-commit` and `--reference-branch`. Parent commits are always computed automatically and cannot be set manually.
 
 To see what the CLI detected, run it with debug output:
