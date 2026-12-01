@@ -144,7 +144,7 @@ By default it uploads `**/*.{png,jpg,jpeg}`; narrow or widen that with `--files`
 - `--subset` marks a [subset build](../learn/how-to-guides/ci-pipelines/subset-builds.md).
 - `--build-name` runs [multiple builds on a single commit](../learn/how-to-guides/ci-pipelines/monorepos-setup.md).
 - `--reference-branch` and `--reference-commit` pin the [baseline](../learn/platform-fundamentals/baseline-build.md) instead of letting Argos resolve it.
-- `--diff` (or `ARGOS_DIFF`) sets the [diff settings](../learn/platform-fundamentals/how-argos-detects-visual-differences.md#diff-settings) of every screenshot that doesn't set its own, as a preset name such as `--diff sensitive` or custom detectors as JSON. It wins over the project's **Diff sensitivity** setting, and replaces `--threshold` and `ARGOS_THRESHOLD`.
+- `--diff` (or `ARGOS_DIFF`) sets the [diff settings](../learn/platform-fundamentals/how-argos-detects-visual-differences.md#diff-settings) of every screenshot that doesn't set its own, as a preset name such as `--diff sensitive` or custom detectors as JSON, such as `ARGOS_DIFF='{"detectors":[{"colorThreshold":0.1,"minDiffArea":"10px"}]}'`. An invalid value fails before the upload starts. It wins over the project's **Diff sensitivity** setting, and replaces `--threshold` and `ARGOS_THRESHOLD`.
 
 Most of these also read an `ARGOS_*` environment variable, which is usually how you set them in CI.
 

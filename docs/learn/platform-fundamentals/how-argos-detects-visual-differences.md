@@ -178,7 +178,7 @@ Pass `diff` to the SDK's screenshot function. It wins over the project's setting
 await argosScreenshot(page, "revenue-chart", { diff: "relaxed" });
 ```
 
-Each SDK reference documents the option: [Playwright](../../sdks-reference/playwright.md#argosscreenshothandler-name-options), [Cypress](../../sdks-reference/cypress.md#api-overview), [Puppeteer](../../sdks-reference/puppeteer.md#api-overview), [Vitest](../../sdks-reference/vitest.md#api-overview) and [Storybook](../../sdks-reference/storybook.md#diff-settings). [WebdriverIO](../../sdks-reference/webdriverio.md) has no per-screenshot option. To set it for every screenshot of an upload, pass `diff` to the Playwright reporter or the Vitest plugin, or use the [CLI](../../sdks-reference/argos-command-line-interface-cli.md#uploading-from-ci)'s `--diff` flag or the `ARGOS_DIFF` environment variable, which take a preset name or custom detectors as JSON. It applies to each screenshot that doesn't set its own, and wins over the project's setting too. When you upload through the [API](https://argos-ci.com/docs/api-reference), each screenshot of `PUT /builds/{id}` takes `diff`.
+Each SDK reference documents the option: [Playwright](../../sdks-reference/playwright.md#argosscreenshothandler-name-options), [Cypress](../../sdks-reference/cypress.md#api-overview), [Puppeteer](../../sdks-reference/puppeteer.md#api-overview), [Vitest](../../sdks-reference/vitest.md#api-overview) and [Storybook](../../sdks-reference/storybook.md#diff-settings). [WebdriverIO](../../sdks-reference/webdriverio.md) has no per-screenshot option. To set it for every screenshot of an upload, pass `diff` to the Playwright reporter or the Vitest or Storybook plugin, or use the [CLI](../../sdks-reference/argos-command-line-interface-cli.md#uploading-from-ci)'s `--diff` flag or the `ARGOS_DIFF` environment variable, which take a preset name or custom detectors as JSON. It applies to each screenshot that doesn't set its own, and wins over the project's setting too. When you upload through the [API](https://argos-ci.com/docs/api-reference), each screenshot of `PUT /builds/{id}` takes `diff`.
 
 #### See which settings a screenshot used
 
@@ -193,7 +193,7 @@ Changing diff settings changes the diff masks Argos computes. An [ignored change
 The `threshold` option is deprecated, replaced by `diff`. It was a single number between 0 and 1, `0.5` by default, that scaled every color threshold and area of the `standard` preset by 2 × `threshold`.
 
 * **In the API**, `threshold` still works and compares exactly as before: `threshold: 0.5` is the `standard` preset, bit for bit. A screenshot sent with both `diff` and `threshold` is rejected with a 400: "Send either `diff` or `threshold`, not both. `threshold` is deprecated."
-* **In the SDKs**, the next major version removes `threshold` and adds `diff`: the `threshold` option, `--threshold` and `ARGOS_THRESHOLD` become `diff`, `--diff` and `ARGOS_DIFF`. Earlier versions keep sending `threshold`, and Argos keeps honoring it.
+* **In the SDKs**, the next major version removes `threshold` and adds `diff`: the `threshold` option, `--threshold` and `ARGOS_THRESHOLD` become `diff`, `--diff` and `ARGOS_DIFF`. `ARGOS_THRESHOLD` is ignored with a warning, so replace it when you upgrade. Earlier versions keep sending `threshold`, and Argos keeps honoring it.
 
 A screenshot sent with a `threshold` other than `0.5` shows **Diff: Custom** in the build sidebar.
 
