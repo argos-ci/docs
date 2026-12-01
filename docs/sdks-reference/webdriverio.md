@@ -36,6 +36,8 @@ The WebdriverIO SDK applies the `data-visual-test` helpers and `argosCSS`, but n
 In an Appium native app context, `argosScreenshot` captures the screen as is: the helpers don't apply, `mask` only accepts rectangles, and passing `hide`, `remove`, `argosCSS`, or a selector in `mask` throws an error.
 {% endhint %}
 
+`argosScreenshot` has no `diff` option. To compare screenshots with other [diff settings](../learn/platform-fundamentals/how-argos-detects-visual-differences.md#diff-settings), set them for the project, or for the whole upload with the CLI's `--diff` flag or the `ARGOS_DIFF` environment variable.
+
 ### Helper Attributes for Visual Testing
 
 The `data-visual-test` attributes control how elements appear in Argos screenshots. Use them for elements with dynamic content, like dates.
