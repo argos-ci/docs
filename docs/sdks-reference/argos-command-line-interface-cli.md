@@ -216,14 +216,22 @@ A build is also limited to **5,000 screenshots**. Beyond that, the upload is rej
 
 #### Retries and failed uploads
 
-The CLI retries its requests to the Argos API, but not the files it uploads:
+The CLI retries both its requests to the Argos API and the files it uploads, when the network or the server fails:
 
 - **API requests** time out after 30 seconds. A request that times out, fails on the network, or gets a `5xx` response is retried up to 3 times, with a growing delay. A `429 Too Many Requests` response is retried separately, up to 5 times, after the `Retry-After` delay it carries, capped at one minute. See [Rate limits](https://argos-ci.com/docs/api-reference/rate-limits).
-- **Files**, such as screenshots, Playwright traces, and the files of a [deployment](#deploying-a-static-build), go straight to storage, 10 at a time. Each one has 30 seconds to upload and isn't retried: a single failed file fails the command.
+- **Files**, such as screenshots, Playwright traces, and the files of a [deployment](#deploying-a-static-build), go straight to storage, 10 at a time. Each attempt has 30 seconds. A file is retried on its own, up to 3 times, after about 1 to 2 seconds, then 2 to 4, then 4 to 8, when its attempt times out, fails on the network (`TypeError: fetch failed`), or gets a `5xx` response from storage, such as `503 SlowDown`, or the `400 RequestTimeout` that storage sends when a file stops arriving. The delays are random within those ranges, so files that fail together don't all retry at the same moment.
 
-`TypeError: fetch failed` is a network error: the connection between the runner and Argos, or its storage, broke. Rerun the job. Argos doesn't ask again for files that an earlier build already stored, so a rerun usually uploads only the screenshots that changed. If the error comes back on every run, it isn't transient: check the runner's proxy, firewall, and DNS settings, and run the upload with `DEBUG=@argos-ci/core` to see which request fails.
+{% hint style="info" %}
+`@argos-ci/cli` X.Y.Z and above retry files, and so does every SDK that resolves `@argos-ci/core` X.Y.Z and above. Earlier versions don't: a single failed file fails the upload.
+{% endhint %}
 
-A large suite is more robust in [parallel mode](../learn/how-to-guides/ci-pipelines/parallel-testing-sharding.md): each job uploads its own shard, so a network error fails a single job. Its FAQ explains what happens when you rerun one.
+A file isn't retried when another attempt can't succeed: storage rejects it with another `4xx` response, such as `403 AccessDenied: Request has expired`, or the CLI can't read it from disk. Once a file fails for good, after its last retry or at once, the CLI stops the uploads still in progress and fails with that file's error.
+
+`TypeError: fetch failed` is a network error: the connection between the runner and Argos, or its storage, broke. When it ends the upload, the network failed on every attempt. Rerun the job. Argos doesn't ask again for files that an earlier build already stored, so a rerun usually uploads only the screenshots that changed. If the error comes back on every run, it isn't transient: check the runner's proxy, firewall, and DNS settings.
+
+Run the upload with `DEBUG=@argos-ci/core` to see each retry: the log names the file, the error and its cause, such as `ECONNRESET`, and the delay before the next attempt. `DEBUG=@argos-ci/*` also logs the retried API requests.
+
+A large build uploads its files 10 at a time whatever its size, and the retries cover a network error that hits one of them. They don't help a single file that needs more than 30 seconds to upload from the runner, such as a large Playwright trace on a slow connection: it times out on every attempt. A large suite is also more robust in [parallel mode](../learn/how-to-guides/ci-pipelines/parallel-testing-sharding.md): each job uploads its own shard, so a failed upload fails a single job. Its FAQ explains what happens when you rerun one.
 
 To keep the pipeline green when Argos can't be reached, add `--ignore-upload-failures`, or set `ARGOS_IGNORE_UPLOAD_FAILURES=true`: `upload` logs the error and exits with `0`. The commit then has no complete build, so a required Argos check doesn't pass until an upload succeeds.
 

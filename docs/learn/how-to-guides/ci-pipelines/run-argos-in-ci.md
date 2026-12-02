@@ -204,3 +204,5 @@ DEBUG=@argos-ci/core npx playwright test
 ```
 
 If a pull request build shows up as [orphan](../../platform-fundamentals/baseline-build.md#orphan-builds), Argos found no baseline yet: run the pipeline once on your default branch.
+
+If the upload fails with `TypeError: fetch failed`, the network between the runner and Argos failed. The SDKs and the CLI already retry each file and API request that fails this way, so the error means it failed on every attempt: rerun the job. See [Retries and failed uploads](../../../sdks-reference/argos-command-line-interface-cli.md#retries-and-failed-uploads) for what is retried, how to keep the pipeline green when Argos can't be reached, and how to upload a large suite.
