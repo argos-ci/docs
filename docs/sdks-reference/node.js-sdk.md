@@ -83,7 +83,7 @@ Re-uploading the same name adds a **version** and keeps the URL, so Markdown alr
 
 ### Retries and errors
 
-`upload`, `deploy`, and `uploadMedia` retry their requests to the Argos API, but not the files they upload, like the CLI: see [Retries and failed uploads](argos-command-line-interface-cli.md#retries-and-failed-uploads). When anything fails, the promise rejects with an `Error` that says what went wrong. A `TypeError: fetch failed` is a network error: let the job fail, and rerun it.
+`upload`, `deploy`, and `uploadMedia` retry what the CLI retries, their requests to the Argos API and the files they upload alike: see [Retries and failed uploads](argos-command-line-interface-cli.md#retries-and-failed-uploads). When anything still fails, the promise rejects with an `Error` that says what went wrong. A `TypeError: fetch failed` means the network failed on every attempt: let the job fail, and rerun it.
 
 ### API reference
 
