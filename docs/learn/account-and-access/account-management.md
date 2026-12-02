@@ -34,7 +34,7 @@ For setup and login instructions, see [SAML Single Sign-On](saml-single-sign-on.
 
 ### Creating a project
 
-You can create a project in two ways from the **New Project** page — import an existing Git repository, or start with just a name and connect a repository later.
+You can create a project in two ways from the **New Project** page, on every plan — import an existing Git repository, or start with just a name and connect a repository later.
 
 {% tabs %}
 {% tab title="Import a Git repository" %}
@@ -44,7 +44,11 @@ Choose **Import a Git repository** and select a Git provider (GitHub or GitLab) 
 {% tab title="Create without Git" %}
 Choose **Create a project without Git**, enter a **Project name**, and select **Create project**.
 
-A project without a connected repository still receives builds through the [Argos CLI](../../sdks-reference/argos-command-line-interface-cli.md) using a [project token](project-tokens.md). Features that depend on a repository, such as pull request comments, become available once you link one.
+You don't need to install the GitHub App or connect a Git provider. A project without a connected repository still receives builds from the Argos SDKs and the [Argos CLI](../../sdks-reference/argos-command-line-interface-cli.md), in any CI, GitHub Actions included, using a [project token](project-tokens.md) stored as the `ARGOS_TOKEN` secret. See [Run Argos in CI](../how-to-guides/ci-pipelines/run-argos-in-ci.md). [OIDC and tokenless authentication](../integrations/github-actions-authentication.md) need a connected GitHub repository, so use a project token until you link one.
+
+You review these builds in the Argos dashboard. Features that depend on a repository, such as commit statuses and pull request comments, become available once you link one.
+
+A project without a repository is **private**, on every plan, Hobby included. To open it to everyone, change its [visibility](#project-visibility).
 {% endtab %}
 {% endtabs %}
 
@@ -59,6 +63,27 @@ To link a repository to a project you created without Git:
 3. Select a Git provider and choose the repository to connect.
 
 You can disconnect or change the repository from the same section at any time.
+
+### Project visibility
+
+A project's visibility decides who can view its builds and screenshots:
+
+* **Public**: anyone can view its builds, signed in or not. Only people with access to the project can review them.
+* **Private**: only people with access to the project can view its builds. On a personal account, that is only you. On a team, see [Team members & roles](team-members-and-roles.md).
+
+Private projects are available on every plan, Hobby included.
+
+To change the visibility, open the project's **Settings**, go to the **Access management** section, and pick an option on the **Project visibility** card:
+
+| Option                                | Visibility                                |
+| ----------------------------------------- | ---------------------------------------------------------------------------------------------------------------------------------- |
+| **Use Git provider visibility settings** | The default. Follows the connected repository: public for a public repository, private for a private one. **Private when no repository is connected.** |
+| **Visible only from Team members**        | Private, whatever the repository's visibility.                                |
+| **Visible from everyone**                 | Public, whatever the repository's visibility.                                |
+
+When a repository is connected, the default option names its provider, for example **Use GitHub visibility settings**, followed by the repository's visibility.
+
+The visibility also sets the default visibility of [media](../media/share-links-retention-and-limits.md) uploaded from then on.
 
 ### Delete a project
 

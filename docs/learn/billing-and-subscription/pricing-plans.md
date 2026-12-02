@@ -1,29 +1,63 @@
 ---
 description: >-
-  Compare the Hobby, Pro, and Enterprise plans to find the right Argos pricing
-  for individuals, teams, or companies.
+  Compare the Hobby, Pro, and Enterprise plans, and the features each one
+  includes, to find the right Argos pricing for individuals, teams, or
+  companies.
 ---
 
 # Argos pricing plans
 
 Argos offers plans for individuals, teams, and enterprises — from the free Hobby plan to fully custom Enterprise options. For current details, see the [pricing page](https://argos-ci.com/pricing).
 
+### What each plan includes
+
+Hobby and Pro run the same visual testing product: every way to capture, upload, compare, and review screenshots works on both. Pro adds screenshots beyond the monthly allowance, a team to share the work with, and the features built for that team.
+
+| Feature                                | Hobby                                | Pro                                |
+| ---------------------------------------------------------------------------------------------------------------------------------------- | --------------------------------------------- | ----------------------------------------------------------- |
+| Price                                | Free, no credit card                          | From $100 / month                                |
+| Belongs to                                | Your personal account                         | A team                                |
+| Screenshots included                                | 5,000 / month                                | 35,000 / month                                |
+| Beyond the included screenshots                                | Uploads pause until the next billing period   | Billed per screenshot, except on [GitHub Marketplace](#pro-plans-on-github-marketplace) |
+| Members                                | Only you                                | Invite members, with [roles](../account-and-access/team-members-and-roles.md) |
+| Public and private repositories                                | Yes                                | Yes                                |
+| [Projects without a Git repository](../account-and-access/account-management.md#creating-a-project)                                | Yes                                | Yes                                |
+| [CI and monitoring build modes](../platform-fundamentals/build-modes.md)                                | Yes                                | Yes                                |
+| [Build names](../how-to-guides/ci-pipelines/monorepos-setup.md), [parallel](../how-to-guides/ci-pipelines/parallel-testing-sharding.md) and [subset builds](../how-to-guides/ci-pipelines/subset-builds.md) | Yes | Yes |
+| [Approve and reject builds](../review-workflow/review-a-build.md)                                | Yes                                | Yes                                |
+| [GitHub](../integrations/github-integration.md) and [GitLab](../integrations/gitlab-integration.md) commit statuses and pull request comments | Yes                                | Yes                                |
+| [Flaky test detection](../reliability-and-flakiness/flaky-test-detection.md)                                | Yes                                | Yes                                |
+| [Webhooks](../integrations/webhooks.md)                                | Yes                                | Yes                                |
+| [AI agent features](../../agents/README.md): MCP server, CLI, agent skills                                | Yes                                | Yes                                |
+| [Deployments](../deployments/README.md)                                | Yes                                | Yes                                |
+| [Deployment access protection](../deployments/access-protection.md)                                | Public, Standard protection                   | Adds All deployments                                |
+| [Custom domains](../deployments/urls-and-domains.md#custom-domain) for deployments                                | No                                | Yes                                |
+| [Media share pages](../media/share-links-retention-and-limits.md)                                | Public only, 30-day retention, 50 MB per file | Team-only or public, 1-year retention, 500 MB per file      |
+| [Slack](../integrations/slack-integration.md), [Microsoft Teams](../integrations/microsoft-teams-integration.md), [Discord](../integrations/discord-integration.md) and [automations](../review-workflow/automations.md) | No | Yes |
+| [GitHub SSO](../account-and-access/github-single-sign-on.md) and [SAML SSO](../account-and-access/saml-single-sign-on.md)               | No                                | Paid add-ons                                |
+
+[Enterprise](#enterprise-plan) includes everything in Pro.
+
 ### Hobby plan
 
 The Hobby plan is free and belongs to your personal account. You can use it for commercial work, and connect repositories from any GitHub organization, private repositories included.
 
-- **Price**: Free
+- **Price**: Free, no credit card required
 - **Screenshots included**: 5,000 / month
 - **Extra screenshots**: Not available. When you reach the limit, uploads pause until the next billing period.
-- **Members**: Only you
+- **Members**: Only you. A private project on a personal account is visible to you alone.
 - **Media sharing**: public share pages, 30-day retention, 50 MB per file
 
 ### Pro plan
 
-Designed for teams, with usage-based pricing. Pro adds two things to Hobby:
+Designed for teams, with usage-based pricing. Pro includes everything in Hobby, and adds:
 
 - **No hard screenshot limit.** Screenshots beyond the included volume are billed at the per-screenshot rate, so uploads keep going instead of pausing. You can cap the extra cost with [spend management](spend-management.md#manage-your-spend).
 - **Team collaboration.** Invite members to your team, so several people review and approve builds.
+- **Chat notifications and automations.** Connect [Slack](../integrations/slack-integration.md), [Microsoft Teams](../integrations/microsoft-teams-integration.md) or [Discord](../integrations/discord-integration.md), and post build events to channels with [automations](../review-workflow/automations.md).
+- **Custom domains for deployments.** Serve production [deployments](../deployments/README.md) from a [domain you own](../deployments/urls-and-domains.md#custom-domain). During the Pro trial, custom domains unlock once you add a payment method.
+- **Access protection for all deployments.** The [All deployments](../deployments/access-protection.md#all-deployments) mode requires sign-in on the production domain too.
+- **Team-only media.** [Media share pages](../media/share-links-retention-and-limits.md) can be restricted to the team, with larger files and longer retention.
 
 Plan details:
 
