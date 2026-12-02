@@ -2,7 +2,8 @@
 description: >-
   Reference for @argos-ci/storybook: capture stories with the Storybook Vitest
   addon or Test Runner, choose which stories are captured, set viewports,
-  modes, and fit-to-content, and take screenshots in play functions.
+  modes, and fit-to-content, take screenshots in play functions, and detect
+  Argos captures with isArgos().
 ---
 
 # Storybook SDK reference (@argos-ci/storybook)
@@ -149,6 +150,59 @@ export default {
 ```
 
 Set it in `.storybook/preview.js` to apply it to every story. A story's `diff` wins over the `diff` option of the plugin. `diff` replaces the `threshold` option, see [Migrate from threshold](../learn/platform-fundamentals/how-argos-detects-visual-differences.md#migrate-from-threshold).
+
+### Detect an Argos capture
+
+`isArgos()` tells your preview or your components that a story is rendered for an Argos screenshot. Argos already stops CSS animations and transitions before each screenshot; use `isArgos()` to turn off what it can't, such as JavaScript animations, random data or live data. It is the Argos equivalent of Chromatic's `isChromatic()`.
+
+{% code title=".storybook/preview.tsx" %}
+```tsx
+import type { Preview } from "@storybook/react-vite";
+import { MotionConfig } from "motion/react";
+import { isArgos } from "@argos-ci/storybook";
+
+const preview: Preview = {
+  decorators: [
+    // Skip Motion animations in Argos screenshots.
+    (Story) => (
+      <MotionConfig skipAnimations={isArgos()}>
+        <Story />
+      </MotionConfig>
+    ),
+  ],
+};
+
+export default preview;
+```
+{% endcode %}
+
+`isArgos()` returns `true` while Argos captures the story, whether or not the run uploads the screenshots. It returns `false` everywhere else: when you browse Storybook, in a [deployed Storybook](../learn/deployments/), and in your app.
+
+* **With the Vitest addon**, there is nothing to set up: it is `true` in every story test the Argos plugin runs.
+* **With Test Runner**, call `argosPreVisit(page)` in the `preVisit` hook, which runs before each story renders:
+
+{% code title=".storybook/test-runner.ts" %}
+```ts
+import type { TestRunnerConfig } from "@storybook/test-runner";
+import {
+  argosPreVisit,
+  argosScreenshot,
+} from "@argos-ci/storybook/test-runner";
+
+const config: TestRunnerConfig = {
+  async preVisit(page) {
+    await argosPreVisit(page);
+  },
+  async postVisit(page, context) {
+    await argosScreenshot(page, context);
+  },
+};
+
+export default config;
+```
+{% endcode %}
+
+Call `isArgos()` while the story renders, in a decorator, a loader or a component, not at the top level of a module. Test Runner loads `.storybook/preview` before `argosPreVisit` runs, so a value read when the module loads stays `false`.
 
 ### Choose which stories are captured
 
@@ -426,6 +480,16 @@ Read more in the [Storybook documentation](https://storybook.js.org/docs/api/por
 
 ### API Overview
 
+#### `@argos-ci/storybook`
+
+#### isArgos()
+
+Returns `true` when the story is rendered for an Argos screenshot, and `false` otherwise. See [Detect an Argos capture](#detect-an-argos-capture).
+
+```ts
+import { isArgos } from "@argos-ci/storybook";
+```
+
 #### `@argos-ci/storybook/vitest-plugin`
 
 Exposes the Vitest plugin to capture screenshots of your Storybook stories during tests.
@@ -491,6 +555,12 @@ export default config;
 * **`page`**: The [Playwright Page](https://playwright.dev/docs/api/class-page) instance.
 * **`context`**: The test context provided by the Storybook test runner.
 * **`options`**: Customizable options for `argosScreenshot`. Explore [available options](playwright.md#argosscreenshothandler-name-options); `viewports` is not supported. As with the Vitest plugin, waiting for `aria-busy` is off unless you set `stabilize: { waitForAriaBusy: true }`.
+
+#### argosPreVisit(page)
+
+Let the stories detect the Argos capture with [`isArgos()`](#detect-an-argos-capture). Call it in the `preVisit` hook of the Storybook Test Runner, which runs before each story renders.
+
+* **`page`**: The [Playwright Page](https://playwright.dev/docs/api/class-page) instance.
 
 ### Additional Resources
 
