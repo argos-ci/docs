@@ -24,6 +24,7 @@ Both select baselines automatically and gate the pull request, so the review wor
 | `CHROMATIC_PROJECT_TOKEN`                          | `ARGOS_TOKEN`                                                                      |
 | TurboSnap (`--only-changed`)                       | [`vitest --changed` + subset builds](../../../sdks-reference/storybook.md#capture-only-changed-stories) / [sharding](../ci-pipelines/parallel-testing-sharding.md) |
 | Modes (viewports, themes, globals)                 | [Storybook story modes](../visual-coverage/storybook-story-modes.md)             |
+| `isChromatic()` from `chromatic/isChromatic`       | [`isArgos()`](../../../sdks-reference/storybook.md#detect-an-argos-capture) from `@argos-ci/storybook` |
 | Publish Storybook (`chromatic` hosting + permalinks) | `argos deploy ./storybook-static` → [Deployments](../../deployments/)          |
 | `@chromatic-com/playwright` + `--playwright`       | `@argos-ci/playwright` reporter + `argosScreenshot`                              |
 | `@chromatic-com/cypress` + `--cypress`             | `@argos-ci/cypress` + `cy.argosScreenshot`                                       |
@@ -38,6 +39,8 @@ Both select baselines automatically and gate the pull request, so the review wor
 ```bash
 npm uninstall chromatic @chromatic-com/storybook
 ```
+
+If your code imports `isChromatic` from `chromatic/isChromatic`, this breaks it: replace it with `isArgos()`, see [Migrating Chromatic features](#migrating-chromatic-features).
 {% endstep %}
 
 {% step %}
@@ -213,6 +216,24 @@ Chromatic modes map to [Storybook story modes](../visual-coverage/storybook-stor
 <summary>Interaction tests (play functions)</summary>
 
 Your `play` functions keep working. Call `argosScreenshot(ctx, "name")` inside a play function to capture a specific interaction state. See the [Storybook quickstart](../../../quickstart/storybook-quickstart/).
+
+</details>
+
+<details>
+
+<summary>isChromatic() (detect a capture)</summary>
+
+Replace `isChromatic()` with `isArgos()` from `@argos-ci/storybook`. It returns `true` when a story is rendered for an Argos screenshot:
+
+```diff
+- import isChromatic from "chromatic/isChromatic";
++ import { isArgos } from "@argos-ci/storybook";
+
+- if (isChromatic()) {
++ if (isArgos()) {
+```
+
+Call it while the story renders, in a decorator, a loader or a component. With Test Runner, also call `argosPreVisit(page)` in the `preVisit` hook. See [Detect an Argos capture](../../../sdks-reference/storybook.md#detect-an-argos-capture).
 
 </details>
 

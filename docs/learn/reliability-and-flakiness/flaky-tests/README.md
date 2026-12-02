@@ -33,6 +33,7 @@ Most stabilization is automatic. The Argos SDK stabilizes every screenshot by de
 * **Wait for CSS background images to load.** Flag elements with `data-visual-test-wait-bg-img` so Argos waits for their backgrounds — or extend the check to the whole page. → [Wait for background images](wait-for-background-images.md)
 * **Freeze animated GIFs.** GIFs are paused on their first frame by default so they don't capture a random frame on each run. → [Pause animated GIFs](pause-gifs.md)
 * **Stop animations before capturing.** The Playwright SDK takes screenshots with CSS animations and transitions stopped, and pauses SVG animations that loop forever. → [Playwright SDK reference](../../../sdks-reference/playwright.md)
+* **Turn off JavaScript animations and random data in Storybook.** Check `isArgos()` in a decorator to skip them when Argos captures a story. → [Detect an Argos capture](../../../sdks-reference/storybook.md#detect-an-argos-capture)
 * **Make dates and times deterministic.** Hide or freeze any value that changes between runs. → [Stabilize date & time](stabilize-date-and-time.md)
 * **Reduce text rendering differences.** Disable subpixel text and font hinting so glyphs vary less between machines. → [Stabilize text rendering](stabilize-text-rendering.md)
 * **Run the same environment everywhere, and tame rendering quirks.** Use the same OS and browser locally and on CI, and smooth over properties like `border-radius`. → [Browser glitches](browser-glitches.md)
