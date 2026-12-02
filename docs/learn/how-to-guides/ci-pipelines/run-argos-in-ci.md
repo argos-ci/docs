@@ -183,7 +183,7 @@ On a CI provider that isn't in the table above, such as Jenkins or Bitbucket Pip
 | `ARGOS_TOKEN`                                                         | Project token. Required, except with GitHub Actions OIDC or tokenless authentication.                                      |
 | `ARGOS_PROJECT`                                                       | Project to upload to, as `owner/project`. Required with a [token linked to several projects](../../account-and-access/project-tokens.md#use-a-token-linked-to-several-projects). |
 | `ARGOS_BRANCH`                                                        | Branch of the build.                                                                                                        |
-| `ARGOS_COMMIT`                                                        | Commit of the build, as a full 40-character SHA.                                                                            |
+| `ARGOS_COMMIT`                                                        | Commit of the build, as a full SHA: 40 characters, or 64 in a SHA-256 repository.                                           |
 | `ARGOS_PR_NUMBER`                                                     | Number of the pull request associated with the build.                                                                       |
 | `ARGOS_PR_HEAD_COMMIT`                                                | Head commit of the pull request, when the build commit is a merge commit. Argos posts its status there.                    |
 | `ARGOS_PR_BASE_BRANCH`                                                | Base branch of the pull request.                                                                                            |

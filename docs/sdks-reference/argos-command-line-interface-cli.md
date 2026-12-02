@@ -247,13 +247,13 @@ argos upload ./screenshots --project my-account/my-project
 
 `argos upload` detects the commit, branch, and pull request from your CI environment — or from the local Git repository when running outside CI. See [CI providers detected automatically](../learn/how-to-guides/ci-pipelines/run-argos-in-ci.md#ci-providers-detected-automatically) for the providers it recognizes and the variables it reads on each. To override detection, set these environment variables (there are no flag equivalents):
 
-| Environment variable   | Description                                                                         |
-| ---------------------- | ----------------------------------------------------------------------------------- |
-| `ARGOS_COMMIT`         | Commit SHA of the build. Must be a full 40-character SHA — short SHAs are rejected. |
-| `ARGOS_BRANCH`         | Branch of the build.                                                                |
-| `ARGOS_PR_NUMBER`      | Number of the pull request associated with the build.                               |
-| `ARGOS_PR_HEAD_COMMIT` | Head commit of the pull request.                                                    |
-| `ARGOS_PR_BASE_BRANCH` | Base branch of the pull request.                                                    |
+| Environment variable   | Description                                                                                          |
+| ---------------------- | ---------------------------------------------------------------------------------------------------- |
+| `ARGOS_COMMIT`         | Full commit SHA of the build: 40 characters, or 64 in a SHA-256 repository. Short SHAs are rejected. |
+| `ARGOS_BRANCH`         | Branch of the build.                                                                                 |
+| `ARGOS_PR_NUMBER`      | Number of the pull request associated with the build.                                                |
+| `ARGOS_PR_HEAD_COMMIT` | Head commit of the pull request.                                                                     |
+| `ARGOS_PR_BASE_BRANCH` | Base branch of the pull request.                                                                     |
 
 In a non-Git environment, `ARGOS_COMMIT` and `ARGOS_BRANCH` are required — without them the upload fails with "Argos requires a branch and a commit to be set".
 
@@ -297,7 +297,7 @@ These commands read data, so a project token is enough.
 argos build list --branch main --limit 10
 ```
 
-`--branch` and `--commit` keep the builds of one branch or one commit. `--commit` takes a full 40-character SHA; to match a shorter one, use `--search`, which matches the build name, part of the branch, or the start of the commit. A project token linked to a single project reads that project; with a [personal access token](#project-tokens-and-personal-access-tokens), pass `--project owner/project` or set `ARGOS_PROJECT`.
+`--branch` and `--commit` keep the builds of one branch or one commit. `--commit` takes a full SHA (40 characters, or 64 in a SHA-256 repository); to match a shorter one, use `--search`, which matches the build name, part of the branch, or the start of the commit. A project token linked to a single project reads that project; with a [personal access token](#project-tokens-and-personal-access-tokens), pass `--project owner/project` or set `ARGOS_PROJECT`.
 
 A `<buildReference>` is a build number or a full Argos build URL; with a number, add `--project team/project`, since a URL already carries it.
 
