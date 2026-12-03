@@ -23,8 +23,8 @@ A build goes through three stages:
 Argos assigns each build a type that describes how it is compared:
 
 * **Check**: The standard build on a feature branch — compared against a baseline and awaiting review when changes are detected.
-* **Auto-approved**: A build on an [auto-approved branch](baseline-build.md#auto-approved-branches) (your default branch by default) — approved automatically so it can serve as a future baseline.
-* **Orphan**: A build with [no baseline to compare against](baseline-build.md#orphan-builds) — expected for a project's first builds.
+* **Auto-approved**: A build on an [auto-approved branch](baseline-build.md#auto-approved-branches) (your default branch by default), outside a pull request — approved automatically so it can serve as a future baseline. Also called a [reference build](baseline-build.md#auto-approved-builds).
+* **Orphan**: A build with [no baseline to compare against](baseline-build.md#orphan-builds), so every screenshot is added — expected for a project's first builds.
 * **Skipped**: A build [intentionally marked as skipped](../how-to-guides/ci-pipelines/skipping-a-build.md) — reports success without screenshots.
 
 ### Review

@@ -83,7 +83,7 @@ Your tests capture screenshots on the target branch — daily, weekly, or before
 {% step %}
 ### Compare with the latest approved build
 
-Argos compares the screenshots against the most recently approved monitoring build.
+Argos compares the screenshots against the latest approved monitoring build with the same [build name](../how-to-guides/ci-pipelines/monorepos-setup.md). Until you approve one, there is nothing to compare with: see [Before a build is approved](#before-a-build-is-approved).
 {% endstep %}
 
 {% step %}
@@ -98,6 +98,20 @@ If differences are found, Argos notifies you — enable [Slack notifications](..
 Monitoring builds report to your Git provider exactly like CI builds: Argos posts a [commit status](../integrations/github-integration.md#commit-status-names) (`argos`, or `argos/<build-name>`) on the commit the screenshots were captured from — including on a pull request, if the commit belongs to one. When changes are detected, the status is **failure** with the description "waiting for your decision" — or **pending**, if your project [reports the wait as pending](../integrations/github-integration.md#status-while-awaiting-review) — and it turns to **success** once the build is approved.
 
 The difference with CI mode is auto-approval: a CI build on an auto-approved branch (such as your default branch, outside a pull request) passes automatically, while a monitoring build is never auto-approved — a detected change always waits for a review.
+
+#### Before a build is approved
+
+A monitoring build with no approved build of the same name to compare with is an [orphan](baseline-build.md#orphan-builds). This is the case for your first monitoring build:
+
+* Every screenshot is **added**, since there is nothing to compare it with.
+* The build concludes with **Changes detected**, and its commit status waits for your decision until someone approves it.
+
+Builds keep being orphans until you approve one. If you upload a second build with the same name without approving the first, the second is an orphan too: it is never compared with the first one. Approve the build whose screenshots are right, and it becomes the baseline of the next builds with that name.
+
+* **The latest approved build is the baseline**, in the order the builds were uploaded, not the order they were approved in. Approving an older build doesn't replace a newer approved one.
+* **A rejected build is never a baseline.**
+
+This differs from CI mode, where an orphan counts as approved when Argos looks for a baseline, so it can serve as one without a review. See [When the baseline must be approved](baseline-build.md#when-the-baseline-must-be-approved).
 
 #### When to use Monitoring mode
 

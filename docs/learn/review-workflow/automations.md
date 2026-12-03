@@ -29,7 +29,7 @@ Automations are available on team projects, and the tab requires permission to v
 Conditions narrow a rule so it only fires on the builds you care about. Every condition you add must match.
 
 * **Build conclusion** — `no changes` or `changes detected`.
-* **Build type** — `reference`, `check`, or `orphan`. See [build types](../platform-fundamentals/README.md#build-types).
+* **Build type** — **Auto-approved**, **Check**, **Orphan**, or **Skipped**. See [build types](../platform-fundamentals/README.md#build-types).
 * **Build mode** — `CI` or `monitoring`. See [build modes](../platform-fundamentals/build-modes.md).
 * **Build name** — an exact build name, useful when your CI [splits builds](../how-to-guides/ci-pipelines/monorepos-setup.md).
 * **Build branch** — an exact branch name, or a glob pattern such as `release/*`.
@@ -108,7 +108,7 @@ Send a test notification to confirm the channel receives it, then save the autom
 
 **When** Build Completed · **If** Build conclusion is `changes detected` and Build type is `check` · **Then** notify your review channel.
 
-This skips builds with no changes and skips reference builds, so the channel only hears about work that actually needs a human.
+This skips builds with no changes and skips [auto-approved builds](../platform-fundamentals/baseline-build.md#auto-approved-builds), so the channel only hears about work that actually needs a human.
 
 </details>
 

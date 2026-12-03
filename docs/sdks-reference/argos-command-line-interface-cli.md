@@ -317,7 +317,7 @@ argos test list --project team/project --limit 20 --json
 argos test list --project team/project --build-name unit --search carousel
 ```
 
-A test is listed when it appeared in the latest reference build of its build name, so tests that were deleted, renamed, or skipped drop out on their own.
+A test is listed when it appeared in the latest [auto-approved build](../learn/platform-fundamentals/baseline-build.md#auto-approved-builds) of its build name, so tests that were deleted, renamed, or skipped drop out on their own.
 
 A high occurrence count or flakiness score is a strong flakiness signal. Take the diff's `test.id` and look at the whole test — the CLI equivalent of the [test page](../learn/reliability-and-flakiness/test-page.md):
 

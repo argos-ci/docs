@@ -25,7 +25,7 @@ Tests are sorted by **flakiness score** (descending). The tests at the top are t
 * **Last change**: The most recent change detected on an auto-approved build during the selected period.
 * **Flakiness**: A score that summarizes how flaky a test is based on its stability and consistency.
 * **Changes**: The number of changes detected for the test during the selected period.
-* **Stability**: The ratio of changes to total reference builds. A lower stability rate means the test is more likely to be flaky.
+* **Stability**: The ratio of changes to total [auto-approved builds](../platform-fundamentals/baseline-build.md#auto-approved-builds). A lower stability rate means the test is more likely to be flaky.
 * **Consistency**: The ratio of one-off changes to total changes. A lower consistency rate means the test is more likely to be flaky.
 
 ### Filter and time range
@@ -44,5 +44,5 @@ The account-level **Tests** dashboard aggregates the active tests across every p
 1. Select your account or team in Argos.
 2. Select the **Tests** tab.
 
-It shows the same flakiness, stability, and consistency metrics as the project dashboard, plus a **Project** column so you can tell where each test comes from. A test counts as **active** when it appears in the latest reference build for its build name. You only see tests from projects you have access to.
+It shows the same flakiness, stability, and consistency metrics as the project dashboard, plus a **Project** column so you can tell where each test comes from. A test counts as **active** when it appears in the latest auto-approved build for its build name. You only see tests from projects you have access to.
 
