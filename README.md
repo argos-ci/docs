@@ -14,6 +14,7 @@ This repository holds two GitBook spaces:
   - [docs/learn/](docs/learn/) — conceptual guides and how-tos
   - [docs/sdks-reference/](docs/sdks-reference/) — SDK and CLI reference
 - [api-reference/](api-reference/) — the REST API reference space (introduction, pagination, rate limits, errors, and the OpenAPI spec)
+- [scripts/](scripts/) — generators for pages built from Argos itself, such as the [MCP server tools](docs/agents/mcp-tools.md) list (`pnpm mcp-tools`)
 
 ## Contributing
 

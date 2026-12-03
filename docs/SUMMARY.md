@@ -107,6 +107,7 @@
 
 * [Argos for AI agents](agents/README.md "Overview")
 * [Argos MCP server](agents/mcp-server.md "MCP server")
+* [MCP server tools](agents/mcp-tools.md "MCP tools")
 * [Agent skills](agents/agent-skills.md)
 * [AI-ready docs](agents/ai-ready-docs.md)
 
