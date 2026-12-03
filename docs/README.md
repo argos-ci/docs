@@ -42,7 +42,7 @@ For where the cloud service stores your data, its SOC 2 and GDPR compliance, and
 
 ### Get started
 
-Ready to add Argos to your project? Pick your framework in the [Quickstart](quickstart/README.md) — you'll upload your first build and see it on a pull request in a few minutes.
+Ready to add Argos to your project? Pick your framework in the [Quickstart](quickstart/README.md), or [let your AI agent install Argos](quickstart/README.md#install-with-an-ai-agent) with a ready-made prompt. You'll upload your first build and see it on a pull request in a few minutes.
 
 ### Explore more
 
