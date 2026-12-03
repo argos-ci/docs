@@ -15,6 +15,10 @@ Before creating or editing any documentation in this repo, read both skills in `
 
 Use them whenever you write, update, or restructure markdown in this repository — under `docs/` (which contains `learn/`, `quickstart/`, `sdks-reference/`, and `agents/`), under `api-reference/`, or anywhere else.
 
+## Generated pages
+
+`docs/agents/mcp-tools.md` lists the tools of the Argos MCP server. `scripts/generate-mcp-tools.mjs` writes it from the Argos OpenAPI specification, where every operation exposed as a tool is marked `x-gitbook-mcp: true`. Don't edit the page by hand: change the script, then run `pnpm install` once and `pnpm mcp-tools`. Run it again when the API gains, loses or renames a tool, and `pnpm mcp-tools --check` to see whether the page is behind production. To list an API change before it ships, pass the path of a specification generated in argos-ci/argos (`pnpm --filter @argos/backend generate-openapi`).
+
 ## Keep the table of contents in sync
 
 Adding a page is not enough: register it in `docs/SUMMARY.md`, and link it from the relevant section `README.md` so it is reachable by navigation.
