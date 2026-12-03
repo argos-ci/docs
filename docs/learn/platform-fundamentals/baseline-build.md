@@ -19,7 +19,7 @@ Argos selects the baseline by finding the closest build in your Git history that
 **Criteria on the candidate build itself:**
 
 * **It is complete.** Argos has finished processing it.
-* **Its tests passed.** None of the tests that produced the screenshots failed.
+* **Its tests passed.** None of the tests that produced the screenshots failed. Argos learns this from the test results that the [Playwright reporter](../../sdks-reference/playwright.md#retries-and-baseline-eligibility) and the Cypress [`registerArgosTask`](../../sdks-reference/cypress.md#registerargostaskon-config-options) send with the screenshots. A build uploaded without test results, with the CLI for example, counts as passed.
 * **It is not a** [**subset**](../how-to-guides/ci-pipelines/subset-builds.md)**.** It uploaded the full set of snapshots.
 * **It has no active rejection.** A build whose changes were rejected (and the rejection not [dismissed](../review-workflow/review-a-build.md)) can never serve as a baseline, whatever its type.
 
@@ -30,7 +30,7 @@ Argos selects the baseline by finding the closest build in your Git history that
 
 #### When the baseline must be approved
 
-The baseline must be **approved**: an auto-approved build, an [orphan](#orphan-builds), or a check build with an approved review or a merged pull request. Argos waives this in two cases:
+The baseline must be **approved**: an [auto-approved build](#auto-approved-builds), an [orphan](#orphan-builds), or a check build with an approved review or a merged pull request. Argos waives this in two cases:
 
 * **The baseline branch is an [auto-approved branch](#auto-approved-branches)** and the new build isn't tied to a pull request, since merging into that branch counts as approving it.
 * **The new build's pull request is [stacked](../review-workflow/stacked-pull-requests.md) on another one**: its baseline branch is the head branch of another open pull request. The build of the pull request below is used even before it's approved, since that pull request is still in review.
@@ -111,8 +111,37 @@ To compare against a specific branch or commit instead of the automatically sele
 
 If `ARGOS_REFERENCE_COMMIT` is the build's own commit, Argos skips builds on that commit at first and searches its ancestors instead. Only when none of them qualifies does it fall back to an approved build on the same commit and branch (the last step of the [search order](#when-the-baseline-must-be-approved)).
 
+### Auto-approved builds
+
+An **auto-approved build** is a CI build that runs on an [auto-approved branch](#auto-approved-branches) and isn't tied to a pull request. It's also called a **reference build**, the name of its type inside Argos. It has nothing to do with `ARGOS_REFERENCE_COMMIT` and `ARGOS_REFERENCE_BRANCH`, which [choose the baseline](#choose-a-custom-baseline-via-sdk) of a build.
+
+Argos approves it as soon as it's complete:
+
+* **Its commit status passes**, even when it has changes: "…, automatically approved".
+* **Nobody reviews it.** The **Submit review** button is disabled with "Build is auto-approved".
+* **It can serve as a baseline right away**, for the builds whose merge base is its commit or one of its descendants.
+* **[Flaky test detection](../reliability-and-flakiness/flaky-test-detection.md) learns from it**, since a change on an auto-approved build means a test changed on its own.
+
+To create one, run your tests on an auto-approved branch outside a pull request. In practice, run your pipeline on every push to your default branch: each merged pull request then produces an auto-approved build, and the baseline moves forward with your code.
+
+A build in [Monitoring mode](build-modes.md#monitoring-mode) is never auto-approved. Approve it to make it a baseline.
+
 ### Orphan builds
 
-An **orphan build** is a build for which Argos found no baseline to compare against. This is expected for a project's first builds: once a build on your baseline branch is approved (or auto-approved), subsequent builds find their baseline automatically.
+An **orphan build** is a build for which Argos found no baseline to compare against. Its build page says **No baseline yet**.
+
+* **Every screenshot is added**, since there is nothing to compare it with.
+* **The build concludes with Changes detected**, so its commit status waits for your decision until someone approves it.
+* **In CI mode, it can serve as a baseline without a review.** An orphan counts as approved when Argos looks for a baseline, as long as nobody rejected it. In [Monitoring mode](build-modes.md#before-a-build-is-approved), an orphan becomes a baseline only once it's approved.
+
+#### A project's first build
+
+What the first build becomes depends on where it runs:
+
+* **On an auto-approved branch, outside a pull request**, it's an [auto-approved build](#auto-approved-builds), not an orphan. Its screenshots are all added, its status passes, and it's the baseline of the next builds.
+* **In a pull request, or on another branch**, it's an orphan. Pull request builds keep being orphans until a build exists on your baseline branch, so run your pipeline on your default branch first.
+* **In Monitoring mode**, it's an orphan, and so are the next builds with the same name until you approve one.
+
+Once a build on your baseline branch is approved (or auto-approved), subsequent builds find their baseline automatically.
 
 A build is also an orphan when its closest eligible build is more than [5,000 commits](#when-the-baseline-must-be-approved) behind its merge base. This can happen to a suite that doesn't run on every commit of the baseline branch, for example one that runs only when its files change (a `paths` filter in GitHub Actions). Unrelated merges then move the baseline branch away from the suite's last build. To keep a baseline within reach, run the suite on the baseline branch regularly, on every push or on a schedule, or name its baseline with [`ARGOS_REFERENCE_COMMIT`](#choose-a-custom-baseline-via-sdk).

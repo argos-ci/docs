@@ -23,6 +23,32 @@ You can open a build from several places:
 
 The build page shows each screenshot with its **baseline** (the reference) next to the **changes** (the new screenshot), and highlights the visual diff between them. See [How Argos detects visual differences](../platform-fundamentals/how-argos-detects-visual-differences.md) for how the diff is computed, and use [Tags](tags.md) to filter the screenshot list down to what you care about.
 
+### Snapshot statuses
+
+Each snapshot of a build has a status, and the snapshot list groups snapshots by status. The **Status** column gives the value the [CLI](../../sdks-reference/argos-command-line-interface-cli.md#inspecting-builds-and-tests) and the [API](https://argos-ci.com/docs/api-reference) return.
+
+| Group in the list              | Status         | What it means                                                                                                               | Needs a review                 |
+| ------------------------------ | -------------- | --------------------------------------------------------------------------------------------------------------------------- | ------------------------------ |
+| **Framework test failures**    | `failure`      | A screenshot your test framework took when a test failed on its last attempt, to help you debug it.                         | No                             |
+| **Framework retried failures** | `retryFailure` | A failure screenshot of an attempt the framework then retried.                                                              | No                             |
+| **Changed**                    | `changed`      | The snapshot differs from its baseline.                                                                                     | Yes                            |
+| **Added**                      | `added`        | The baseline has no snapshot with this name.                                                                                | Yes                            |
+| **Removed**                    | `removed`      | The baseline has a snapshot with this name, but this build didn't upload it.                                                | Yes, except in a subset build  |
+| **Ignored**                    | `ignored`      | The snapshot differs from its baseline, but you [ignored that change](../reliability-and-flakiness/ignored-changes.md).     | No                             |
+| **Unchanged**                  | `unchanged`    | The snapshot matches its baseline.                                                                                          | No                             |
+
+While Argos is still comparing a snapshot, the CLI and the API report it as `pending`.
+
+A build concludes with **Changes detected**, and waits for a review, when at least one snapshot is changed, added, or removed. The other statuses never ask for one. A [subset build](../how-to-guides/ci-pipelines/subset-builds.md) runs only part of your tests, so a missing snapshot may come from a test that didn't run: it lists removed snapshots under **Skipped**, and they don't count as changes.
+
+#### Added and removed snapshots
+
+An added snapshot has nothing to compare with: the baseline pane says **New screenshot**, and the changes pane shows the snapshot. A removed snapshot is the reverse: the baseline pane shows it, and the changes pane says **Removed screenshot**.
+
+Both are changes, approved with the rest of the build. Once the build serves as a baseline, the added snapshot is the baseline of its name, and the removed one is no longer part of the baseline.
+
+In an [orphan build](../platform-fundamentals/baseline-build.md#orphan-builds), Argos has no baseline at all, so every snapshot is added.
+
 ### Choose how the snapshot list is shown
 
 The **Display options** button, next to the filter button at the top of the build sidebar, changes how the snapshot list is laid out. Your choices are kept in your browser and apply to every build.
@@ -165,6 +191,29 @@ Add an optional summary in the **Add review summary…** field, written in Markd
 
 As you work through a build, a review-progress chip (for example, **2 / 3 reviewed**) tracks how many changes you've reviewed so far.
 
+#### Accept or reject each change
+
+While you go through a build, mark each change as accepted (`Y`) or rejected (`N`). Marked changes move to the **Accepted** and **Rejected** groups of the snapshot list, and the review-progress chip counts them. A mark only records your decision on that change: it doesn't change the build's status.
+
+Your marks are saved with your review when you submit it:
+
+* The review popover selects **Reject** when you marked a change as rejected, and **Approve** otherwise.
+* **Approve** records the changes you didn't mark as accepted. A change you marked as rejected stays rejected in your review.
+
+Argos uses the changes you accepted to [carry your approvals over](#when-new-commits-are-pushed) to the next builds.
+
+#### What approving and rejecting do
+
+Approval is per build: a build is approved or rejected as a whole, never screenshot by screenshot. The reviews of the build [decide its status](#how-reviews-decide-the-build-status):
+
+* **An approved build** passes its commit status, and can serve as a [baseline](../platform-fundamentals/baseline-build.md#when-the-baseline-must-be-approved). The baseline is the whole build: every snapshot it uploaded, including a change you marked as rejected.
+* **A rejected build** fails its commit status, and can't be a baseline while the rejection stands.
+
+Approving a build doesn't change the comparisons of builds that already ran. For the next builds, it depends on the [build mode](../platform-fundamentals/build-modes.md):
+
+* **In CI mode**, a pull request is compared with a build of the commit it started from, usually an [auto-approved build](../platform-fundamentals/baseline-build.md#auto-approved-builds) of your baseline branch. Approving a pull request build doesn't change the baseline of other pull requests: the baseline moves forward when the merged code runs on your baseline branch.
+* **In Monitoring mode**, the latest approved build is the baseline, so approving a build makes it the baseline of the next builds with the same name.
+
 #### Draft reviews
 
 You don't have to publish each comment as you go. By default, the comments you add while reviewing are gathered into a **pending review** that stays private to you — each shows a **Pending** badge noting "Only you can see this. It becomes visible when you submit your review." When you submit, all of them are published at once and your reviewers are notified together — GitHub-style.
@@ -242,7 +291,7 @@ Hover the disabled **Submit review** button to see the reason:
 | ------------------------------------------------------ | --------------------------------------------------------------------------------------------------------------- |
 | "You must be a reviewer to approve or reject changes." | Your role on the project can't review builds. See the roles above.                                              |
 | "This build was triggered in a merge queue."           | The build ran in a [merge queue](../integrations/github-integration.md#merge-queue-support).                    |
-| "Build is auto-approved"                               | The build ran on an [auto-approved branch](../platform-fundamentals/baseline-build.md#auto-approved-branches). |
+| "Build is auto-approved"                               | The build is an [auto-approved build](../platform-fundamentals/baseline-build.md#auto-approved-builds).        |
 | "No changes to review"                                 | The build has no changes.                                                                                       |
 
 ### Review from the API

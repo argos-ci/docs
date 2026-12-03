@@ -133,7 +133,7 @@ Besides your `argosScreenshot` screenshots, the reporter uploads what Playwright
 
 * **Failure screenshots** are named after the test's title path, followed by ` #N` from the second attempt and by ` (failed)`: `chromium checkout.spec.ts pays (failed)`, then `chromium checkout.spec.ts pays #2 (failed)`. Argos never compares them with a baseline. A failure of the last retry is listed under **Framework test failures**, failures of earlier attempts under **Framework retried failures**.
 * **A trace** goes with every snapshot of its attempt: the `argosScreenshot` screenshots and the failure screenshot. With `trace: "on-first-retry"`, only attempt #2 records a trace.
-* **An `argosScreenshot` taken in several attempts** keeps its name, so Argos receives the one from the last attempt that took it.
+* **An `argosScreenshot` taken in several attempts** keeps its name, so Argos receives the one from the last attempt that took it. See [Retried tests](#retried-tests).
 * **`screenshot: "on"`** also records a screenshot of every passing test. The reporter uploads it without ` (failed)`, and Argos compares it with a baseline like your own screenshots. Use `"only-on-failure"` to keep failures only.
 
 The reporter has no option of its own for these artifacts: turning them off in Playwright keeps your `argosScreenshot` screenshots, while `uploadToArgos: false` stops the whole upload.
@@ -141,6 +141,24 @@ The reporter has no option of its own for these artifacts: turning them off in P
 #### Open a trace
 
 In a build, a snapshot with a trace shows a **Trace** link in the **Metadata** panel of the right sidebar. It opens the trace in the hosted [Playwright Trace Viewer](https://trace.playwright.dev), so you don't download it or run `npx playwright show-trace`. When the snapshot has no trace of its own, the link can open the trace of another attempt and says so, for example **Trace from retry #2**.
+
+### Retried tests
+
+When Playwright [retries a test](https://playwright.dev/docs/test-retries), each attempt runs your `argosScreenshot` calls again, and Argos keeps one screenshot per name:
+
+* **With the Argos reporter**, a screenshot taken in several attempts keeps its name, so Argos receives the one from the last attempt that took it. Each failed attempt also uploads its own [failure screenshot](#automatic-artifacts), which Argos lists under **Framework retried failures** when the test was retried after it.
+* **Without the reporter**, each attempt writes the screenshot to the same file in `./screenshots` (or the `root` folder), so the upload also gets the one from the last attempt that took it. No failure screenshot or trace is uploaded.
+
+If the last attempt fails before an `argosScreenshot` call, the screenshot uploaded under that name comes from an earlier attempt.
+
+#### Retries and baseline eligibility
+
+A build can serve as a [baseline](../learn/platform-fundamentals/baseline-build.md#how-argos-selects-the-baseline) only if its tests passed. Argos learns this from the status of the Playwright run, which the reporter sends with the screenshots:
+
+* **A test that passes on a retry** is flaky for Playwright, and doesn't fail the run: the build can be a baseline. With Playwright's [`failOnFlakyTests`](https://playwright.dev/docs/api/class-testconfig#test-config-fail-on-flaky-tests) option, a flaky test fails the run, and the build can't be one.
+* **A test that fails every attempt** fails the run, and the build can't be a baseline.
+* **With [sharding](#tests-sharding)**, the build's tests passed only if every shard's run passed.
+* **Without the reporter**, Argos receives no test results, so it never rules a build out for failed tests: a build uploaded after a failed run can still become a baseline.
 
 ### Tests Sharding
 
