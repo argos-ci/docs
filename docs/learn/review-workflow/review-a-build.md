@@ -147,6 +147,40 @@ Press `?` on a build page to see the full list of shortcuts. The ones you'll use
 | `C`               | Toggle the comment tool                       |
 | `↵`               | Open the review popover                       |
 
+### Review on a phone
+
+Argos works on phones. Open a build from the pull request comment, a notification or a link a teammate sent, and on a phone the build page switches to a review screen made for touch. Your verdict counts the same as one given from a computer.
+
+![The review screen on a phone, the snapshot list and the Details sheet](../../.gitbook/assets/review-on-a-phone.png)
+
+The screenshot takes the screen, with the strip that locates the changes on its left. One row of buttons below it follows the order a change is checked:
+
+* **Comment** — arms the comment tool: the next tap on the screenshot pins a comment there.
+* **Next change** — says how many changes the snapshot has, then zooms to each one in turn and shows which one is on screen, such as `2 / 9`.
+* **Changes overlay** — shows or hides the red overlay of changed pixels.
+* **Other side** — shows the other side while you hold it, then goes back when you let go.
+* **Reject** and **Accept** — mark the change. A mark fills its button solid, and a stamp flashes over the screenshot because accepting moves straight to the next snapshot.
+
+On the screenshot itself:
+
+* Tap the left or right edge to go to the previous or next snapshot.
+* Pinch to zoom, and double tap or press the fit button to fit the screenshot again.
+* The side menu in the bottom left corner switches between **Baseline**, **Changes**, **Swipe** and **Onion skin** (the last two when the snapshot has both sides).
+
+The rest opens as sheets. Drag a sheet by its handle to resize it or close it:
+
+* Tap the snapshot's name in the header for the **snapshot list**: search, status chips that scroll to their group, the review progress of each group, and **Submit review** pinned at the bottom. The list opens large and goes full screen when you drag it up or tap its handle.
+* Tap the info button for **Details**, with **Snapshot**, **Build** and **Activity** tabs: the snapshot's metadata and variants, **Ignore change**, the build, and the comments. The comment form shows **Post comment** and **Add to review** buttons, since a phone has no `Alt` key.
+* **Submit your review** shows your progress by verdict, a summary field and the **Comment**, **Reject** and **Approve** buttons, as on a computer.
+
+On the build overview, **Submit review** sits beside **Review changes** at the bottom of the screen, so you can rule on a build without opening a snapshot.
+
+The phone layout applies under 768px wide, and to a phone held in landscape. Tablets keep the desktop layout. The other pages of the app are laid out for phones too: builds, tests, analytics, settings and team pages fit the screen, each breadcrumb opens its menu with one tap, and wide tables scroll inside their box.
+
+{% hint style="info" %}
+A few tools stay on a computer: side-by-side view, the overlay color and opacity, the zoom buttons, the image actions (copy link, Markdown embed, download), and journeys. A test's page and a shared media show their desktop layout, scaled to the width of the phone.
+{% endhint %}
+
 ### Request reviewers
 
 Use the **Reviewers** section in the build sidebar to request the people you want to weigh in.
