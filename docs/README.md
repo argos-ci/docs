@@ -10,7 +10,7 @@ icon: book-open
 
 Argos is a visual testing platform that catches visual regressions before they reach production. Your tests capture screenshots, Argos compares them against a baseline, and you or your AI agents review the changes on your pull requests.
 
-It works with the tools you already use — Playwright, Storybook, Cypress, Vitest, or any pipeline that produces screenshots. Argos also [compares non-image files](learn/how-to-guides/visual-coverage/compare-non-image-files.md), [detects flaky tests](learn/reliability-and-flakiness/flaky-test-detection.md), and [deploys a preview](learn/deployments/README.md) of your Storybook or static site on every pull request.
+It works with the tools you already use — Playwright, Storybook, Cypress, Vitest, or any pipeline that produces screenshots. Argos also [compares non-image files](learn/how-to-guides/visual-coverage/compare-non-image-files.md), [detects flaky tests](learn/reliability-and-flakiness/flaky-test-detection.md), and [deploys a preview](learn/deployments/README.md) of your Storybook or static site on every pull request. You can review from a computer or a phone: the app is laid out for phones, and the build page has a [review screen made for touch](learn/review-workflow/review-a-build.md#review-on-a-phone).
 
 ### How it works
 
