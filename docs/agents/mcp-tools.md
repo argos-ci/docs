@@ -6,7 +6,7 @@ description: >-
 
 # MCP server tools
 
-The [Argos MCP server](mcp-server.md) exposes 103 tools. Each tool is an operation of the [Argos REST API](https://argos-ci.com/docs/api-reference) that a personal access token or an OAuth token can call, named after the operation's `operationId`, with the same parameters and permissions. Operations only a project token can call, such as uploading a build, are not tools.
+The [Argos MCP server](mcp-server.md) exposes 105 tools. Each tool is an operation of the [Argos REST API](https://argos-ci.com/docs/api-reference) that a personal access token or an OAuth token can call, named after the operation's `operationId`, with the same parameters and permissions. Operations only a project token can call, such as uploading a build, are not tools.
 
 {% hint style="info" %}
 This list is generated from the [OpenAPI specification](https://api.argos-ci.com/v2/openapi.yaml), which marks every operation exposed as a tool with `x-gitbook-mcp: true`. Select a tool to see its parameters and response in the API reference.
@@ -54,6 +54,8 @@ Each table lists:
 | [`listIgnoredChanges`](https://argos-ci.com/docs/api-reference/reference/visual-testing/tests#get-projects-owner-project-ignored-changes)           | List a project's ignored changes     | Read        | `projects:read`  |
 | [`getTest`](https://argos-ci.com/docs/api-reference/reference/visual-testing/tests#get-projects-owner-project-tests-testid)                         | Get a test and its flakiness metrics | Read        | `projects:read`  |
 | [`listTestChanges`](https://argos-ci.com/docs/api-reference/reference/visual-testing/tests#get-projects-owner-project-tests-testid-changes)         | List a test's changes                | Read        | `projects:read`  |
+| [`resolveTest`](https://argos-ci.com/docs/api-reference/reference/visual-testing/tests#post-projects-owner-project-tests-testid-resolve)            | Resolve a test                       | Write       | `reviews:write`  |
+| [`unresolveTest`](https://argos-ci.com/docs/api-reference/reference/visual-testing/tests#post-projects-owner-project-tests-testid-unresolve)        | Unresolve a test                     | Write       | `reviews:write`  |
 
 ### Comments
 

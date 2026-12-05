@@ -32,6 +32,7 @@
   * [Tests dashboard](learn/reliability-and-flakiness/tests-dashboard.md)
   * [Test page](learn/reliability-and-flakiness/test-page.md)
   * [Ignored changes](learn/reliability-and-flakiness/ignored-changes.md)
+  * [Resolve flaky tests](learn/reliability-and-flakiness/resolve-flaky-tests.md)
   * [Fix flaky tests with AI agents](learn/reliability-and-flakiness/fix-flaky-tests-with-ai-agents.md "AI agents")
   * [Stabilize screenshots and fix flaky visual tests](learn/reliability-and-flakiness/flaky-tests/README.md "Stabilize screenshots")
     * [Stabilize text rendering](learn/reliability-and-flakiness/flaky-tests/stabilize-text-rendering.md)

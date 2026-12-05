@@ -1,0 +1,120 @@
+---
+description: >-
+  Mark a flaky test as resolved once your fix lands. Argos watches it and tells
+  the people following it if it flakes again.
+---
+
+# Resolve flaky tests
+
+Fixing a flaky test is half the work: you also want to know the fix held. Resolve the test once the fix lands and Argos keeps watching it. If a build containing the fix shows the test flaking again, Argos marks it as **regressed** and notifies everyone following it.
+
+![A test resolved by a pull request, then caught flaking in a later build](<../../.gitbook/assets/test page regressed.png>)
+
+_A test resolved by a pull request, then caught flaking again in build #128_
+
+### How Argos detects a regression
+
+A resolved test regresses when an [auto-approved build](../platform-fundamentals/baseline-build.md#auto-approved-builds) meets both conditions:
+
+- **It contains the fix.** When the test was resolved in a commit, only builds that ran on that commit or on a later commit that has it in its history count. Argos checks the history with the commits your CI sends and with your Git provider. When the test was resolved without a commit, every auto-approved build created after the resolution counts.
+- **It shows a recurring change.** The build captured a change Argos already saw on an auto-approved build: the same diff, recognized by its fingerprint (see [How Argos recognizes the same change](flaky-test-detection.md#how-argos-recognizes-the-same-change)). A change seen for the first time is what an intentional UI change looks like once it is merged, so it does not regress the test. A new flaky change regresses it the second time it appears.
+
+Only auto-approved builds count, as for the [flakiness metrics](flaky-test-detection.md): a change on a pull request is usually the point of the pull request. [Ignored changes](ignored-changes.md) count too, because an ignored change that comes back means the test still flakes.
+
+When Argos can't tell whether a build contains the fix, for example because your Git provider doesn't know the commit, the build does not regress the test.
+
+{% hint style="info" %}
+Resolving a test doesn't change how its changes are reviewed. To stop a change from asking for review, [ignore it](flaky-test-detection.md#ignore-changes).
+{% endhint %}
+
+### Resolve a test from its page
+
+1. Open the [test page](test-page.md).
+2. Select **Resolve**.
+
+**Resolve** watches every auto-approved build from now on. If the fix hasn't reached your auto-approved branch yet, the builds still running without it would mark the test as regressed too early. Resolve it in the commit carrying the fix instead:
+
+1. Open the menu next to **Resolve** and select **Resolve in a commit…**.
+2. Paste the full commit SHA, usually the merge commit of the pull request that fixed the test.
+3. Select **Resolve**.
+
+The header shows a **Resolved** badge, and the **Activity** feed records who resolved the test and in which commit. Select **Unresolve** to stop watching it.
+
+Resolving a test requires the **review** permission on the project. See [Team members & roles](../account-and-access/team-members-and-roles.md).
+
+### Resolve a test from a pull request
+
+Write a keyword followed by the test ID in the description of the pull request that fixes the test:
+
+```
+The price column animated on load. Wait for the animation to end.
+
+Fixes WEB-XF23D
+```
+
+When the pull request is merged, Argos resolves the test in the merge commit, so only builds that contain the fix can regress it. Nothing happens while the pull request is open, or if it is closed without being merged.
+
+- **Keywords:** `fix`, `fixes`, `fixed`, `close`, `closes`, `closed`, `resolve`, `resolves`, `resolved`, in any case, optionally followed by a colon: `Fixes: WEB-XF23D`.
+- **Several tests:** repeat the keyword, or list the IDs after it: `Fixes WEB-XF23D, WEB-K8P2`.
+- **The test ID** is the last part of the test page URL, also shown in its breadcrumb. It starts with the project name in capitals.
+- **Which tests:** only the tests of the projects linked to the pull request's repository. A description can't resolve a test of another project.
+- **Credit:** the activity feed shows the pull request. When the author's GitHub account is connected to Argos, the resolution is theirs and they follow the test.
+
+This works with pull requests on [GitHub](../integrations/github-integration.md). GitLab merge requests are not supported yet.
+
+{% hint style="success" %}
+Asking an agent to fix the test? Tell it to write `Fixes <test ID>` in its pull request description, so the test resolves itself when you merge. See [Fix flaky tests with AI agents](fix-flaky-tests-with-ai-agents.md).
+{% endhint %}
+
+### Resolve a test from the CLI, the API, or an agent
+
+```bash
+argos test resolve <testId> --commit <sha> --project owner/project
+argos test unresolve <testId> --project owner/project
+```
+
+Both need a [personal access token](../../sdks-reference/argos-command-line-interface-cli.md#project-tokens-and-personal-access-tokens) with review permission. Leave out `--commit` to resolve the test from now on. See [Resolving a flaky test](../../sdks-reference/argos-command-line-interface-cli.md#resolving-a-flaky-test) in the CLI reference.
+
+The same operations are `resolveTest` and `unresolveTest` in the [REST API](https://argos-ci.com/docs/api-reference) and on the [MCP server](../../agents/mcp-server.md). `getTest` returns a test's `resolution`.
+
+### Get notified when a test regresses
+
+When a test regresses, Argos emails the users following it. Resolving a test follows it for you, like commenting does, and so does resolving it from a pull request you authored. Use the bell in the test's **Activity** header to follow or unfollow it. Only members of the project are notified.
+
+To stop these emails for every test, turn off **Tests** in your personal settings, under **Notifications**.
+
+### Find the fixes that didn't hold
+
+The [Tests dashboard](tests-dashboard.md) shows a **Resolved** or **Regressed** badge next to each resolved test. From the CLI:
+
+```bash
+argos test list --resolution regressed --project owner/project --json
+```
+
+A regressed test stays regressed until you act on it. Open its page: the **Activity** feed links to the build that caught it flaking, and the changes list shows what moved. Once it is fixed again, select **Resolve again**, or merge a new pull request that says `Fixes <test ID>`.
+
+### FAQ
+
+<details>
+
+<summary>Why didn't my test regress when it changed?</summary>
+
+Check the three conditions in [How Argos detects a regression](#how-argos-detects-a-regression): the build must be an auto-approved build, it must contain the commit the test was resolved in, and the change must be one Argos already saw. A change that appears for the first time regresses the test only when it comes back.
+
+</details>
+
+<details>
+
+<summary>Can I resolve a test that isn't flaky?</summary>
+
+Yes. Any test can be resolved, and Argos watches it the same way.
+
+</details>
+
+<details>
+
+<summary>What does resolving again do?</summary>
+
+It replaces the previous resolution and clears the regression. Argos starts watching again from the new commit, or from now on.
+
+</details>

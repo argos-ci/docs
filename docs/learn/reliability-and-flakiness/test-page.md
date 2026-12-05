@@ -26,6 +26,8 @@ The page header shows the test name and its status:
 - **Ongoing** — the test still runs. It appeared in the latest build of its build name.
 - **Removed** — it did not, so it was deleted, renamed, or skipped.
 
+Once the test is [resolved](resolve-flaky-tests.md), a **Resolved** or **Regressed** badge sits next to its status, and the button on the right resolves it, unresolves it, or resolves it again.
+
 ### Choose the period
 
 Every number and chart on the page is computed over a period you pick at the top: the last 24 hours, 3 days, 7 days, 30 days, or 90 days. It defaults to the last 7 days, and it lives in the URL — so a link you share opens on the same window you were looking at.
@@ -73,10 +75,11 @@ The **Activity** section in the sidebar is the test's own conversation, separate
 - **Leave a comment** in the composer at the bottom. Comments are written in Markdown, with `/` slash commands for formatting and **@mentions** to notify a teammate.
 - **Reply** to a comment to start a thread, **react** with an emoji, and **resolve** a thread once it's settled — reopening it if it comes back.
 - The feed opens with when Argos first saw the test, then every thread, oldest first.
+- It also records each time the test was [resolved](resolve-flaky-tests.md), with the commit or pull request, each time it was unresolved, and each build that caught it flaking again.
 
 Unlike [build comments](../review-workflow/review-a-build.md#comment-on-exactly-what-changed), a comment on a test posts immediately: there's no pending review to batch it into.
 
-Use the bell in the **Activity** header to **follow** the test and get notified of new comments. Commenting follows it for you.
+Use the bell in the **Activity** header to **follow** the test and get notified of new comments, and of a [regression](resolve-flaky-tests.md#get-notified-when-a-test-regresses) once it is resolved. Commenting or resolving the test follows it for you.
 
 Leaving comments requires a role that can review — see [Team members & roles](../account-and-access/team-members-and-roles.md).
 
@@ -90,6 +93,10 @@ The **Fix with AI** card gives you a prompt to copy into a coding agent working 
 The card expands on its own when the test looks flaky. On a stable test there's nothing to fix, so it stays folded into its header — still one click away.
 
 For what the agent needs to authenticate and what to expect from it, see [Fix flaky tests with AI agents](fix-flaky-tests-with-ai-agents.md).
+
+### Resolve the test once it is fixed
+
+When the fix lands, select **Resolve**, or **Resolve in a commit…** from the menu next to it. Argos then watches the test and tells its followers if it flakes again in a build containing the fix. A merged pull request whose description says `Fixes <test ID>` resolves it for you. See [Resolve flaky tests](resolve-flaky-tests.md).
 
 ### Read the same data from the API or CLI
 

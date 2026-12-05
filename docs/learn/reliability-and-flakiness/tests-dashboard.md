@@ -21,7 +21,7 @@ Tests are sorted by **flakiness score** (descending). The tests at the top are t
 
 ### Columns explained
 
-* **Test**: The latest screenshot uploaded for the test, the test name, and the build name.
+* **Test**: The latest screenshot uploaded for the test, the test name, and the build name. A **Resolved** or **Regressed** badge flags the tests someone [resolved](resolve-flaky-tests.md).
 * **Last change**: The most recent change detected on an auto-approved build during the selected period.
 * **Flakiness**: A score that summarizes how flaky a test is based on its stability and consistency.
 * **Changes**: The number of changes detected for the test during the selected period.
