@@ -356,7 +356,7 @@ To let an agent do the investigation instead, see [Fix flaky tests with AI agent
 
 ### Resolving a flaky test
 
-Once a flaky test is fixed, `test resolve` marks it as resolved: Argos marks it as regressed, and notifies the users following it, when a later auto-approved build containing the fix captures one of its recurring changes again. `test unresolve` stops watching it. Both are the CLI equivalent of the **Resolve** button on the [test page](../learn/reliability-and-flakiness/test-page.md), and both need a [personal access token](#project-tokens-and-personal-access-tokens) with review permission. See [Resolve flaky tests](../learn/reliability-and-flakiness/resolve-flaky-tests.md) for how Argos detects a regression.
+Once a flaky test is fixed, `test resolve` marks it as resolved: Argos marks it as regressed, and notifies the users following it, when a later auto-approved build containing the fix shows it flaking again. `test unresolve` stops watching it. Both are the CLI equivalent of the **Resolve** button on the [test page](../learn/reliability-and-flakiness/test-page.md), and both need a [personal access token](#project-tokens-and-personal-access-tokens) with review permission. See [Resolve flaky tests](../learn/reliability-and-flakiness/resolve-flaky-tests.md) for how Argos detects a regression.
 
 ```bash
 argos test resolve <testId> --commit <sha> --project team/project
