@@ -16,7 +16,7 @@ _A test resolved by a pull request, then caught flaking again in build #128_
 
 A resolved test regresses when an [auto-approved build](../platform-fundamentals/baseline-build.md#auto-approved-builds) contains the fix and shows the test still flakes.
 
-**The build contains the fix** when the test was resolved in a commit and the build ran on that commit or on a later commit that has it in its history. Argos checks the history with the commits your CI sends and with your Git provider. When the test was resolved without a commit, every auto-approved build created after the resolution counts.
+**The build contains the fix** when the test was resolved in a commit and the build ran on that commit or on a later commit that has it in its history. Argos checks the history with the commits your CI sends and with your Git provider. When the test was resolved without a commit, every auto-approved build created after the resolution counts. The build it is compared with must contain the fix too, so the build that brings the fix in never regresses the test: its baseline may have caught the test flaking, and going back to normal there looks like one of its changes.
 
 **The test still flakes** when the build captures a change on it, and either:
 
@@ -95,7 +95,7 @@ The [Tests dashboard](tests-dashboard.md) shows a **Resolved** or **Regressed** 
 argos test list --resolution regressed --project owner/project --json
 ```
 
-A regressed test stays regressed until you act on it. Open its page: the **Activity** feed links to the build that caught it flaking, with how often the test changed since the fix and before when that is what regressed it, and the changes list shows what moved. Once it is fixed again, select **Resolve again**, or merge a new pull request that says `Fixes <test ID>`.
+A regressed test stays regressed until you act on it. Open its page: the **Activity** feed links to the build that caught it flaking, with how often the test changed since the fix and before when that is what regressed it, and the changes list shows what moved. Once it is fixed again, select **Resolve again**, or merge a new pull request that says `Fixes <test ID>`. To stop tracking it instead, select **Unresolve** in the menu next to the button.
 
 ### FAQ
 
