@@ -14,10 +14,14 @@ _A test resolved by a pull request, then caught flaking again in build #128_
 
 ### How Argos detects a regression
 
-A resolved test regresses when an [auto-approved build](../platform-fundamentals/baseline-build.md#auto-approved-builds) meets both conditions:
+A resolved test regresses when an [auto-approved build](../platform-fundamentals/baseline-build.md#auto-approved-builds) contains the fix and shows the test still flakes.
 
-- **It contains the fix.** When the test was resolved in a commit, only builds that ran on that commit or on a later commit that has it in its history count. Argos checks the history with the commits your CI sends and with your Git provider. When the test was resolved without a commit, every auto-approved build created after the resolution counts.
-- **It shows a recurring change.** The build captured a change Argos already saw on an auto-approved build: the same diff, recognized by its fingerprint (see [How Argos recognizes the same change](flaky-test-detection.md#how-argos-recognizes-the-same-change)). A change seen for the first time is what an intentional UI change looks like once it is merged, so it does not regress the test. A new flaky change regresses it the second time it appears.
+**The build contains the fix** when the test was resolved in a commit and the build ran on that commit or on a later commit that has it in its history. Argos checks the history with the commits your CI sends and with your Git provider. When the test was resolved without a commit, every auto-approved build created after the resolution counts.
+
+**The test still flakes** when the build captures a change on it, and either:
+
+- **The change is recurring.** Argos already saw it on an auto-approved build: the same diff, recognized by its fingerprint (see [How Argos recognizes the same change](flaky-test-detection.md#how-argos-recognizes-the-same-change)). A change seen for the first time is what an intentional UI change looks like once it is merged, so on its own it doesn't count. A glitch that comes and goes does: the diff it leaves when it appears and the one it leaves when it goes away share a fingerprint.
+- **The test changes as often as before.** Some tests come out different every time, so no diff ever repeats. Since the fix, the test changed in at least 3 auto-approved builds, and in as large a share of them as in the 30 days before you resolved it, or more. Argos counts from the day after the fix reached your auto-approved branch. A test that changed fewer than 3 times in those 30 days is only checked for recurring changes.
 
 Only auto-approved builds count, as for the [flakiness metrics](flaky-test-detection.md): a change on a pull request is usually the point of the pull request. [Ignored changes](ignored-changes.md) count too, because an ignored change that comes back means the test still flakes.
 
@@ -91,7 +95,7 @@ The [Tests dashboard](tests-dashboard.md) shows a **Resolved** or **Regressed** 
 argos test list --resolution regressed --project owner/project --json
 ```
 
-A regressed test stays regressed until you act on it. Open its page: the **Activity** feed links to the build that caught it flaking, and the changes list shows what moved. Once it is fixed again, select **Resolve again**, or merge a new pull request that says `Fixes <test ID>`.
+A regressed test stays regressed until you act on it. Open its page: the **Activity** feed links to the build that caught it flaking, with how often the test changed since the fix and before when that is what regressed it, and the changes list shows what moved. Once it is fixed again, select **Resolve again**, or merge a new pull request that says `Fixes <test ID>`.
 
 ### FAQ
 
@@ -99,7 +103,7 @@ A regressed test stays regressed until you act on it. Open its page: the **Activ
 
 <summary>Why didn't my test regress when it changed?</summary>
 
-Check the three conditions in [How Argos detects a regression](#how-argos-detects-a-regression): the build must be an auto-approved build, it must contain the commit the test was resolved in, and the change must be one Argos already saw. A change that appears for the first time regresses the test only when it comes back.
+Check the conditions in [How Argos detects a regression](#how-argos-detects-a-regression): the build must be an auto-approved build and contain the commit the test was resolved in. Then the change must be one Argos already saw, or the test must keep changing as often as before the fix, in at least 3 builds. A single change that appears for the first time is not enough.
 
 </details>
 
