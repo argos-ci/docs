@@ -166,4 +166,5 @@ Argos hosts your deployments by default. To stop, turn off **Host deployments on
 * [**Access protection**](access-protection.md) — Restrict who can open deployment URLs.
 * [**Use in CI**](use-deployments-in-ci.md) — Deploy automatically on every pull request with GitHub Actions.
 * [**Hosted elsewhere**](report-external-deployments.md): Link a deployment from Vercel, Netlify or Cloudflare to your builds.
+* [**Storybook MCP**](../../agents/storybook-mcp.md): Give coding agents the components, props and stories of your deployed Storybook.
 * [**Lifecycle and retention**](retention.md) — How long deployments last, why they can't be overwritten, and how to pick a deploy cadence.
