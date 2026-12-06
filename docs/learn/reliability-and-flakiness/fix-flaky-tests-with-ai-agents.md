@@ -66,6 +66,14 @@ The prompt walks the agent through the same investigation you would run by hand:
 
 If a change turns out to be noise that genuinely cannot be made deterministic, the prompt tells the agent to [ignore it](flaky-test-detection.md#ignore-changes) instead of contorting the test.
 
+### Resolve the test when the fix merges
+
+Ask the agent to write `Fixes <test ID>` in the description of the pull request it opens. When you merge it, Argos [resolves the test](resolve-flaky-tests.md) in the merge commit and tells you if it flakes again in a later build. An agent with a personal access token can also resolve it directly:
+
+```bash
+argos test resolve <testId> --commit <merge-commit-sha> --project owner/project
+```
+
 {% hint style="info" %}
 [Stabilize screenshots](flaky-tests/README.md) documents the same fixes for a human reader. It's worth pointing your agent at when it needs the details for a specific framework.
 {% endhint %}
@@ -96,3 +104,4 @@ An agent is good at spotting non-determinism and proposing a fix, but it is gues
 - [Test page](test-page.md) — where the prompt lives, and the rest of what Argos knows about a test.
 - [Review builds with AI agents](../review-workflow/review-builds-with-ai-agents.md) — the same idea applied to reviewing a pull request's visual changes.
 - [Flaky test detection](flaky-test-detection.md) — how Argos scores flakiness and what ignoring a change does.
+- [Resolve flaky tests](resolve-flaky-tests.md) — mark the test as resolved once the fix lands, and hear about it if it flakes again.

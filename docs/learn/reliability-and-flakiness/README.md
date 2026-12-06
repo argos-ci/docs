@@ -12,5 +12,6 @@ Flaky tests fail or change without a meaningful code change and erode trust in y
 * [Tests dashboard](tests-dashboard.md) – A project-wide view that ranks tests by flakiness
 * [Test page](test-page.md) – Everything Argos knows about one test: its metrics, its changes, and its discussion
 * [Ignored changes](ignored-changes.md) – Review what a project ignores and unignore the changes that went quiet
+* [Resolve flaky tests](resolve-flaky-tests.md) – Mark a fixed test as resolved and get told if it flakes again
 * [Fix flaky tests with AI agents](fix-flaky-tests-with-ai-agents.md) – Hand a flaky test to an agent and let it find the non-determinism
 * [Stabilize screenshots](flaky-tests/README.md) – Strategies for writing stable, deterministic visual tests

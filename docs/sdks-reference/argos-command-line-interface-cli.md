@@ -66,7 +66,7 @@ Do not use `argos login` in CI. CI uploads should use `ARGOS_TOKEN` or [GitHub O
 
 #### Project tokens and personal access tokens
 
-Uploads and read-only commands (`build list`, `build get`, `build snapshots`, `build download`, `test list`, `test get`, `test changes`, `change list`, `project get`, `project deployments`, `project domain get`, `media list`, `media get`, `media versions`) work with a **project token** that has the matching [permissions](../learn/account-and-access/project-tokens.md#permissions): **Upload builds** for uploads (and **Upload deployments** for `deploy`), **Read projects** for read-only commands, and the media permissions for `media` commands. The default, **Standard**, includes them all. Anything attributed to a user requires a **personal access token**, because the action is checked against that user's permissions: submitting or dismissing a review, requesting reviewers, posting comments (on builds, tests, and media alike), ignoring a change, configuring a project, and administering a team.
+Uploads and read-only commands (`build list`, `build get`, `build snapshots`, `build download`, `test list`, `test get`, `test changes`, `change list`, `project get`, `project deployments`, `project domain get`, `media list`, `media get`, `media versions`) work with a **project token** that has the matching [permissions](../learn/account-and-access/project-tokens.md#permissions): **Upload builds** for uploads (and **Upload deployments** for `deploy`), **Read projects** for read-only commands, and the media permissions for `media` commands. The default, **Standard**, includes them all. Anything attributed to a user requires a **personal access token**, because the action is checked against that user's permissions: submitting or dismissing a review, requesting reviewers, posting comments (on builds, tests, and media alike), ignoring a change, resolving a test, configuring a project, and administering a team.
 
 Two read-only commands are the exception: `project contributor list` and `review reviewer list` return users, so they need a personal access token to resolve them against — a project token carries no identity.
 
@@ -99,6 +99,7 @@ Run `argos <command> --help` for a command's exact arguments, flags, and default
 | `test list`                                | List a project's tests, flakiest first.                             |
 | `test get <testId>`                        | Fetch a test with its flakiness metrics.                            |
 | `test changes <testId>`                    | List a test's distinct changes, most frequent first.                |
+| `test resolve \| unresolve <testId>`       | Mark a fixed flaky test as resolved, or stop watching it.           |
 | `test subscribe \| unsubscribe <testId>`   | Follow or stop following a test's notifications.                    |
 | `change list`                              | List the changes currently ignored in a project.                    |
 | `change ignore \| unignore <changeId>`     | Silence a flaky change, or bring it back under review.              |
@@ -317,7 +318,7 @@ argos test list --project team/project --limit 20 --json
 argos test list --project team/project --build-name unit --search carousel
 ```
 
-A test is listed when it appeared in the latest [auto-approved build](../learn/platform-fundamentals/baseline-build.md#auto-approved-builds) of its build name, so tests that were deleted, renamed, or skipped drop out on their own.
+A test is listed when it appeared in the latest [auto-approved build](../learn/platform-fundamentals/baseline-build.md#auto-approved-builds) of its build name, so tests that were deleted, renamed, or skipped drop out on their own. Each one carries its `resolutionStatus`, and `--resolution unresolved|resolved|regressed` keeps the tests in one state: `--resolution regressed` lists the fixes that didn't hold.
 
 A high occurrence count or flakiness score is a strong flakiness signal. Take the diff's `test.id` and look at the whole test — the CLI equivalent of the [test page](../learn/reliability-and-flakiness/test-page.md):
 
@@ -326,7 +327,7 @@ argos test get <testId> --json
 argos test changes <testId> --json
 ```
 
-`test get` returns the test's name, build name, and `ongoing` or `removed` status; its `metrics` for the period; a `series` of the same counts bucketed over time, which distinguishes a test that has always been flaky from one that started recently; and `firstSeenChange` / `lastSeenChange`.
+`test get` returns the test's name, build name, and `ongoing` or `removed` status; its `metrics` for the period; a `series` of the same counts bucketed over time, which distinguishes a test that has always been flaky from one that started recently; `firstSeenChange` / `lastSeenChange`; and its `resolution` (see [Resolving a flaky test](#resolving-a-flaky-test)).
 
 `test changes` lists its distinct changes, the ones that came back most often first. Each carries its `id`, whether it is `ignored`, its `occurrences`, when it was `firstSeen` and `lastSeen`, and the `diff` of its latest occurrence with the mask, baseline, and captured screenshot URLs. `--ignored true|false` narrows the list to ignored or still-reviewable changes.
 
@@ -352,6 +353,21 @@ argos change list --project team/project --json
 ```
 
 To let an agent do the investigation instead, see [Fix flaky tests with AI agents](../learn/reliability-and-flakiness/fix-flaky-tests-with-ai-agents.md).
+
+### Resolving a flaky test
+
+Once a flaky test is fixed, `test resolve` marks it as resolved: Argos marks it as regressed, and notifies the users following it, when a later auto-approved build containing the fix shows it flaking again. `test unresolve` stops watching it. Both are the CLI equivalent of the **Resolve** button on the [test page](../learn/reliability-and-flakiness/test-page.md), and both need a [personal access token](#project-tokens-and-personal-access-tokens) with review permission. See [Resolve flaky tests](../learn/reliability-and-flakiness/resolve-flaky-tests.md) for how Argos detects a regression.
+
+```bash
+argos test resolve <testId> --commit <sha> --project team/project
+argos test unresolve <testId> --project team/project
+```
+
+`--commit` takes the full SHA of the commit carrying the fix, usually the merge commit of the pull request that fixed the test: only builds containing it can regress the test, so builds still running without the fix don't raise a false alarm. Without it, any auto-approved build from now on can. Resolving again replaces the previous resolution and clears a regression. Resolving a test follows it.
+
+Both commands print the test's resolution: its `status` (`unresolved`, `resolved` or `regressed`), `resolvedAt` and `resolvedBy`, the `commit`, the `pullRequest` that resolved it, and `regressedAt` and `regressedBuild` once it regressed.
+
+A merged pull request whose description says `Fixes <testId>` resolves the test without the CLI. See [Resolve a test from a pull request](../learn/reliability-and-flakiness/resolve-flaky-tests.md#resolve-a-test-from-a-pull-request).
 
 ### Downloading screenshots and baselines
 
