@@ -580,7 +580,7 @@ argos webhook list --account my-team --json
 argos webhook delete <webhookId> --account my-team
 ```
 
-The events are `build.completed`, `build.reviewed`, `deployment.created` and `deployment.ready`. To change a webhook, create a new one and delete the old one.
+The events are `build.completed`, `build.reviewed`, `deployment.created`, `deployment.ready` and `test.regressed`. To change a webhook, create a new one and delete the old one.
 
 `webhook delivery` looks into what Argos sent to a webhook. To find the deliveries that failed, check what your endpoint answered, and send the event again once it's fixed:
 

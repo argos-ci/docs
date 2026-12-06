@@ -20,6 +20,7 @@ Can't expose a public endpoint? Poll the [events feed](#read-events-from-the-api
 | `build.reviewed`     | A build receives a review: an approval, a rejection or a comment. This includes the [automatic approvals](../review-workflow/review-a-build.md#when-new-commits-are-pushed) Argos makes when new commits are pushed. |
 | `deployment.created` | A [deployment](../deployments/README.md) starts uploading its files.                                                                                                                                                 |
 | `deployment.ready`   | A deployment is ready to be served.                                                                                                                                                                                  |
+| `test.regressed`     | A [resolved test](../reliability-and-flakiness/resolve-flaky-tests.md) flakes again in an auto-approved build containing its fix.                                                                                   |
 
 ### Add a webhook
 
@@ -192,6 +193,7 @@ The body is a JSON object:
 * `build` for `build.completed` and `build.reviewed`: the build, in the same shape as a build returned by the [REST API](https://argos-ci.com/docs/api-reference), with its `status`, `conclusion`, screenshot `stats`, `head` and `base` commits, and `url`.
 * `review` for `build.reviewed`: the review, with its `state` (`approved`, `rejected` or `commented`), the `user` who submitted it, and the coding `agent` that submitted it on their behalf, if any. See [Agent attribution](https://argos-ci.com/docs/api-reference/agent-attribution) for how `agent` is filled.
 * `deployment` for `deployment.created` and `deployment.ready`: the deployment, with its `status`, `environment`, `branch`, `commitSha` and `url`.
+* `test`, `resolution`, `build` and `changeRate` for `test.regressed`: the test (`id`, `name`, `buildName` and `url`); its `resolution`, in the same shape as the REST API returns it, with who resolved it and in which `commit` or `pullRequest`; the `build` that caught it flaking; and `changeRate`, the counts Argos compared when the test kept changing as often as before its fix (`changes` and `builds` since the fix, `previousChanges` and `previousBuilds` in the 30 days before), or `null` when the build captured one of its recurring changes. See [How Argos detects a regression](../reliability-and-flakiness/resolve-flaky-tests.md#how-argos-detects-a-regression).
 
 `data` describes the objects as they were when the event happened: a `build.completed` event delivered after a retry still shows the build before anyone reviewed it.
 
@@ -294,6 +296,47 @@ A `deployment.ready` event. A `deployment.created` event has the same shape, wit
       "url": "https://web-gdhgxamjo-acme.argos-ci.live/",
       "createdAt": "2026-11-16T14:34:58.731Z"
     }
+  }
+}
+```
+{% endtab %}
+
+{% tab title="Test event" %}
+A `test.regressed` event, on a test resolved by a pull request and caught on one of its recurring changes. `build` is shortened here: it has the same fields as in a build event.
+
+```json
+{
+  "id": "1084611",
+  "type": "test.regressed",
+  "timestamp": "2026-11-16T15:02:17.408Z",
+  "data": {
+    "project": {
+      "id": "4815",
+      "name": "web",
+      "account": { "id": "1623", "slug": "acme" },
+      "url": "https://app.argos-ci.com/acme/web"
+    },
+    "test": {
+      "id": "WEB-XF23D",
+      "name": "cart total",
+      "buildName": "default",
+      "url": "https://app.argos-ci.com/acme/web/tests/WEB-XF23D"
+    },
+    "resolution": {
+      "status": "regressed",
+      "resolvedAt": "2026-11-12T09:41:05.118Z",
+      "resolvedBy": { "id": "92", "slug": "jane", "name": "Jane Doe" },
+      "commit": "8f3c2a1d9e7b6f5a4c3d2e1f0a9b8c7d6e5f4a3b",
+      "pullRequest": { "number": 2931, "url": "https://github.com/acme/web/pull/2931" },
+      "regressedAt": "2026-11-16T15:02:17.408Z",
+      "regressedBuild": { "number": 128, "url": "https://app.argos-ci.com/acme/web/builds/128" }
+    },
+    "build": {
+      "id": "88213",
+      "number": 128,
+      "url": "https://app.argos-ci.com/acme/web/builds/128"
+    },
+    "changeRate": null
   }
 }
 ```
@@ -435,7 +478,7 @@ The events feed serves the same events through the REST API. Poll it when you ca
 GET https://api.argos-ci.com/v2/projects/{owner}/{project}/events
 ```
 
-Authenticate with a [project token](../account-and-access/project-tokens.md) that has the **Read projects** permission (`projects:read`), or with a personal access token. Each item of `events` has the same shape as a webhook body.
+Authenticate with a [project token](../account-and-access/project-tokens.md) that has the **Read projects** permission (`projects:read`), or with a personal access token. Each item of `events` has the same shape as a webhook body. A project token doesn't see users: `review.user` and `review.dismissedBy` on `build.reviewed`, and `resolution.resolvedBy` on `test.regressed`, are `null`.
 
 ```bash
 curl "https://api.argos-ci.com/v2/projects/acme/web/events?cursor=1084522" \

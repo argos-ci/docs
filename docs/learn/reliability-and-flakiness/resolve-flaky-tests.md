@@ -87,6 +87,8 @@ When a test regresses, Argos emails the users following it. Resolving a test fol
 
 To stop these emails for every test, turn off **Tests** in your personal settings, under **Notifications**.
 
+To hear about regressions somewhere else, subscribe a [webhook](../integrations/webhooks.md) to the `test.regressed` event: post to a chat, open an issue, or hand the test back to an agent. The event carries the test, its resolution, the build that caught it and, when that is what regressed it, how often the test changed since the fix and before. An agent connected to the [MCP server](../../agents/mcp-server.md) can poll the same event, and the [events feed](../integrations/webhooks.md#read-events-from-the-api) of the REST API returns it.
+
 ### Find the fixes that didn't hold
 
 The [Tests dashboard](tests-dashboard.md) shows a **Resolved** or **Regressed** badge next to each resolved test. From the CLI:
