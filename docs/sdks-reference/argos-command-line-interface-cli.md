@@ -119,6 +119,7 @@ Run `argos <command> --help` for a command's exact arguments, flags, and default
 | `account invite <subcommand>`              | Invite people, cancel invites, rotate the invite link.              |
 | `account domain <subcommand>`              | Manage the email domains a team is open to.                         |
 | `account project-token <subcommand>`       | Manage every project token of an account, multi-project ones too.   |
+| `account audit-log`                        | List who did what in a team, most recent first.                     |
 | `webhook list \| get \| create \| delete`  | Manage the webhooks an account's events are sent to.                |
 | `webhook delivery list \| get \| resend`   | Inspect a webhook's deliveries and resend one.                      |
 | `media upload <files...>`                  | Upload standalone images or videos and print their share URLs.       |
@@ -568,6 +569,15 @@ argos account project-token list --account my-team --json
 argos account project-token revoke <tokenId> --account my-team
 ```
 
+`account audit-log` lists what was done in the team, most recent first: who acted, how they signed in, and the CLI, MCP client or coding agent they went through. Filter by action, by user (the `user.id` from `account member list`) and by date. A date or a time without an offset is read in UTC, and a `--to` date includes the whole day:
+
+```bash
+argos account audit-log --account my-team --actions member.removed,member.level_changed
+argos account audit-log --account my-team --user <userId> --from 2026-11-01 --to 2026-11-30 --json
+```
+
+See [Audit log](../learn/account-and-access/audit-log.md) for what is recorded.
+
 Every command in this section needs a [personal access token](#project-tokens-and-personal-access-tokens) with administrator rights on the team, and takes the account from `--account <slug>` or `ARGOS_ACCOUNT`.
 
 ### Managing webhooks
@@ -596,7 +606,7 @@ Every `webhook` command needs a [personal access token](#project-tokens-and-pers
 
 ### Paginated lists
 
-`build list`, `test list`, `change list`, `account member list`, `account invite list`, `project contributor list`, `project deployments`, `automation list`, and `webhook delivery list` follow pagination for you, up to `--limit` (100 by default). Raise it to walk a longer list:
+`build list`, `test list`, `change list`, `account member list`, `account invite list`, `account audit-log`, `project contributor list`, `project deployments`, `automation list`, and `webhook delivery list` follow pagination for you, up to `--limit` (100 by default). Raise it to walk a longer list:
 
 ```bash
 argos project deployments --project team/project --limit 500 --json
