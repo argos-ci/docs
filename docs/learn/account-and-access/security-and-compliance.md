@@ -24,6 +24,10 @@ Argos is GDPR compliant. It is operated by Smooth Code SAS, a company establishe
 - **International transfers**: When personal data goes to a subprocessor outside the European Economic Area, in a country without an EU adequacy decision, the transfer relies on the European Commission's Standard Contractual Clauses, or on the EU-U.S. Data Privacy Framework for a certified US subprocessor.
 - **Subprocessors**: The current list is published in the [trust center](https://app.eu.vanta.com/argos/trust/8z3w834xz9a4snga4obms/subprocessors) and summarized in the [privacy policy](https://argos-ci.com/privacy). Argos tells customers before a new subprocessor starts processing their data, as set out in the DPA.
 
+### Audit log
+
+Team owners see who did what in their team, from member and role changes to sign-in settings, tokens, billing and project settings, with how each person signed in and whether they went through the CLI, MCP or a coding agent. Read it in **Team Settings → Audit log**, through the REST API or through MCP. See [Audit log](audit-log.md).
+
 ### Data retention
 
 Argos keeps builds, screenshots and diffs with no expiry, on every plan.
