@@ -6,7 +6,7 @@ description: >-
 
 # MCP server tools
 
-The [Argos MCP server](mcp-server.md) exposes 105 tools. Each tool is an operation of the [Argos REST API](https://argos-ci.com/docs/api-reference) that a personal access token or an OAuth token can call, named after the operation's `operationId`, with the same parameters and permissions. Operations only a project token can call, such as uploading a build, are not tools.
+The [Argos MCP server](mcp-server.md) exposes 106 tools. Each tool is an operation of the [Argos REST API](https://argos-ci.com/docs/api-reference) that a personal access token or an OAuth token can call, named after the operation's `operationId`, with the same parameters and permissions. Operations only a project token can call, such as uploading a build, are not tools.
 
 {% hint style="info" %}
 This list is generated from the [OpenAPI specification](https://api.argos-ci.com/v2/openapi.yaml), which marks every operation exposed as a tool with `x-gitbook-mcp: true`. Select a tool to see its parameters and response in the API reference.
@@ -143,6 +143,12 @@ Each table lists:
 | [`addTeamDomain`](https://argos-ci.com/docs/api-reference/reference/projects-and-teams/members#post-accounts-accountslug-domains)                    | Open a team to an email domain  | Write       | `account:admin` |
 | [`removeTeamDomain`](https://argos-ci.com/docs/api-reference/reference/projects-and-teams/members#delete-accounts-accountslug-domains-domain)        | Close a team to an email domain | Destructive | `account:admin` |
 | [`resetAccountInviteLink`](https://argos-ci.com/docs/api-reference/reference/projects-and-teams/members#post-accounts-accountslug-invite-link-reset) | Reset the invite link           | Destructive | `account:admin` |
+
+### Audit log
+
+| Tool                                                                                                                                       | Description             | Type | Scope           |
+| ------------------------------------------------------------------------------------------------------------------------------------------ | ----------------------- | ---- | --------------- |
+| [`listAccountAuditLog`](https://argos-ci.com/docs/api-reference/reference/projects-and-teams/audit-log#get-accounts-accountslug-audit-log) | List a team's audit log | Read | `account:admin` |
 
 ### Analytics
 
