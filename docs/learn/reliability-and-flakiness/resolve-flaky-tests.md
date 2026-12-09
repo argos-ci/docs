@@ -77,7 +77,7 @@ argos test resolve <testId> --commit <sha> --project owner/project
 argos test unresolve <testId> --project owner/project
 ```
 
-Both need a [personal access token](../../sdks-reference/argos-command-line-interface-cli.md#project-tokens-and-personal-access-tokens) with review permission. Leave out `--commit` to resolve the test from now on. See [Resolving a flaky test](../../sdks-reference/argos-command-line-interface-cli.md#resolving-a-flaky-test) in the CLI reference.
+Both need a [personal API key](../../sdks-reference/argos-command-line-interface-cli.md#project-api-keys-and-personal-api-keys) with review permission. Leave out `--commit` to resolve the test from now on. See [Resolving a flaky test](../../sdks-reference/argos-command-line-interface-cli.md#resolving-a-flaky-test) in the CLI reference.
 
 The same operations are `resolveTest` and `unresolveTest` in the [REST API](https://argos-ci.com/docs/api-reference) and on the [MCP server](../../agents/mcp-server.md). `getTest` returns a test's `resolution`.
 

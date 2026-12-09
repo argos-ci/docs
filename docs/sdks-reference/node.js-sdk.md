@@ -51,8 +51,8 @@ await deploy({ url: "https://my-app-git-feature.vercel.app" });
 
 Pass either `root` or `url`: with both, `deploy` throws. Both forms take these options:
 
-* `token`: a [project token](../learn/account-and-access/project-tokens.md) with the **Upload deployments** permission. Defaults to `ARGOS_TOKEN`. On GitHub Actions, see [GitHub Actions authentication](../learn/integrations/github-actions-authentication.md) to authenticate without one.
-* `project`: the project slug, `owner/project`, required with a token linked to several projects. Defaults to `ARGOS_PROJECT`.
+* `token`: a [project API key](../learn/account-and-access/project-api-keys.md) with the **Upload deployments** permission. Defaults to `ARGOS_TOKEN`. On GitHub Actions, see [GitHub Actions authentication](../learn/integrations/github-actions-authentication.md) to authenticate without one.
+* `project`: the project slug, `owner/project`, required with an API key linked to several projects. Defaults to `ARGOS_PROJECT`.
 * `apiBaseUrl`: the base URL of the Argos API, `https://api.argos-ci.com/v2/` by default.
 * `commit`, `branch`, and `prNumber`: the Git context of the deployment. Like `upload`, `deploy` detects them from your CI environment; set them to override it.
 * `environment`: `"preview"` or `"production"`. When omitted, Argos infers it from the branch: see [Environments](../learn/deployments/environments.md).

@@ -147,7 +147,7 @@ Changes to the name, email, `userName` or `externalId` are synced and shown back
 
 ### Someone is unassigned or deactivated
 
-They are removed from your team at once: they lose access to its projects and builds, and personal access tokens scoped to the team stop working for it. Their Argos account is kept, with their other teams.
+They are removed from your team at once: they lose access to its projects and builds, and personal API keys scoped to the team stop working for it. Their Argos account is kept, with their other teams.
 
 Argos still knows the user, so your identity provider can reactivate them later.
 

@@ -37,7 +37,7 @@ Beyond the capture model, the reasons teams pick Argos over Percy:
 | `PERCY_TOKEN`                           | `ARGOS_TOKEN`                                                             |
 | `.percy.yml` → `snapshot.widths`        | [Responsive viewports](../visual-coverage/responsive-viewports.md)       |
 | `.percy.yml` → `percy-css` / `percyCSS` | [Injecting CSS](../visual-coverage/injecting-css.md)                     |
-| Percy project + browsers dashboard      | Argos project and its [project token](../../account-and-access/project-tokens.md)    |
+| Percy project + browsers dashboard      | Argos project and its [project API key](../../account-and-access/project-api-keys.md)    |
 | Percy build review                      | [Review a build](../../review-workflow/review-a-build.md) + PR comment   |
 
 ## Migrate a Playwright project
@@ -151,7 +151,7 @@ test("homepage", async ({ page }) => {
 {% step %}
 ### Update the CI command
 
-Drop `percy exec --` and run your tests directly. Rename the token secret from `PERCY_TOKEN` to `ARGOS_TOKEN`.
+Drop `percy exec --` and run your tests directly. Replace the `PERCY_TOKEN` secret with an `ARGOS_TOKEN` secret.
 
 {% columns %}
 {% column %}
@@ -175,7 +175,7 @@ Drop `percy exec --` and run your tests directly. Rename the token secret from `
 {% endcolumn %}
 {% endcolumns %}
 
-`ARGOS_TOKEN` is a [project token](../../account-and-access/project-tokens.md), created in your Argos project's **Settings → Authentication** and shown only once. On GitHub Actions you can skip the secret entirely with [OIDC or tokenless authentication](../../integrations/github-actions-authentication.md).
+`ARGOS_TOKEN` is a [project API key](../../account-and-access/project-api-keys.md), created in your Argos project's **Settings → Authentication** and shown only once. On GitHub Actions you can skip the secret entirely with [OIDC or tokenless authentication](../../integrations/github-actions-authentication.md).
 {% endstep %}
 
 {% step %}

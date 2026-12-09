@@ -6,7 +6,7 @@ description: >-
 
 # MCP server tools
 
-The [Argos MCP server](mcp-server.md) exposes 106 tools. Each tool is an operation of the [Argos REST API](https://argos-ci.com/docs/api-reference) that a personal access token or an OAuth token can call, named after the operation's `operationId`, with the same parameters and permissions. Operations only a project token can call, such as uploading a build, are not tools.
+The [Argos MCP server](mcp-server.md) exposes 106 tools. Each tool is an operation of the [Argos REST API](https://argos-ci.com/docs/api-reference) that a personal API key or an OAuth token can call, named after the operation's `operationId`, with the same parameters and permissions. Operations only a project API key can call, such as uploading a build, are not tools.
 
 {% hint style="info" %}
 This list is generated from the [OpenAPI specification](https://api.argos-ci.com/v2/openapi.yaml), which marks every operation exposed as a tool with `x-gitbook-mcp: true`. Select a tool to see its parameters and response in the API reference.
@@ -17,7 +17,7 @@ Each table lists:
 - **Tool**: the name your agent calls.
 - **Description**: what the tool does.
 - **Type**: **Read** tools only read data. **Write** tools change it. **Destructive** tools delete something or do what can't be undone, such as sending invites. MCP clients receive this as the tool's `readOnlyHint` and `destructiveHint` annotations.
-- **Scope**: the OAuth scope the tool needs. A scope only narrows what your role in the team allows, never widens it. A [personal access token](mcp-server.md#personal-access-token) isn't restricted by scope.
+- **Scope**: the OAuth scope the tool needs. A scope only narrows what your role in the team allows, never widens it. A [personal API key](mcp-server.md#personal-api-key) isn't restricted by scope.
 
 ## Visual testing
 
@@ -110,16 +110,16 @@ Each table lists:
 | [`removeProjectContributor`](https://argos-ci.com/docs/api-reference/reference/projects-and-teams/projects#delete-projects-owner-project-contributors-userid) | Revoke a contributor's access           | Destructive | `projects:write` |
 | [`transferProject`](https://argos-ci.com/docs/api-reference/reference/projects-and-teams/projects#post-projects-owner-project-transfer)                       | Transfer a project                      | Destructive | `projects:write` |
 
-### Tokens
+### API keys
 
-| Tool                                                                                                                                                          | Description                                 | Type        | Scope            |
-| ------------------------------------------------------------------------------------------------------------------------------------------------------------- | ------------------------------------------- | ----------- | ---------------- |
-| [`listAccountProjectTokens`](https://argos-ci.com/docs/api-reference/reference/projects-and-teams/tokens#get-accounts-accountslug-project-tokens)             | List an account's project tokens            | Read        | `account:admin`  |
-| [`createAccountProjectToken`](https://argos-ci.com/docs/api-reference/reference/projects-and-teams/tokens#post-accounts-accountslug-project-tokens)           | Create a project token for several projects | Write       | `account:admin`  |
-| [`deleteAccountProjectToken`](https://argos-ci.com/docs/api-reference/reference/projects-and-teams/tokens#delete-accounts-accountslug-project-tokens-tokenid) | Revoke a project token of an account        | Destructive | `account:admin`  |
-| [`listProjectTokens`](https://argos-ci.com/docs/api-reference/reference/projects-and-teams/tokens#get-projects-owner-project-tokens)                          | List a project's tokens                     | Read        | `projects:read`  |
-| [`createProjectToken`](https://argos-ci.com/docs/api-reference/reference/projects-and-teams/tokens#post-projects-owner-project-tokens)                        | Create a project token                      | Write       | `projects:write` |
-| [`deleteProjectToken`](https://argos-ci.com/docs/api-reference/reference/projects-and-teams/tokens#delete-projects-owner-project-tokens-tokenid)              | Revoke a project token                      | Destructive | `projects:write` |
+| Tool                                                                                                                                                            | Description                                   | Type        | Scope            |
+| --------------------------------------------------------------------------------------------------------------------------------------------------------------- | --------------------------------------------- | ----------- | ---------------- |
+| [`listAccountProjectTokens`](https://argos-ci.com/docs/api-reference/reference/projects-and-teams/api-keys#get-accounts-accountslug-project-tokens)             | List an account's project API keys            | Read        | `account:admin`  |
+| [`createAccountProjectToken`](https://argos-ci.com/docs/api-reference/reference/projects-and-teams/api-keys#post-accounts-accountslug-project-tokens)           | Create a project API key for several projects | Write       | `account:admin`  |
+| [`deleteAccountProjectToken`](https://argos-ci.com/docs/api-reference/reference/projects-and-teams/api-keys#delete-accounts-accountslug-project-tokens-tokenid) | Revoke a project API key of an account        | Destructive | `account:admin`  |
+| [`listProjectTokens`](https://argos-ci.com/docs/api-reference/reference/projects-and-teams/api-keys#get-projects-owner-project-tokens)                          | List a project's API keys                     | Read        | `projects:read`  |
+| [`createProjectToken`](https://argos-ci.com/docs/api-reference/reference/projects-and-teams/api-keys#post-projects-owner-project-tokens)                        | Create a project API key                      | Write       | `projects:write` |
+| [`deleteProjectToken`](https://argos-ci.com/docs/api-reference/reference/projects-and-teams/api-keys#delete-projects-owner-project-tokens-tokenid)              | Revoke a project API key                      | Destructive | `projects:write` |
 
 ### Accounts
 

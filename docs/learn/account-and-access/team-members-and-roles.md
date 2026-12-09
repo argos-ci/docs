@@ -64,7 +64,7 @@ In **Settings → Billing**, billing members choose and upgrade the plan, open t
 
 Argos sends them the billing emails owners get: spend limit and overage alerts, plan limit warnings, the end of a trial, and the monthly report.
 
-Billing members can't manage add-ons, edit other team settings (name, URL, members, authentication, tokens, integrations) or delete the team. Only owners can assign the Billing role.
+Billing members can't manage add-ons, edit other team settings (name, URL, members, authentication, API keys, integrations) or delete the team. Only owners can assign the Billing role.
 
 #### Member role
 

@@ -112,6 +112,7 @@ redirects:
   # Account & access
   saml-sso: ./learn/account-and-access/saml-single-sign-on.md
   github-sso: ./learn/account-and-access/github-single-sign-on.md
+  learn/account-and-access/project-tokens: ./learn/account-and-access/project-api-keys.md
   account: ./learn/account-and-access/README.md
 
   # Billing & subscription

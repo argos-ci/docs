@@ -13,8 +13,8 @@ By default, ask the agent to summarize the visual changes first. If you want it 
 * A pull request with an Argos build.
 * The [Argos CLI](../../sdks-reference/argos-command-line-interface-cli.md).
 * The [Argos agent skills](../../agents/agent-skills.md), when your assistant supports skills.
-* An Argos [project token](../account-and-access/project-tokens.md) with the **Read projects** permission, to read build data with `build get` and `build snapshots`.
-* A user token to create a build review, only if you want the agent to approve or request changes.
+* An Argos [project API key](../account-and-access/project-api-keys.md) with the **Read projects** permission, to read build data with `build get` and `build snapshots`.
+* A personal API key or an `argos login` session to create a build review, only if you want the agent to approve or request changes.
 
 ### Quick start
 
@@ -28,10 +28,10 @@ npx skills add https://argos-ci.com
 {% endstep %}
 
 {% step %}
-#### Set a project token so the agent can read Argos build data
+#### Set a project API key so the agent can read Argos build data
 
 ```bash
-export ARGOS_TOKEN=<project-token>
+export ARGOS_TOKEN=<project-api-key>
 ```
 {% endstep %}
 
@@ -101,7 +101,7 @@ If they reveal a regression, suggest requesting changes and list the affected sn
 If they look flaky, explain the flake signal and do not suggest approval until it is resolved.
 ```
 
-To let the assistant create the Argos build review, add an explicit instruction. The CLI must be authenticated as an Argos user with `argos login`, or the assistant must pass a personal access token to `argos review create`:
+To let the assistant create the Argos build review, add an explicit instruction. The CLI must be authenticated as an Argos user with `argos login`, or the assistant must pass a personal API key to `argos review create`:
 
 ```
 After summarizing the visual changes, create an Argos build review with the appropriate conclusion.
@@ -109,9 +109,9 @@ After summarizing the visual changes, create an Argos build review with the appr
 
 #### Authentication details
 
-Reading build data requires a project token with the **Read projects** permission, which the standard permissions include. Creating a build review requires a user token because the review is attributed to an Argos user and checked against that user's project permissions.
+Reading build data requires a project API key with the **Read projects** permission, which the standard permissions include. Creating a build review requires a personal API key or an `argos login` session, because the review is attributed to an Argos user and checked against that user's project permissions.
 
-For details about token precedence, `--token`, and personal access tokens, see [Argos CLI authentication](../../sdks-reference/argos-command-line-interface-cli.md#authentication).
+For details about which credential the CLI uses first, `--token`, and personal API keys, see [Argos CLI authentication](../../sdks-reference/argos-command-line-interface-cli.md#authentication).
 
 ### Limits
 

@@ -118,7 +118,7 @@ A deployment becomes `inactive` once a newer one replaces it: a newer preview on
 
 Argos doesn't report these deployments to GitHub:
 
-* Deployments authenticated with [tokenless authentication](github-actions-authentication.md#tokenless-authentication). Authenticate with a [project token](../account-and-access/project-tokens.md) or [GitHub Actions OIDC](github-actions-authentication.md#oidc) to get GitHub deployments.
+* Deployments authenticated with [tokenless authentication](github-actions-authentication.md#tokenless-authentication). Authenticate with a [project API key](../account-and-access/project-api-keys.md) or [GitHub Actions OIDC](github-actions-authentication.md#oidc) to get GitHub deployments.
 * Deployments from a pull request opened from a fork.
 
 GitHub runs the repository's `deployment` and `deployment_status` workflows on the deployed commit, with the repository's secrets. So Argos only reports commits your team chose.
@@ -239,7 +239,7 @@ jobs:
       - run: npm ci
       - run: npm run test:e2e # Run E2E tests with Argos SDK integration
         env:
-          ARGOS_TOKEN: ${{ secrets.ARGOS_TOKEN }} # Argos token stored in GitHub Secrets
+          ARGOS_TOKEN: ${{ secrets.ARGOS_TOKEN }} # Argos project API key stored in GitHub Secrets
           GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }} # Lets the SDK find the pull request of a merge group
 ```
 {% endcode %}
@@ -265,7 +265,7 @@ steps:
 
 If you prefer to use Argos without granting full content access to your repositories, you can integrate via a more restricted setup.
 
-This setup does not support [tokenless authentication](github-actions-authentication.md#tokenless-limitations) from GitHub Actions: authenticate with [OIDC](github-actions-authentication.md#oidc) or a project token instead.
+This setup does not support [tokenless authentication](github-actions-authentication.md#tokenless-limitations) from GitHub Actions: authenticate with [OIDC](github-actions-authentication.md#oidc) or a project API key instead.
 
 #### Set up Argos with limited GitHub access
 
@@ -310,7 +310,7 @@ Self-hosted GitHub Enterprise Server deployments are supported on the Argos Ente
 
 Uploads from GitHub Actions can authenticate in three ways:
 
-* **`ARGOS_TOKEN`**: a [project token](../account-and-access/project-tokens.md) stored as a GitHub secret (used in the examples above).
+* **`ARGOS_TOKEN`**: a [project API key](../account-and-access/project-api-keys.md) stored as a GitHub secret (used in the examples above).
 * [**GitHub OIDC**](github-actions-authentication.md#oidc) — short-lived signed tokens with no secret to manage. Preferred where available.
 * [**Tokenless authentication**](github-actions-authentication.md#tokenless-authentication) — the automatic fallback for pull requests from forked repositories.
 

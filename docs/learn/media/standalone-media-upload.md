@@ -23,9 +23,9 @@ Pass as many files as you like. Each one is validated up front — an unsupporte
 | `--description <text>`      | Prose shown under the media in the pull request comment.                                                                               |
 | `--visibility <team\|public>` | Who can open the share page. Defaults to your project's visibility — `public` for a public project, `team` for a private one. See [Share links](share-links-retention-and-limits.md). |
 | `--no-compress`             | Upload images exactly as they are instead of converting them to WebP.                                                                  |
-| `--project <owner/project>` | Project to upload to. Required with a personal access token; also `ARGOS_PROJECT`.                                                     |
+| `--project <owner/project>` | Project to upload to. Required with a personal API key; also `ARGOS_PROJECT`.                                                          |
 
-Media belongs to a **project**, so it inherits that project's access and moves with it when the project is transferred. In CI, `media upload` authenticates like every other Argos command: `ARGOS_TOKEN`, or, on GitHub Actions, OIDC or tokenless authentication once [enabled on the project](../integrations/github-actions-authentication.md#enable-oidc-or-tokenless-on-your-project). See [Tokens and permissions](#tokens-and-permissions) for the other commands.
+Media belongs to a **project**, so it inherits that project's access and moves with it when the project is transferred. In CI, `media upload` authenticates like every other Argos command: `ARGOS_TOKEN`, or, on GitHub Actions, OIDC or tokenless authentication once [enabled on the project](../integrations/github-actions-authentication.md#enable-oidc-or-tokenless-on-your-project). See [API keys and permissions](#api-keys-and-permissions) for the other commands.
 
 ### Getting media into a pull request
 
@@ -155,24 +155,24 @@ argos media comment create 4821 --reply-to comment-xf23d --body "Fixed in abc123
 argos media comment resolve 4821 comment-xf23d
 ```
 
-`argos media comment` also covers `get`, `edit`, `delete`, `unresolve`, `react`, `unreact`, `subscribe` and `unsubscribe`, mirroring [build comments](../review-workflow/review-a-build.md#comment-on-exactly-what-changed). A new comment can carry its own pin with `--anchor-point <x,y>`, or cover a region with `--anchor-area <x,y,width,height>` (`x,y` is its top-left corner), both normalized 0–1; a reply inherits the spot its thread already points at. Every `media comment` command — reading included — needs a personal access token, because a comment has an author.
+`argos media comment` also covers `get`, `edit`, `delete`, `unresolve`, `react`, `unreact`, `subscribe` and `unsubscribe`, mirroring [build comments](../review-workflow/review-a-build.md#comment-on-exactly-what-changed). A new comment can carry its own pin with `--anchor-point <x,y>`, or cover a region with `--anchor-area <x,y,width,height>` (`x,y` is its top-left corner), both normalized between 0 and 1; a reply inherits the spot its thread already points at. Every `media comment` command, reading included, needs a personal API key, because a comment has an author.
 
 {% hint style="info" %}
 Resolve only what you actually fixed. A resolved thread drops out of the next `media comment list`, so resolving something you skipped is how feedback gets silently dropped.
 {% endhint %}
 
-### Tokens and permissions
+### API keys and permissions
 
-| Command                          | Token                                                                                         |
+| Command                          | API key                                                                                        |
 | -------------------------------- | ---------------------------------------------------------------------------------------------- |
-| `media upload`, `media update`   | Project token (`ARGOS_TOKEN`) with **Upload media**, tokenless CI for upload, or a personal access token with review access. |
-| `media get`, `list`, `versions`  | Project token with **Read media**, or a personal access token with access to the project.      |
-| `media delete`                   | Project token with **Upload media**, or a personal access token with **administrator** rights on the project. A share URL may already be pasted somewhere, and deleting the media breaks it. |
-| `media comment …`                | Personal access token, reading included.                                                       |
+| `media upload`, `media update`   | Project API key (`ARGOS_TOKEN`) with **Upload media**, tokenless CI for upload, or a personal API key with review access. |
+| `media get`, `list`, `versions`  | Project API key with **Read media**, or a personal API key with access to the project.          |
+| `media delete`                   | Project API key with **Upload media**, or a personal API key with **administrator** rights on the project. A share URL may already be pasted somewhere, and deleting the media breaks it. |
+| `media comment …`                | Personal API key, reading included.                                                            |
 
-A project token's [permissions](../account-and-access/project-tokens.md#permissions) must cover the command. Tokens created with **Standard**, the default, and legacy tokens have every permission. A token limited under **Advanced** needs **Upload media** or **Read media**.
+A project API key's [permissions](../account-and-access/project-api-keys.md#permissions) must cover the command. API keys created with **Standard**, the default, and legacy API keys have every permission. An API key limited under **Advanced** needs **Upload media** or **Read media**.
 
-With a personal access token, `media upload` and `media list` need the project named: `--project <owner/project>` or `ARGOS_PROJECT`. So does a project token linked to several projects; a project token linked to a single project already identifies it.
+With a personal API key, `media upload` and `media list` need the project named: `--project <owner/project>` or `ARGOS_PROJECT`. So does a project API key linked to several projects; a project API key linked to a single project already identifies it.
 
 ### From the Node.js SDK
 
@@ -207,7 +207,7 @@ curl -X POST https://api.argos-ci.com/v2/media \
   }'
 ```
 
-`state`, `description`, `visibility`, `branch` and `prNumber` are optional. With a personal access token, add `"project": "acme/web"`, as you do with a project token linked to several projects; a project token linked to a single project already identifies it.
+`state`, `description`, `visibility`, `branch` and `prNumber` are optional. With a personal API key, add `"project": "acme/web"`, as you do with a project API key linked to several projects; a project API key linked to a single project already identifies it.
 
 `POST` the file to `upload.url` as `multipart/form-data`, appending every entry of `upload.fields` **before** the `file` part — the target stays valid for 30 minutes — then call `POST /media/{mediaId}/finalize`. Finalizing checks the file is what it claims to be, records an image's dimensions, bills the upload, and makes it reachable. When `upload` comes back `null`, Argos already holds this exact file and both steps are unnecessary.
 
@@ -220,7 +220,7 @@ The rest of the surface:
 | `DELETE /media/{mediaId}`                 | Delete the media, its versions and its comments. Project administrators only.      |
 | `GET /media/{mediaId}/versions`           | The upload history, newest first — when `versionCount` says there is one.          |
 | `GET /projects/{owner}/{project}/media`   | List, filtered by `branch`, `prNumber`, `stage`, `search`, `type`.                 |
-| `/media/{mediaId}/comments/…`             | The full comment surface — threads, reactions, resolution, subscriptions. Personal access token only. |
+| `/media/{mediaId}/comments/…`             | The full comment surface: threads, reactions, resolution, subscriptions. Personal API key only. |
 
 See the [API reference](https://argos-ci.com/docs/api-reference) for the full schemas.
 

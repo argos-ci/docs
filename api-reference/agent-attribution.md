@@ -22,7 +22,7 @@ Comments on builds, tests and media, and build reviews, carry an `agent` field:
 | `id`   | Stable id of the agent, such as `claude-code`. `unknown` when Argos could not identify the agent. |
 | `name` | Name to display, such as `Claude Code`. `null` when `id` is `unknown`.                             |
 
-`agent` is `null` when the user acted directly: in the Argos app, or with a personal access token from a script. The `review` of a [`build.reviewed` webhook](https://argos-ci.com/docs/learn/integrations/webhooks#request-format) has the same field.
+`agent` is `null` when the user acted directly: in the Argos app, or with a personal API key from a script. The `review` of a [`build.reviewed` webhook](https://argos-ci.com/docs/learn/integrations/webhooks#request-format) has the same field.
 
 ## How Argos fills it
 
@@ -30,7 +30,7 @@ Argos sets `agent` once, when the comment or review is created, from the request
 
 1. **An `agent/<name>` token in the `User-Agent` header.** The Argos CLI adds one when an agent runs it, for example `argos-cli/6.7.0 node/22.11.0 agent/claude-code`.
 2. **The OAuth client of the access token.** An MCP client connected to the [Argos MCP server](https://argos-ci.com/docs/agents/mcp-server) is an agent. Argos recognizes it from the details it registered with, and records `unknown` when it can't. The Argos CLI's own OAuth client, from `argos login`, doesn't count as an agent.
-3. **Otherwise, `null`.** That includes every request with a personal access token and no `agent/` token.
+3. **Otherwise, `null`.** That includes every request with a personal API key and no `agent/` token.
 
 Editing a comment later doesn't change its `agent`.
 
@@ -88,6 +88,6 @@ The name can be 1 to 64 letters, digits, `.`, `@`, `_` or `-`. Argos ignores a t
 
 ## Reported, not verified
 
-`agent` is what the caller reports. Anyone can set `AI_AGENT` or write an `agent/` token, and an MCP client chooses the details it registers with. The token's user is who acted, and their permissions decide what the request can do; `agent` only says which tool they used.
+`agent` is what the caller reports. Anyone can set `AI_AGENT` or write an `agent/` token, and an MCP client chooses the details it registers with. The user behind the personal API key or OAuth token is who acted, and their permissions decide what the request can do; `agent` only says which tool they used.
 
 Use `agent` to tell agent-made comments and reviews apart, not to decide whether to trust them.

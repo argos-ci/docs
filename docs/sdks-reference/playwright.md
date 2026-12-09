@@ -171,7 +171,7 @@ Argos also supports [Currents orchestration](https://currents.dev/) using [Argos
 * **With the Argos reporter**, `argosScreenshot` writes each screenshot to an `argos` folder inside the test's Playwright output directory (`test-results/` by default). At the end of the run, the reporter uploads them to Argos, unless `uploadToArgos` is `false`.
 * **Without the reporter**, screenshots are written to `./screenshots`, or to the folder set with the `root` option. Upload that folder with the [Argos CLI](argos-command-line-interface-cli.md): `argos upload ./screenshots`.
 
-Taking screenshots never needs an Argos token. Only the upload authenticates, with `ARGOS_TOKEN` or, on GitHub Actions, with [OIDC or tokenless authentication](../learn/integrations/github-actions-authentication.md).
+Taking screenshots never needs an Argos API key. Only the upload authenticates, with `ARGOS_TOKEN` or, on GitHub Actions, with [OIDC or tokenless authentication](../learn/integrations/github-actions-authentication.md).
 
 ### Helper Attributes for Visual Testing
 
