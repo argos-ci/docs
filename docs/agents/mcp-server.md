@@ -25,7 +25,7 @@ It integrates with popular AI assistants like Claude, enabling them to:
 - Read and post comments on builds and tests
 - Investigate flaky tests and ignore the changes behind them
 - Read and update project settings, contributors, deployments, and automation rules
-- Create, list, and revoke [project tokens](../learn/account-and-access/project-tokens.md)
+- Create, list, and revoke [project API keys](../learn/account-and-access/project-api-keys.md)
 - Manage a team's members, invites, and email domains
 - Retrieve project metadata, account analytics, plan, and usage
 - Upload standalone images and videos and get shareable links for them
@@ -34,11 +34,11 @@ The server is remote and uses the **streamable HTTP** transport — there is no 
 
 ## Available tools
 
-Tools are generated directly from the [Argos REST API](https://argos-ci.com/docs/api-reference): every API operation that a personal access token or an OAuth token can call is exposed as an MCP tool, named after the operation's `operationId`, with the same parameters and permissions. When the API gains an endpoint, the MCP server gains the matching tool — with no client update on your side.
+Tools are generated directly from the [Argos REST API](https://argos-ci.com/docs/api-reference): every API operation that a personal API key or an OAuth token can call is exposed as an MCP tool, named after the operation's `operationId`, with the same parameters and permissions. When the API gains an endpoint, the MCP server gains the matching tool, with no client update on your side.
 
-See [MCP server tools](mcp-tools.md) for every tool, grouped by task: builds and their screenshot diffs, reviews, tests, comments, projects and tokens, team members, webhooks and automation rules, deployments, and [standalone media](../learn/media/). For each tool, it gives what it does, whether it reads or changes data, and the scope it needs.
+See [MCP server tools](mcp-tools.md) for every tool, grouped by task: builds and their screenshot diffs, reviews, tests, comments, projects and API keys, team members, webhooks and automation rules, deployments, and [standalone media](../learn/media/). For each tool, it gives what it does, whether it reads or changes data, and the scope it needs.
 
-What an agent may actually do is decided by the scopes you grant it, not by the tool list: `profile` for your profile and teams, `projects:read` for inspecting projects, builds, tests and analytics, `comments:read` for reading comments, `reviews:write` for reviews, review requests and ignoring changes, `comments:write` for comments and notification subscriptions, `projects:write` for project configuration, automation rules and project tokens, `media:read` and `media:write` for uploading and managing shared media, and `account:admin` for team administration, project tokens shared by several projects, and webhooks. A scope never grants more than your role in the team allows. A personal access token isn't restricted by scope: it can do everything your role allows.
+What an agent may actually do is decided by the scopes you grant it, not by the tool list: `profile` for your profile and teams, `projects:read` for inspecting projects, builds, tests and analytics, `comments:read` for reading comments, `reviews:write` for reviews, review requests and ignoring changes, `comments:write` for comments and notification subscriptions, `projects:write` for project configuration, automation rules and project API keys, `media:read` and `media:write` for uploading and managing shared media, and `account:admin` for team administration, project API keys shared by several projects, and webhooks. A scope never grants more than your role in the team allows. A personal API key isn't restricted by scope: it can do everything your role allows.
 
 ## Events and webhooks
 
@@ -54,23 +54,23 @@ The MCP server supports two authentication methods:
 
 Most MCP clients handle OAuth automatically: add the server URL, and your client opens a browser window where you sign in to Argos, choose which organizations to share, and select the scopes to grant. Tokens are scoped to the organizations and permissions you approve, and you can revoke an authorization at any time from your Argos settings under **Authorized applications**.
 
-### Personal access token
+### Personal API key
 
-For clients or scripts where OAuth is impractical, authenticate with a personal access token sent as a bearer token. To create one, go to your personal account settings, open **Tokens**, then select **Generate new token**.
+For clients or scripts where OAuth is impractical, authenticate with a personal API key, sent in the `Authorization` header. To create one, go to your personal account settings, open **API keys**, then select **Create API key**.
 
 ```
-Authorization: Bearer <personal-access-token>
+Authorization: Bearer <personal-api-key>
 ```
 
 {% hint style="info" %}
-Project tokens (the ones used by CI to upload screenshots) are not accepted by the MCP server — they identify a project, not a user.
+Project API keys (the ones CI uses to upload screenshots) are not accepted by the MCP server: they identify a project, not a user.
 {% endhint %}
 
 ### Cloud and headless agents
 
 Agents that run in the cloud can use the Argos MCP server too. Hosted agents that support MCP OAuth, such as Grok Build's cloud agents, go through the same sign-in: you authorize them once in your browser.
 
-When an agent can't complete the browser sign-in, for example in CI or another headless environment, pass a personal access token in the `headers` of its MCP server configuration. In Grok Build's `mcp.json`:
+When an agent can't complete the browser sign-in, for example in CI or another headless environment, pass a personal API key in the `headers` of its MCP server configuration. In Grok Build's `mcp.json`:
 
 ```json
 {
@@ -85,7 +85,7 @@ When an agent can't complete the browser sign-in, for example in CI or another h
 }
 ```
 
-Grok Build replaces `${env:ARGOS_PERSONAL_ACCESS_TOKEN}` with that environment variable, so the token stays out of the file. For Grok Build's cloud agents, set the same header when you add the server from [cursor.com/agents](https://cursor.com/agents). See the [Grok Build MCP documentation](https://docs.grok.com/build/agents-window/mcp) for details.
+Grok Build replaces `${env:ARGOS_PERSONAL_ACCESS_TOKEN}` with that environment variable, so the API key stays out of the file. For Grok Build's cloud agents, set the same header when you add the server from [cursor.com/agents](https://cursor.com/agents). See the [Grok Build MCP documentation](https://docs.grok.com/build/agents-window/mcp) for details.
 
 ## Setup
 

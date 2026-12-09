@@ -107,7 +107,7 @@ A resent delivery keeps the same `webhook-id`, so an endpoint that [skips duplic
 
 ### Manage webhooks from the CLI
 
-The [Argos CLI](../../sdks-reference/argos-command-line-interface-cli.md#managing-webhooks) creates, lists and deletes webhooks with `argos webhook`, and looks into their deliveries with `argos webhook delivery`. It needs a [personal access token](../../sdks-reference/argos-command-line-interface-cli.md#project-tokens-and-personal-access-tokens) or an `argos login` session with administrator access to the account, and takes the account from `--account <slug>` or `ARGOS_ACCOUNT`.
+The [Argos CLI](../../sdks-reference/argos-command-line-interface-cli.md#managing-webhooks) creates, lists and deletes webhooks with `argos webhook`, and looks into their deliveries with `argos webhook delivery`. It needs a [personal API key](../../sdks-reference/argos-command-line-interface-cli.md#project-api-keys-and-personal-api-keys) or an `argos login` session with administrator access to the account, and takes the account from `--account <slug>` or `ARGOS_ACCOUNT`.
 
 Create a webhook. `--events` and `--projects` take several values. Without `--projects`, the webhook covers every project of the account. The command prints the webhook secret once:
 
@@ -125,7 +125,7 @@ argos webhook delivery resend <webhookId> <deliveryId> --account acme
 
 ### Manage webhooks from the API
 
-With the [Argos REST API](https://argos-ci.com/docs/api-reference/reference/integrations/webhooks), you can create, list and delete webhooks, and look into their deliveries. These endpoints authenticate with a [personal access token](../../sdks-reference/argos-command-line-interface-cli.md#project-tokens-and-personal-access-tokens), or OAuth with the `account:admin` scope, not with a project token. They require administrator access to the account.
+With the [Argos REST API](https://argos-ci.com/docs/api-reference/reference/integrations/webhooks), you can create, list and delete webhooks, and look into their deliveries. These endpoints authenticate with a [personal API key](../../sdks-reference/argos-command-line-interface-cli.md#project-api-keys-and-personal-api-keys), or OAuth with the `account:admin` scope, not with a project API key. They require administrator access to the account.
 
 | Endpoint                                                                           | Does                                                                       |
 | ---------------------------------------------------------------------------------- | -------------------------------------------------------------------------- |
@@ -478,7 +478,7 @@ The events feed serves the same events through the REST API. Poll it when you ca
 GET https://api.argos-ci.com/v2/projects/{owner}/{project}/events
 ```
 
-Authenticate with a [project token](../account-and-access/project-tokens.md) that has the **Read projects** permission (`projects:read`), or with a personal access token. Each item of `events` has the same shape as a webhook body. A project token doesn't see users: `review.user` and `review.dismissedBy` on `build.reviewed`, and `resolution.resolvedBy` on `test.regressed`, are `null`.
+Authenticate with a [project API key](../account-and-access/project-api-keys.md) that has the **Read projects** permission (`projects:read`), or with a personal API key. Each item of `events` has the same shape as a webhook body. A project API key doesn't see users: `review.user` and `review.dismissedBy` on `build.reviewed`, and `resolution.resolvedBy` on `test.regressed`, are `null`.
 
 ```bash
 curl "https://api.argos-ci.com/v2/projects/acme/web/events?cursor=1084522" \

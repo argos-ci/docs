@@ -19,13 +19,13 @@ Set up Argos visual testing in this repository.
 2. Read https://argos-ci.com/docs/quickstart.md, open the guide that matches, and follow it step by step. Every page of the Argos docs is available as Markdown by appending .md to its URL.
 3. Install the Argos SDK with the package manager this project already uses.
 4. Apply the configuration from the guide, then capture Argos screenshots in one or two existing tests that cover important pages. Add a test only if there is none to extend, and leave the rest of the test suite as it is.
-5. Make the CI workflow that runs these tests pass the ARGOS_TOKEN environment variable from a CI secret. Create a workflow only if the project has none. Never write a token value in a file.
+5. Make the CI workflow that runs these tests pass the ARGOS_TOKEN environment variable from a CI secret. Create a workflow only if the project has none. Never write an API key in a file.
 6. Run the tests locally to check that the screenshots are captured, and keep them out of Git if the guide says so.
-7. Finish with a summary of the changes and the steps left for me: create a project at https://app.argos-ci.com/new, add its token as the ARGOS_TOKEN secret in my CI, and open a pull request.
+7. Finish with a summary of the changes and the steps left for me: create a project at https://app.argos-ci.com/new, add its project API key as the ARGOS_TOKEN secret in my CI, and open a pull request.
 ```
 {% endcode %}
 
-The agent can't create the Argos project or store the token for you. Once it is done, [create a project](https://app.argos-ci.com/new), add its [project token](../learn/account-and-access/project-tokens.md) to your CI secrets as `ARGOS_TOKEN`, and open a pull request to get your first build.
+The agent can't create the Argos project or store the API key for you. Once it is done, [create a project](https://app.argos-ci.com/new), add its [project API key](../learn/account-and-access/project-api-keys.md) to your CI secrets as `ARGOS_TOKEN`, and open a pull request to get your first build.
 
 To let the agent review the builds that follow, see [Argos for AI agents](../agents/README.md).
 

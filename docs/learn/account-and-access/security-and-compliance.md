@@ -26,7 +26,7 @@ Argos is GDPR compliant. It is operated by Smooth Code SAS, a company establishe
 
 ### Audit log
 
-Team owners see who did what in their team, from member and role changes to sign-in settings, tokens, billing and project settings, with how each person signed in and whether they went through the CLI, MCP or a coding agent. Read it in **Team Settings → Audit log**, through the REST API or through MCP. See [Audit log](audit-log.md).
+Team owners see who did what in their team, from member and role changes to sign-in settings, API keys, billing and project settings, with how each person signed in and whether they went through the CLI, MCP or a coding agent. Read it in **Team Settings → Audit log**, through the REST API or through MCP. See [Audit log](audit-log.md).
 
 ### Data retention
 
@@ -36,10 +36,10 @@ Media sharing files have their own retention, which depends on your plan: see [S
 
 ### Export your data
 
-There is no one-click export, but the [Argos CLI](../../sdks-reference/argos-command-line-interface-cli.md#downloading-screenshots-and-baselines) downloads screenshots with a [project token](project-tokens.md) that can read the project (the **Read projects** permission; `baseline download` also needs **Upload builds**). `argos build list` lists a project's builds, `argos build download` saves the screenshots of one build, and `argos baseline download` saves the screenshots of the project's latest baseline:
+There is no one-click export, but the [Argos CLI](../../sdks-reference/argos-command-line-interface-cli.md#downloading-screenshots-and-baselines) downloads screenshots with a [project API key](project-api-keys.md) that can read the project (the **Read projects** permission; `baseline download` also needs **Upload builds**). `argos build list` lists a project's builds, `argos build download` saves the screenshots of one build, and `argos baseline download` saves the screenshots of the project's latest baseline:
 
 ```bash
-export ARGOS_TOKEN=<project-token>
+export ARGOS_TOKEN=<project-api-key>
 argos build download 72652   # into ./argos-build-72652
 argos baseline download      # into ./argos-baseline
 ```

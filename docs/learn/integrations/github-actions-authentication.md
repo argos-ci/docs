@@ -1,24 +1,24 @@
 ---
 description: >-
-  Authenticate Argos uploads from GitHub Actions with a project token, OIDC, or
-  tokenless authentication.
+  Authenticate Argos uploads from GitHub Actions with a project API key, OIDC,
+  or tokenless authentication.
 ---
 
 # GitHub Actions authentication
 
-Argos supports three ways to authenticate uploads from GitHub Actions: a project token, OpenID Connect (OIDC), and tokenless authentication. The SDK picks one automatically based on what is available in the workflow. OIDC and tokenless authentication must also be [enabled on the Argos project](#enable-oidc-or-tokenless-on-your-project).
+Argos supports three ways to authenticate uploads from GitHub Actions: a project API key, OpenID Connect (OIDC), and tokenless authentication. The SDK picks one automatically based on what is available in the workflow. OIDC and tokenless authentication must also be [enabled on the Argos project](#enable-oidc-or-tokenless-on-your-project).
 
 ### Choose a method
 
 The SDK selects an authentication method in this order:
 
-1. **`ARGOS_TOKEN`** is set → use the token.
+1. **`ARGOS_TOKEN`** is set → use the API key.
 2. **The job can request a GitHub OIDC token** (the `id-token: write` permission is granted) → use OIDC.
 3. **Neither is available** → use tokenless authentication.
 
 The SDK doesn't read your project settings. As soon as the job has `id-token: write`, it uses OIDC, even if OIDC is disabled on the project. In that case the upload fails; the SDK does not fall back to tokenless.
 
-* **Project token (`ARGOS_TOKEN`)**: A secret stored in your repository. Works on every CI provider, but needs to be [created and rotated](../account-and-access/project-tokens.md) before it expires. This is the only option outside GitHub Actions.
+* **Project API key (`ARGOS_TOKEN`)**: A secret stored in your repository. Works on every CI provider, but needs to be [created and rotated](../account-and-access/project-api-keys.md) before it expires. This is the only option outside GitHub Actions.
 * **OIDC**: A short-lived identity token signed by GitHub, verified by Argos on every upload. The most secure option — prefer it when your workflow can use it.
 * **Tokenless**: Argos verifies the upload by looking up the workflow run on GitHub. Nothing to add to the workflow once it is enabled on the project, and the only method that works on pull requests from forks.
 
@@ -104,7 +104,7 @@ jobs:
 
 Tokenless authentication lets the Argos SDK upload builds without an `ARGOS_TOKEN` secret and without OIDC. Argos verifies the run by looking it up on GitHub.
 
-It is the method the SDK uses when neither a token nor OIDC is available. Most importantly, it works on **pull requests from forked repositories**, where GitHub does not issue OIDC tokens or expose secrets.
+It is the method the SDK uses when neither an API key nor OIDC is available. Most importantly, it works on **pull requests from forked repositories**, where GitHub does not issue OIDC tokens or expose secrets.
 
 ### How tokenless works
 
@@ -118,8 +118,8 @@ The verification rests on a simple invariant: only the actual workflow run on Gi
 
 ### When to use tokenless
 
-* **Forked pull requests.** GitHub blocks OIDC and secrets on workflows triggered from forks. Tokenless authentication still works because it relies on the GitHub API rather than on a token injected into the runner.
-* **Public repositories without configured secrets.** New contributors can open a PR and have visual tests run end-to-end without a maintainer needing to provision a token.
+* **Forked pull requests.** GitHub blocks OIDC and secrets on workflows triggered from forks. Tokenless authentication still works because it relies on the GitHub API rather than on a secret or OIDC token injected into the runner.
+* **Public repositories without configured secrets.** New contributors can open a PR and have visual tests run end-to-end without a maintainer needing to provision an API key.
 * **Quick setup.** Once tokenless is enabled on the project, uploads from GitHub Actions work without adding anything to the workflow.
 
 To use tokenless, [enable it on the project](#enable-oidc-or-tokenless-on-your-project), leave `ARGOS_TOKEN` unset, and do not grant `id-token: write`. To pair it with OIDC in the same workflow, enable both on the project and grant `id-token: write`: internal PRs use OIDC and fork PRs fall back to tokenless.
@@ -160,7 +160,7 @@ await upload({
 {% hint style="info" %}
 You only need this when more than one Argos project is connected to the same GitHub repository. With a single linked project, tokenless resolves it automatically.
 
-OIDC has no such option: with several projects linked to the repository, the OIDC exchange fails. Use tokenless with a project slug, or a project token, for these projects.
+OIDC has no such option: with several projects linked to the repository, the OIDC exchange fails. Use tokenless with a project slug, or a project API key, for these projects.
 {% endhint %}
 
 ### Tokenless limitations
@@ -188,7 +188,7 @@ To see which method the SDK used, run the upload with `DEBUG=@argos-ci/core`: th
 
 **`No Argos project is linked to this GitHub repository.`** (OIDC) or **`No project found. Tokenless authentication requires an Argos project to be linked to your GitHub repository.`** (tokenless) No Argos project is connected to the repository that ran the workflow. Connect the repository in your project settings, or set `ARGOS_TOKEN`.
 
-**`The Argos GitHub App is no longer installed on this repository. Reinstall the app or use a project token.`** Tokenless authentication looks up the workflow run through the Argos GitHub App. [Install the app](github-integration.md#install-the-argos-github-app) on the repository again, or set `ARGOS_TOKEN`.
+**`The Argos GitHub App is no longer installed on this repository. Reinstall the app or use a project API key.`** Tokenless authentication looks up the workflow run through the Argos GitHub App. [Install the app](github-integration.md#install-the-argos-github-app) on the repository again, or set `ARGOS_TOKEN`.
 
 **`Tokenless authentication is not supported for repositories connected through GitHub without content access, because Argos cannot look up their workflow runs. Authenticate with GitHub Actions OIDC or set the ARGOS_TOKEN environment variable. Learn more: https://argos-ci.com/docs/learn/integrations/github-actions-authentication#tokenless-limitations`** The repository is connected through GitHub without content access, which has no Actions permission, so Argos cannot verify the workflow run. Turn on **Enable GitHub Actions OIDC** in **Project Settings → Authentication** and grant `id-token: write` to the job, or set `ARGOS_TOKEN`.
 

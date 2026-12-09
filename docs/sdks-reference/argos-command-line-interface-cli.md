@@ -45,14 +45,14 @@ bun add --dev @argos-ci/cli
 
 Authentication depends on where the CLI runs:
 
-* **In CI**, set the `ARGOS_TOKEN` environment variable to a [project token](../learn/account-and-access/project-tokens.md), usually as a CI secret. Create it in your project's **Settings → Authentication**, and copy it right away: Argos only shows it once. A token linked to several projects also needs `ARGOS_PROJECT` set to `owner/project`. On GitHub Actions, you can also use [OIDC or tokenless authentication](../learn/integrations/github-actions-authentication.md) to avoid managing a secret.
+* **In CI**, set the `ARGOS_TOKEN` environment variable to a [project API key](../learn/account-and-access/project-api-keys.md), usually as a CI secret. Create it in your project's **Settings → Authentication**, and copy it right away: Argos only shows it once. An API key linked to several projects also needs `ARGOS_PROJECT` set to `owner/project`. On GitHub Actions, you can also use [OIDC or tokenless authentication](../learn/integrations/github-actions-authentication.md) to avoid managing a secret.
 * **Locally**, sign in once with the browser-based login flow:
 
 ```bash
 argos login
 ```
 
-`argos login` authorizes the CLI and stores a user token on your machine. This token is used by commands that act as a user, such as submitting a review.
+`argos login` authorizes the CLI and stores an OAuth token on your machine. This token is used by commands that act as a user, such as submitting a review.
 
 Commands resolve authentication in this order:
 
@@ -64,21 +64,21 @@ Commands resolve authentication in this order:
 Do not use `argos login` in CI. CI uploads should use `ARGOS_TOKEN` or [GitHub OIDC authentication](../learn/integrations/github-actions-authentication.md).
 {% endhint %}
 
-#### Project tokens and personal access tokens
+#### Project API keys and personal API keys
 
-Uploads and read-only commands (`build list`, `build get`, `build snapshots`, `build download`, `test list`, `test get`, `test changes`, `change list`, `project get`, `project deployments`, `project domain get`, `media list`, `media get`, `media versions`) work with a **project token** that has the matching [permissions](../learn/account-and-access/project-tokens.md#permissions): **Upload builds** for uploads (and **Upload deployments** for `deploy`), **Read projects** for read-only commands, and the media permissions for `media` commands. The default, **Standard**, includes them all. Anything attributed to a user requires a **personal access token**, because the action is checked against that user's permissions: submitting or dismissing a review, requesting reviewers, posting comments (on builds, tests, and media alike), ignoring a change, resolving a test, configuring a project, and administering a team.
+Uploads and read-only commands (`build list`, `build get`, `build snapshots`, `build download`, `test list`, `test get`, `test changes`, `change list`, `project get`, `project deployments`, `project domain get`, `media list`, `media get`, `media versions`) work with a **project API key** that has the matching [permissions](../learn/account-and-access/project-api-keys.md#permissions): **Upload builds** for uploads (and **Upload deployments** for `deploy`), **Read projects** for read-only commands, and the media permissions for `media` commands. The default, **Standard**, includes them all. Anything attributed to a user requires a **personal API key**, because the action is checked against that user's permissions: submitting or dismissing a review, requesting reviewers, posting comments (on builds, tests, and media alike), ignoring a change, resolving a test, configuring a project, and administering a team.
 
-Two read-only commands are the exception: `project contributor list` and `review reviewer list` return users, so they need a personal access token to resolve them against — a project token carries no identity.
+Two read-only commands are the exception: `project contributor list` and `review reviewer list` return users, so they need a personal API key to resolve them against. A project API key carries no identity.
 
-`baseline download` is the opposite exception: it only accepts a project token, and reads that token's project. It looks the baseline up the way an upload does, so the token needs both **Read projects** and **Upload builds**: use **Standard**, or pick both under **Advanced**.
+`baseline download` is the opposite exception: it only accepts a project API key, and reads that API key's project. It looks the baseline up the way an upload does, so the API key needs both **Read projects** and **Upload builds**: use **Standard**, or pick both under **Advanced**.
 
-Tell the two apart by their prefix: a project token starts with `argos_`, a personal access token with `arp_`. Both are 40 characters long. See [Authentication](https://argos-ci.com/docs/api-reference/authentication) in the API reference for every kind of token and the endpoints each one reaches.
+Tell the two apart by their prefix: a project API key starts with `argos_`, a personal API key with `arp_`. Both are 40 characters long. See [Authentication](https://argos-ci.com/docs/api-reference/authentication) in the API reference for every kind of API key and token, and the endpoints each one reaches.
 
-To create a personal access token manually, go to your personal account settings, open **Tokens**, then select **Generate new token**.
+To create a personal API key manually, go to your personal account settings, open **API keys**, then select **Create API key**.
 
-![Personal settings tokens page](<../.gitbook/assets/personal settings tokens d3d1a5de5368576c1caf5660d0041e07.png>)
+![Personal API keys settings page](<../.gitbook/assets/personal settings tokens d3d1a5de5368576c1caf5660d0041e07.png>)
 
-_A personal settings tokens page_
+_The personal API keys settings page_
 
 ## Commands
 
@@ -112,13 +112,13 @@ Run `argos <command> --help` for a command's exact arguments, flags, and default
 | `project contributor list \| set \| remove` | Manage who can reach a project outside the team's own roles.        |
 | `project deployments`                      | List a project's deployments, most recent first.                    |
 | `project domain get \| set`                | Read or set the domain production deployments are served on.        |
-| `project token list \| create \| revoke`    | Manage the tokens CI authenticates with on a project.               |
+| `project token list \| create \| revoke`    | Manage the API keys CI authenticates with on a project.             |
 | `automation <subcommand>`                  | List, create, replace, and deactivate a project's automation rules. |
 | `account get \| update`                    | Read plan and usage, and set the role users get when they join.     |
 | `account member <subcommand>`              | List a team's members, change their role, remove them.              |
 | `account invite <subcommand>`              | Invite people, cancel invites, rotate the invite link.              |
 | `account domain <subcommand>`              | Manage the email domains a team is open to.                         |
-| `account project-token <subcommand>`       | Manage every project token of an account, multi-project ones too.   |
+| `account project-token <subcommand>`       | Manage every project API key of an account, multi-project ones too. |
 | `account audit-log`                        | List who did what in a team, most recent first.                     |
 | `webhook list \| get \| create \| delete`  | Manage the webhooks an account's events are sent to.                |
 | `webhook delivery list \| get \| resend`   | Inspect a webhook's deliveries and resend one.                      |
@@ -239,7 +239,7 @@ To keep the pipeline green when Argos can't be reached, add `--ignore-upload-fai
 
 #### Specify the project
 
-Use `--project <slug>`, or `ARGOS_PROJECT`, to set the Argos project slug (`account/project-name`). It picks the project when you authenticate with a [project token linked to several projects](../learn/account-and-access/project-tokens.md#use-a-token-linked-to-several-projects), and disambiguates [tokenless authentication](../learn/integrations/github-actions-authentication.md#tokenless-authentication) when multiple Argos projects are linked to the same repository. `finalize`, `skip`, `deploy` and `baseline download` take it too:
+Use `--project <slug>`, or `ARGOS_PROJECT`, to set the Argos project slug (`account/project-name`). It picks the project when you authenticate with a [project API key linked to several projects](../learn/account-and-access/project-api-keys.md#use-an-api-key-linked-to-several-projects), and disambiguates [tokenless authentication](../learn/integrations/github-actions-authentication.md#tokenless-authentication) when multiple Argos projects are linked to the same repository. `finalize`, `skip`, `deploy` and `baseline download` take it too:
 
 ```bash
 argos upload ./screenshots --project my-account/my-project
@@ -291,7 +291,7 @@ argos deploy --url https://my-app-git-feature.vercel.app
 
 ### Inspecting builds and tests
 
-These commands read data, so a project token is enough.
+These commands read data, so a project API key is enough.
 
 `build list` lists a project's builds, most recent first. It is where to start when you don't have a build number yet:
 
@@ -299,7 +299,7 @@ These commands read data, so a project token is enough.
 argos build list --branch main --limit 10
 ```
 
-`--branch` and `--commit` keep the builds of one branch or one commit. `--commit` takes a full SHA (40 characters, or 64 in a SHA-256 repository); to match a shorter one, use `--search`, which matches the build name, part of the branch, or the start of the commit. A project token linked to a single project reads that project; with a [personal access token](#project-tokens-and-personal-access-tokens), pass `--project owner/project` or set `ARGOS_PROJECT`.
+`--branch` and `--commit` keep the builds of one branch or one commit. `--commit` takes a full SHA (40 characters, or 64 in a SHA-256 repository); to match a shorter one, use `--search`, which matches the build name, part of the branch, or the start of the commit. A project API key linked to a single project reads that project; with a [personal API key](#project-api-keys-and-personal-api-keys), pass `--project owner/project` or set `ARGOS_PROJECT`.
 
 A `<buildReference>` is a build number or a full Argos build URL; with a number, add `--project team/project`, since a URL already carries it.
 
@@ -332,11 +332,11 @@ argos test changes <testId> --json
 
 `test changes` lists its distinct changes, the ones that came back most often first. Each carries its `id`, whether it is `ignored`, its `occurrences`, when it was `firstSeen` and `lastSeen`, and the `diff` of its latest occurrence with the mask, baseline, and captured screenshot URLs. `--ignored true|false` narrows the list to ignored or still-reviewable changes.
 
-A `<testId>` carries the project name but not the account, so pass `--project owner/project` (or `ARGOS_PROJECT`). You don't need it with a project token linked to a single project, which already identifies the project.
+A `<testId>` carries the project name but not the account, so pass `--project owner/project` (or `ARGOS_PROJECT`). You don't need it with a project API key linked to a single project, which already identifies the project.
 
 ### Silencing a flaky change
 
-`change ignore` stops a flaky change from requiring review, auto-approving it on future builds. `change unignore` reverses that. Both are the CLI equivalent of the **Ignore** button in a build review — see [Ignore changes](../learn/reliability-and-flakiness/flaky-test-detection.md#ignore-changes) — and both need a [personal access token](#project-tokens-and-personal-access-tokens) with review permission.
+`change ignore` stops a flaky change from requiring review, auto-approving it on future builds. `change unignore` reverses that. Both are the CLI equivalent of the **Ignore** button in a build review (see [Ignore changes](../learn/reliability-and-flakiness/flaky-test-detection.md#ignore-changes)), and both need a [personal API key](#project-api-keys-and-personal-api-keys) with review permission.
 
 The `<changeId>` comes from a diff's `change.id` in `argos build snapshots --json`, or from `argos test changes --json`. Like a test id it doesn't carry the account, so pass the project:
 
@@ -357,7 +357,7 @@ To let an agent do the investigation instead, see [Fix flaky tests with AI agent
 
 ### Resolving a flaky test
 
-Once a flaky test is fixed, `test resolve` marks it as resolved: Argos marks it as regressed, and notifies the users following it, when a later auto-approved build containing the fix shows it flaking again. `test unresolve` stops watching it. Both are the CLI equivalent of the **Resolve** button on the [test page](../learn/reliability-and-flakiness/test-page.md), and both need a [personal access token](#project-tokens-and-personal-access-tokens) with review permission. See [Resolve flaky tests](../learn/reliability-and-flakiness/resolve-flaky-tests.md) for how Argos detects a regression.
+Once a flaky test is fixed, `test resolve` marks it as resolved: Argos marks it as regressed, and notifies the users following it, when a later auto-approved build containing the fix shows it flaking again. `test unresolve` stops watching it. Both are the CLI equivalent of the **Resolve** button on the [test page](../learn/reliability-and-flakiness/test-page.md), and both need a [personal API key](#project-api-keys-and-personal-api-keys) with review permission. See [Resolve flaky tests](../learn/reliability-and-flakiness/resolve-flaky-tests.md) for how Argos detects a regression.
 
 ```bash
 argos test resolve <testId> --commit <sha> --project team/project
@@ -376,7 +376,7 @@ A merged pull request whose description says `Fixes <testId>` resolves the test 
 
 ```bash
 argos build download 1234 -o ./screenshots
-ARGOS_TOKEN=<project-token> argos baseline download -o ./baseline
+ARGOS_TOKEN=<project-api-key> argos baseline download -o ./baseline
 ```
 
 **`build download`** takes a `<buildReference>` and the same authentication as [the inspection commands](#inspecting-builds-and-tests). It writes to `./argos-build-<number>` unless you pass `-o, --output`, and fails while the build is still processing. Removed snapshots have no screenshot in the build, so they are not downloaded.
@@ -389,7 +389,7 @@ ARGOS_TOKEN=<project-token> argos baseline download -o ./baseline
 
 Failure screenshots are left out, because Argos never compares them. Only the latest 1,000 builds with that name on the branch are searched; when none of them is eligible, the command fails with "No baseline found".
 
-`baseline download` only accepts a project token, from `--token` or `ARGOS_TOKEN`, and downloads that token's project. With a token linked to several projects, name the project with `--project owner/project` or `ARGOS_PROJECT`. It rejects personal access tokens, including the one `argos login` stores.
+`baseline download` only accepts a project API key, from `--token` or `ARGOS_TOKEN`, and downloads that API key's project. With an API key linked to several projects, name the project with `--project owner/project` or `ARGOS_PROJECT`. It rejects personal API keys, and the token `argos login` stores.
 
 Both commands write to a directory that is empty or doesn't exist yet. If it holds anything, they fail without writing a file. Files are laid out by snapshot name, so `chromium/home.png` keeps its folder, and screenshots uploaded from a directory with `argos upload` come back under the same paths, ready to upload again under the same names:
 
@@ -400,12 +400,12 @@ Both commands write to a directory that is empty or doesn't exist yet. If it hol
 With `--json`, both commands print `{ "build", "directory", "files" }`. `build` is the build the screenshots come from, as `build get --json` returns it, and each entry of `files` has the snapshot `name`, its `url` and `contentType`, its diff `status`, and the absolute `path` it was saved to:
 
 ```bash
-ARGOS_TOKEN=<project-token> argos baseline download --build-name storybook --json
+ARGOS_TOKEN=<project-api-key> argos baseline download --build-name storybook --json
 ```
 
 ### Reviewing and commenting
 
-Every command in this group acts as a user, so they all require a [personal access token](#project-tokens-and-personal-access-tokens).
+Every command in this group acts as a user, so they all require a [personal API key](#project-api-keys-and-personal-api-keys).
 
 ```bash
 argos review create <buildReference> --event approve
@@ -483,7 +483,7 @@ argos project deployments --project team/project --environment production --json
 argos project domain set acme-web.argos-ci.live --project team/project
 ```
 
-`project token` creates, lists and revokes the [project tokens](../learn/account-and-access/project-tokens.md) CI authenticates with. To rotate one without downtime, create its replacement, update the CI secret, then revoke the old token once its last used date stops moving:
+`project token` creates, lists and revokes the [project API keys](../learn/account-and-access/project-api-keys.md) CI authenticates with. To rotate one without downtime, create its replacement, update the CI secret, then revoke the old API key once its last used date stops moving:
 
 ```bash
 argos project token create --project team/project --name "GitHub Actions" --expires-in 90
@@ -491,7 +491,7 @@ argos project token list --project team/project --json
 argos project token revoke <tokenId> --project team/project
 ```
 
-`create` prints the token once; with `--json`, it is in the `token` field. Without `--permissions`, a new token gets every permission, like the dashboard's **Standard** option. To limit it, pass a comma-separated list among `builds:write`, `deployments:write`, `projects:read`, `media:read` and `media:write`. Unlike the dashboard, the CLI creates a token that never expires unless you pass `--expires-in <days>` or `--expire-at <date>`. Listing takes the reviewer role on the project; creating and revoking take the administrator role.
+`create` prints the API key once; with `--json`, it is in the `token` field. Without `--permissions`, a new API key gets every permission, like the dashboard's **Standard** option. To limit it, pass a comma-separated list among `builds:write`, `deployments:write`, `projects:read`, `media:read` and `media:write`. Unlike the dashboard, the CLI creates an API key that never expires unless you pass `--expires-in <days>` or `--expire-at <date>`. Listing takes the reviewer role on the project; creating and revoking take the administrator role.
 
 ### Automation rules
 
@@ -561,7 +561,7 @@ argos account domain remove acme.com --account my-team
 
 Removing a domain only stops new sign-ups from joining — members who already joined through it stay. `account update --default-user-level <member|contributor>` sets the role given to everyone who joins through the invite link or a verified domain.
 
-`account project-token` manages every project token of the account, including the ones linked to several projects. `--projects` takes project names without the account, and CI using a token linked to several projects must set `ARGOS_PROJECT`:
+`account project-token` manages every project API key of the account, including the ones linked to several projects. `--projects` takes project names without the account, and CI using an API key linked to several projects must set `ARGOS_PROJECT`:
 
 ```bash
 argos account project-token create --account my-team --projects web,docs --name "Monorepo CI" --expires-in 90
@@ -578,7 +578,7 @@ argos account audit-log --account my-team --user <userId> --from 2026-11-01 --to
 
 See [Audit log](../learn/account-and-access/audit-log.md) for what is recorded.
 
-Every command in this section needs a [personal access token](#project-tokens-and-personal-access-tokens) with administrator rights on the team, and takes the account from `--account <slug>` or `ARGOS_ACCOUNT`.
+Every command in this section needs a [personal API key](#project-api-keys-and-personal-api-keys) with administrator rights on the team, and takes the account from `--account <slug>` or `ARGOS_ACCOUNT`.
 
 ### Managing webhooks
 
@@ -602,7 +602,7 @@ argos webhook delivery resend <webhookId> <deliveryId> --account my-team
 
 `delivery get` shows the request body Argos sent and the start of the response. `delivery resend` sends the event again as a new delivery, with the same `webhook-id`. `--status` takes `pending`, `success` or `failed`, and `--event-id` lists the deliveries of one event, such as a delivery and its resends. Argos keeps deliveries 7 days.
 
-Every `webhook` command needs a [personal access token](#project-tokens-and-personal-access-tokens) or an `argos login` session with administrator access to the account (`account:admin`), and takes the account from `--account <slug>` or `ARGOS_ACCOUNT`.
+Every `webhook` command needs a [personal API key](#project-api-keys-and-personal-api-keys) or an `argos login` session with administrator access to the account (`account:admin`), and takes the account from `--account <slug>` or `ARGOS_ACCOUNT`.
 
 ### Paginated lists
 
@@ -630,7 +630,7 @@ Pipe the output to a tool such as `jq` to read a field:
 argos build get 72652 --project team/project --json | jq -r '.status'
 ```
 
-Every command exits with `0` when it succeeds and `1` when anything fails: an invalid flag or argument, a missing or rejected token, an API error, or a network error. Error messages go to standard error, so standard output only holds the result. Two cases are worth knowing in a script:
+Every command exits with `0` when it succeeds and `1` when anything fails: an invalid flag or argument, missing or rejected credentials, an API error, or a network error. Error messages go to standard error, so standard output only holds the result. Two cases are worth knowing in a script:
 
 - While Argos is still processing a build, `build snapshots --json` exits with `1` and "Build #\<number> is still processing". Without `--json`, it prints the same message and exits with `0`. Wait until `build get` no longer reports a `pending` or `progress` `status`, then try again.
 - `upload --ignore-upload-failures` exits with `0` even when the upload fails. See [Retries and failed uploads](#retries-and-failed-uploads).
@@ -641,7 +641,7 @@ Every command exits with `0` when it succeeds and `1` when anything fails: an in
 
 ```bash
 argos login   # Log in to Argos by opening your browser
-argos whoami  # Display the user authenticated with the current token
+argos whoami  # Display the authenticated user
 argos logout  # Log out from Argos
 ```
 
@@ -661,7 +661,7 @@ Images are converted to WebP before upload — `--no-compress` opts out — whil
 
 The rest of the group: `media list` filters by `--branch`, `--pr`, `--stage staged|published`, `--search` and `--type image|video`; `media update` edits a **staged** media's name, description or branch, which are fixed once it is published; `media versions` lists the uploads behind a media, newest first.
 
-Media belongs to a project and inherits its access, its share page included: without `--visibility`, a public project's media is `public` and a private project's is `team`. `media upload` and `media list` accept either token type; with a [personal access token](#project-tokens-and-personal-access-tokens) pass `--project <owner/project>` or set `ARGOS_PROJECT`. `media delete` needs project administrator rights, since deleting a media breaks any share link already pasted somewhere.
+Media belongs to a project and inherits its access, its share page included: without `--visibility`, a public project's media is `public` and a private project's is `team`. `media upload` and `media list` accept either kind of API key; with a [personal API key](#project-api-keys-and-personal-api-keys) pass `--project <owner/project>` or set `ARGOS_PROJECT`. `media delete` needs project administrator rights, since deleting a media breaks any share link already pasted somewhere.
 
 A human can pin a comment to a point or an area of an uploaded screenshot, which is how an agent gets told what to change about an image it cannot see:
 
@@ -671,7 +671,7 @@ argos media comment list <mediaId>        # open threads, each with its pinned p
 argos media comment resolve <mediaId> <commentId>
 ```
 
-A comment records the media **version** it was written against — `media versions` resolves it to the right file once the media has been re-uploaded. Every `media comment` command, reading included, needs a personal access token: a comment has an author.
+A comment records the media **version** it was written against: `media versions` resolves it to the right file once the media has been re-uploaded. Every `media comment` command, reading included, needs a personal API key: a comment has an author.
 
 See [Media sharing](../learn/media/) for retention, visibility and billing.
 
@@ -689,13 +689,13 @@ argos create-project my-new-project --account my-team
 argos analytics --account my-team --from 2026-01-01 --group-by month --json
 ```
 
-`--from` defaults to 30 days ago and `--to` to now, with a range capped at 365 days; `--group-by` buckets by `day`, `week`, or `month`; and `--project` filters by project name, repeated for several. Both `create-project` and `analytics` take the account from `--account <slug>` or `ARGOS_ACCOUNT`, and need a [personal access token](#project-tokens-and-personal-access-tokens) scoped to it.
+`--from` defaults to 30 days ago and `--to` to now, with a range capped at 365 days; `--group-by` buckets by `day`, `week`, or `month`; and `--project` filters by project name, repeated for several. Both `create-project` and `analytics` take the account from `--account <slug>` or `ARGOS_ACCOUNT`, and need a [personal API key](#project-api-keys-and-personal-api-keys) scoped to it.
 
 See [Analytics](../learn/account-and-access/analytics.md) for the dashboard view of these metrics.
 
 ### Searching the documentation
 
-`docs search` searches this documentation and prints the best matching pages, each with its URL and the passage that matched. It needs no token, so it works before you have set up a project:
+`docs search` searches this documentation and prints the best matching pages, each with its URL and the passage that matched. It needs no API key, so it works before you have set up a project:
 
 ```bash
 argos docs search "parallel builds"

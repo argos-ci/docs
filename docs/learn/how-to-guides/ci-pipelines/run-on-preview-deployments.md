@@ -123,7 +123,7 @@ Argos deployments report to the `<project>/preview` and `<project>/production` G
 
 Your tests run against the preview, so Argos detects the deployment and links it to the build. See [Let Argos detect the deployment](../../deployments/report-external-deployments.md#let-argos-detect-the-deployment).
 
-Argos skips builds that use [tokenless authentication](../../integrations/github-actions-authentication.md#tokenless-authentication). Without `ARGOS_TOKEN` or the `id-token: write` permission, as in the workflows above, the SDK uses tokenless authentication. Set `ARGOS_TOKEN` to a [project token](../../account-and-access/project-tokens.md) in the step that runs your tests:
+Argos skips builds that use [tokenless authentication](../../integrations/github-actions-authentication.md#tokenless-authentication). Without `ARGOS_TOKEN` or the `id-token: write` permission, as in the workflows above, the SDK uses tokenless authentication. Set `ARGOS_TOKEN` to a [project API key](../../account-and-access/project-api-keys.md) in the step that runs your tests:
 
 ```yaml
         env:

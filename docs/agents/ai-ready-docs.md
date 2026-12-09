@@ -23,7 +23,7 @@ https://argos-ci.com/docs/agents/mcp-server.md
 
 ## Search from the Argos CLI
 
-An agent that already runs shell commands can search these docs with the [Argos CLI](../sdks-reference/argos-command-line-interface-cli.md#searching-the-documentation), with no MCP setup and no token:
+An agent that already runs shell commands can search these docs with the [Argos CLI](../sdks-reference/argos-command-line-interface-cli.md#searching-the-documentation), with no MCP setup and no API key:
 
 ```bash
 argos docs search "parallel builds" --json

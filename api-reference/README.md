@@ -25,34 +25,34 @@ The API is served over HTTPS only. Requests made over plain HTTP will fail.
 
 ## Authentication
 
-The Argos API authenticates requests with a **bearer token**. Add an `Authorization` header to every request, using your token as the credential:
+The Argos API authenticates requests with an **API key** or a **token**. Add an `Authorization` header to every request, with the `Bearer` scheme:
 
 ```
-Authorization: Bearer <your-token>
+Authorization: Bearer <your-api-key>
 ```
 
-Argos issues four kinds of token, which you can tell apart by their prefix:
+Argos issues four kinds of credential, which you can tell apart by their prefix:
 
 | Credential                | Format                        | Used by                                      |
 | ------------------------- | ----------------------------- | -------------------------------------------- |
-| Project token             | `argos_` + 34 characters (40) | CI uploads                                   |
-| Personal access token     | `arp_` + 36 characters (40)   | User actions, the CLI                        |
+| Project API key           | `argos_` + 34 characters (40) | CI uploads                                   |
+| Personal API key          | `arp_` + 36 characters (40)   | User actions, the CLI                        |
 | OAuth access token        | `argos_oat_…`                 | The CLI after `argos login`, and MCP clients |
 | Short-lived project token | `argos_tmp_…`                 | GitHub Actions OIDC and tokenless uploads    |
 
-A **project token** acts as a project: it uploads builds and deployments, and reads project data. Create one in your project's **Settings → Authentication** on [argos-ci.com](https://app.argos-ci.com), or in **Team Settings → Tokens** for a token linked to several projects. Argos shows it only once: copy it when you create it. A project token only reaches the projects it is linked to, and only the endpoints its permissions cover, so it's safe to use in your CI environment. See [Project tokens](https://argos-ci.com/docs/learn/account-and-access/project-tokens) for permissions, expiration, and rotation.
+A **project API key** acts as a project: it uploads builds and deployments, and reads project data. Create one in your project's **Settings → Authentication** on [argos-ci.com](https://app.argos-ci.com), or in **Team Settings → API keys** for an API key linked to several projects. Argos shows it only once: copy it when you create it. A project API key only reaches the projects it is linked to, and only the endpoints its permissions cover, so it's safe to use in your CI environment. See [Project API keys](https://argos-ci.com/docs/learn/account-and-access/project-api-keys) for permissions, expiration, and rotation.
 
 {% hint style="warning" %}
-Your token can create and update builds in your project, depending on its permissions. Keep it secret: store it as a CI secret or environment variable, and never commit it to version control or expose it in client-side code.
+Your project API key can create and update builds in your project, depending on its permissions. Keep it secret: store it as a CI secret or environment variable, and never commit it to version control or expose it in client-side code.
 {% endhint %}
 
-A **personal access token** acts as you: Argos checks each request against your permissions and records you as the author. Endpoints that act on behalf of a user, such as submitting a review, posting a comment, or resolving a thread, require one, or an OAuth access token. Create one in your personal account's **Settings → Tokens**.
+A **personal API key** acts as you: Argos checks each request against your permissions and records you as the author. Endpoints that act on behalf of a user, such as submitting a review, posting a comment, or resolving a thread, require one, or an OAuth access token. Create one in your personal account's **Settings → API keys**.
 
-Each endpoint only accepts some kinds of token: uploads take a project token only, user actions a personal access token or an OAuth access token, and reading builds, tests and media any of them. A token of a kind the endpoint doesn't accept gets a [`401 Unauthorized`](errors.md) response, such as "This endpoint requires a project token". See [Authentication](authentication.md) for how to create each token, which endpoints accept it, and what each authentication error means.
+Each endpoint only accepts some kinds of credential: uploads take a project API key only, user actions a personal API key or an OAuth access token, and reading builds, tests and media any of them. A credential of a kind the endpoint doesn't accept gets a [`401 Unauthorized`](errors.md) response, such as "This endpoint requires a project API key". See [Authentication](authentication.md) for how to get each credential, which endpoints accept it, and what each authentication error means.
 
 ## Making a request
 
-Here's a complete example that fetches the project your project token is linked to:
+Here's a complete example that fetches the project your project API key is linked to:
 
 {% tabs %}
 {% tab title="cURL" %}
@@ -75,14 +75,14 @@ const project = await response.json();
 {% endtab %}
 {% endtabs %}
 
-`GET /project` only takes a project token. With a personal access token, fetch the project by its owner and name instead: `GET /projects/{owner}/{project}`.
+`GET /project` only takes a project API key. With a personal API key, fetch the project by its owner and name instead: `GET /projects/{owner}/{project}`.
 
 ## Response codes
 
 Argos uses conventional HTTP response codes to indicate the success or failure of a request. In general:
 
 - Codes in the `2xx` range indicate success.
-- Codes in the `4xx` range indicate an error that resulted from the information provided (for example, a missing token, an invalid parameter, or a resource that doesn't exist).
+- Codes in the `4xx` range indicate an error that resulted from the information provided (for example, a missing API key, an invalid parameter, or a resource that doesn't exist).
 - Codes in the `5xx` range indicate an error on Argos's side.
 
 | Status | Meaning |
@@ -90,8 +90,8 @@ Argos uses conventional HTTP response codes to indicate the success or failure o
 | `200 OK` | The request succeeded. |
 | `201 Created` | The resource was created (for example, a new build). |
 | `400 Bad Request` | The request was malformed or a parameter was invalid. |
-| `401 Unauthorized` | The token is missing or invalid. |
-| `403 Forbidden` | The token is valid but doesn't have access to this resource. |
+| `401 Unauthorized` | The API key or token is missing or invalid. |
+| `403 Forbidden` | The API key or token is valid but doesn't have access to this resource. |
 | `404 Not Found` | The requested resource doesn't exist. |
 | `409 Conflict` | The request conflicts with the current state of the resource. |
 | `429 Too Many Requests` | You've hit the [rate limit](rate-limits.md). |
@@ -119,23 +119,23 @@ https://api.argos-ci.com/v2/openapi.yaml
   </thead>
   <tbody>
     <tr>
-      <td><strong>Authentication</strong> — pick the right token for each endpoint.</td>
+      <td><strong>Authentication</strong>: pick the right API key or token for each endpoint.</td>
       <td><a href="authentication.md">Authentication</a></td>
     </tr>
     <tr>
-      <td><strong>Pagination</strong> — page through large lists of results.</td>
+      <td><strong>Pagination</strong>: page through large lists of results.</td>
       <td><a href="pagination.md">Pagination</a></td>
     </tr>
     <tr>
-      <td><strong>Rate limits</strong> — understand request limits and headers.</td>
+      <td><strong>Rate limits</strong>: understand request limits and headers.</td>
       <td><a href="rate-limits.md">Rate limits</a></td>
     </tr>
     <tr>
-      <td><strong>Errors</strong> — handle error responses gracefully.</td>
+      <td><strong>Errors</strong>: handle error responses gracefully.</td>
       <td><a href="errors.md">Errors</a></td>
     </tr>
     <tr>
-      <td><strong>Agent attribution</strong> — see which coding agent posted a comment or review.</td>
+      <td><strong>Agent attribution</strong>: see which coding agent posted a comment or review.</td>
       <td><a href="agent-attribution.md">Agent attribution</a></td>
     </tr>
   </tbody>

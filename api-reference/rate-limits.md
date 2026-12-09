@@ -18,7 +18,7 @@ Argos counts requests per client IP address, against two budgets:
 | `ci` | **10,000 requests every 5 minutes** | The endpoints the Argos SDKs and CLI call from CI to upload builds and deployments, listed below. |
 | `api` | **500 requests every 5 minutes** | Every other endpoint. |
 
-Each request counts against one budget only. All requests from the same address share these budgets, whichever token they use: CI runners behind a shared NAT gateway, for example, count as a single client.
+Each request counts against one budget only. All requests from the same address share these budgets, whichever API key or token they use: CI runners behind a shared NAT gateway, for example, count as a single client.
 
 The `ci` budget covers these endpoints:
 
@@ -31,7 +31,7 @@ The `ci` budget covers these endpoints:
 If you exceed a budget, the API responds with a [`429 Too Many Requests`](errors.md) status code and rejects the requests counted against that budget until its window resets.
 
 {% hint style="info" %}
-The [MCP server](https://argos-ci.com/docs/agents/mcp-server) has a separate budget of 500 requests every 5 minutes, counted per credential (each OAuth authorization or personal access token) instead of per IP address, because hosted AI assistants send all their users' requests from a few shared addresses. Requests that fail to authenticate are counted per IP address.
+The [MCP server](https://argos-ci.com/docs/agents/mcp-server) has a separate budget of 500 requests every 5 minutes, counted per credential (each OAuth authorization or personal API key) instead of per IP address, because hosted AI assistants send all their users' requests from a few shared addresses. Requests that fail to authenticate are counted per IP address.
 {% endhint %}
 
 ## Rate limit headers

@@ -169,7 +169,7 @@ You can revoke an authorization at any time from your Argos settings, under **Au
 
 ### Headless agents
 
-When an agent can't open a browser, for example in CI, send a [personal access token](mcp-server.md#personal-access-token) in the `Authorization` header of its MCP configuration:
+When an agent can't open a browser, for example in CI, send a [personal API key](mcp-server.md#personal-api-key) in the `Authorization` header of its MCP configuration:
 
 ```json
 {
@@ -184,7 +184,7 @@ When an agent can't open a browser, for example in CI, send a [personal access t
 }
 ```
 
-Project tokens are not accepted: they identify a project, not a user.
+Project API keys are not accepted: they identify a project, not a user.
 
 ## Storybook composition
 

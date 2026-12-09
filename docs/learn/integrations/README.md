@@ -17,7 +17,7 @@ Argos integrates with your Git provider to post build statuses on pull requests,
 
 ### CI authentication
 
-* [GitHub Actions authentication](github-actions-authentication.md) – Authenticate uploads with a token, OIDC, or tokenless authentication
+* [GitHub Actions authentication](github-actions-authentication.md): Authenticate uploads with a project API key, OIDC, or tokenless authentication
 
 {% hint style="info" %}
 Looking for how to sign in to Argos itself? See [Account & access](../account-and-access/README.md) for GitHub and SAML single sign-on.

@@ -1,5 +1,5 @@
 ---
-description: "See who did what in your Argos team: members, sign-in settings, tokens, billing, integrations, projects and tests, with how each person signed in and the CLI, MCP client or coding agent they went through."
+description: "See who did what in your Argos team: members, sign-in settings, API keys, billing, integrations, projects and tests, with how each person signed in and the CLI, MCP client or coding agent they went through."
 ---
 
 # Audit log
@@ -22,10 +22,10 @@ Go to **Team Settings → Audit log**. Filter it by:
 
 ### What an entry tells you
 
-- **Who acted**: a team member, your identity provider through [SCIM provisioning](scim-provisioning.md), a [project token](project-tokens.md), or Argos itself, for a change it makes on its own, such as removing a member who left the GitHub organization linked through [GitHub single sign-on](github-single-sign-on.md).
-- **How they signed in**: in the Argos app, with a personal access token, or through an OAuth application such as the Argos CLI or an MCP client.
+- **Who acted**: a team member, your identity provider through [SCIM provisioning](scim-provisioning.md), a [project API key](project-api-keys.md), or Argos itself, for a change it makes on its own, such as removing a member who left the GitHub organization linked through [GitHub single sign-on](github-single-sign-on.md).
+- **How they signed in**: in the Argos app, with a personal API key, or through an OAuth application such as the Argos CLI or an MCP client.
 - **The client and the agent**: an action through the [Argos CLI](../../sdks-reference/argos-command-line-interface-cli.md) or the [MCP server](../../agents/mcp-server.md) says so, along with the coding agent that sent it when Argos can tell, such as Claude Code, OpenAI Codex or GitHub Copilot.
-- **What changed**: the values before and after, and the people, projects and tokens involved. Names are recorded as they were, so an entry still reads right after someone or something is renamed or deleted.
+- **What changed**: the values before and after, and the people, projects and API keys involved. Names are recorded as they were, so an entry still reads right after someone or something is renamed or deleted.
 
 ### What is recorded
 
@@ -34,7 +34,7 @@ Go to **Team Settings → Audit log**. Filter it by:
 | Team           | The team renamed, its URL changed, the team deleted.                                                                                                                                  |
 | Members        | Invites sent and cancelled, the invite link reset, members joining (by invite, invite link, team domain, SSO or SCIM), leaving or removed, role changes, the default access role.     |
 | Authentication | Team domains, GitHub SSO, SAML SSO turned on or off, the SAML configuration changed or removed, the [required sign-in method](required-sign-in-method.md), SCIM tokens.               |
-| Tokens         | Project tokens created, renamed and revoked, members' personal access tokens and authorized applications revoked.                                                                     |
+| API keys       | Project API keys created, renamed and revoked, members' personal API keys and authorized applications revoked.                                                                        |
 | Billing        | The [spend limit](../billing-and-subscription/spend-management.md), the subscription cancelled or resumed, the SAML SSO add-on.                                                       |
 | Integrations   | Webhooks, Slack, Discord and Microsoft Teams channels, GitLab, static IP.                                                                                                             |
 | Projects       | Projects created, their settings changed, transferred and deleted, repositories linked and unlinked, project contributors, deployment and custom domains, automations, media deleted. |
@@ -48,7 +48,7 @@ Entries are kept as long as the team exists, and deleted with it. When a project
 
 ### From the API, MCP and the CLI
 
-The same log is in the [REST API](https://argos-ci.com/docs/api-reference/reference/projects-and-teams/audit-log#get-accounts-accountslug-audit-log), with the same filters. It needs a personal access token or an OAuth token with administrator access to the team (`account:admin`).
+The same log is in the [REST API](https://argos-ci.com/docs/api-reference/reference/projects-and-teams/audit-log#get-accounts-accountslug-audit-log), with the same filters. It needs a personal API key or an OAuth token with administrator access to the team (`account:admin`).
 
 An agent connected to the [Argos MCP server](../../agents/mcp-server.md) reads it with the `listAccountAuditLog` tool, so you can ask it "Who removed Jane from the team last week?".
 

@@ -10,19 +10,19 @@ description: >-
 
 To run Argos in CI, run your tests as usual with the `ARGOS_TOKEN` environment variable set. The Argos SDK or CLI reads the commit, the branch, and the pull request from your CI provider, uploads the screenshots, and Argos compares them with the [baseline build](../../platform-fundamentals/baseline-build.md). On a CI provider that Argos doesn't detect, set `ARGOS_BRANCH` (and `ARGOS_COMMIT` if needed) yourself.
 
-`ARGOS_TOKEN` is a [project token](../../account-and-access/project-tokens.md); store it as a secret in your CI. The examples below run Playwright tests: replace `npx playwright test` with your own test command, and follow the [quickstart](../../../quickstart/README.md) for your framework to set up the SDK.
+`ARGOS_TOKEN` is a [project API key](../../account-and-access/project-api-keys.md); store it as a secret in your CI. The examples below run Playwright tests: replace `npx playwright test` with your own test command, and follow the [quickstart](../../../quickstart/README.md) for your framework to set up the SDK.
 
 {% hint style="info" %}
 Commit statuses and pull request comments come from the Argos [GitHub](../../integrations/github-integration.md) or [GitLab](../../integrations/gitlab-integration.md) integration, whichever CI runs your tests. Without one of them, review builds in the Argos dashboard. See [Other Git providers](../../integrations/other-git-providers.md).
 {% endhint %}
 
-### Project token
+### Project API key
 
-A project administrator creates the token in the project's **Settings → Authentication**: on the **Project tokens** card, select **Create token**. The default, **Standard**, covers uploads; under **Advanced**, you can limit the token to **Upload builds** and **Upload deployments**. Argos shows the token only once, so copy it into your CI secret right away. A token linked to several projects is created in **Team Settings → Tokens**, and CI then also needs `ARGOS_PROJECT` set to `owner/project`.
+A project administrator creates the API key in the project's **Settings → Authentication**: on the **Project API keys** card, select **Create API key**. The default, **Standard**, covers uploads; under **Advanced**, you can limit the API key to **Upload builds** and **Upload deployments**. Argos shows the API key only once, so copy it into your CI secret right away. An API key linked to several projects is created in **Team Settings → API keys**, and CI then also needs `ARGOS_PROJECT` set to `owner/project`.
 
-A project can have several tokens, so you can give each CI its own, and replace one without downtime: create the replacement, update the CI secret, then revoke the old token once its **Last used** date stops moving. See [Project tokens](../../account-and-access/project-tokens.md) for permissions, expiration, and rotation.
+A project can have several API keys, so you can give each CI its own, and replace one without downtime: create the replacement, update the CI secret, then revoke the old API key once its **Last used** date stops moving. See [Project API keys](../../account-and-access/project-api-keys.md) for permissions, expiration, and rotation.
 
-Uploads with a revoked or unknown token fail with "Project not found in Argos. If the issue persists, verify your token." Uploads with an expired token fail with "This project token has expired. Create a new one."
+Uploads with a revoked or unknown API key fail with "Project not found in Argos. If the issue persists, verify your API key." Uploads with an expired API key fail with "This project API key has expired. Create a new one."
 
 ### CI providers detected automatically
 
@@ -180,8 +180,8 @@ On a CI provider that isn't in the table above, such as Jenkins or Bitbucket Pip
 
 | Environment variable                                                  | Description                                                                                                                 |
 | --------------------------------------------------------------------- | --------------------------------------------------------------------------------------------------------------------------- |
-| `ARGOS_TOKEN`                                                         | Project token. Required, except with GitHub Actions OIDC or tokenless authentication.                                      |
-| `ARGOS_PROJECT`                                                       | Project to upload to, as `owner/project`. Required with a [token linked to several projects](../../account-and-access/project-tokens.md#use-a-token-linked-to-several-projects). |
+| `ARGOS_TOKEN`                                                         | Project API key. Required, except with GitHub Actions OIDC or tokenless authentication.                                    |
+| `ARGOS_PROJECT`                                                       | Project to upload to, as `owner/project`. Required with an [API key linked to several projects](../../account-and-access/project-api-keys.md#use-an-api-key-linked-to-several-projects). |
 | `ARGOS_BRANCH`                                                        | Branch of the build.                                                                                                        |
 | `ARGOS_COMMIT`                                                        | Commit of the build, as a full SHA: 40 characters, or 64 in a SHA-256 repository.                                           |
 | `ARGOS_PR_NUMBER`                                                     | Number of the pull request associated with the build.                                                                       |

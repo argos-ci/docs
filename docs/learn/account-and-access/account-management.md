@@ -44,7 +44,7 @@ Choose **Import a Git repository** and select a Git provider (GitHub or GitLab) 
 {% tab title="Create without Git" %}
 Choose **Create a project without Git**, enter a **Project name**, and select **Create project**.
 
-You don't need to install the GitHub App or connect a Git provider. A project without a connected repository still receives builds from the Argos SDKs and the [Argos CLI](../../sdks-reference/argos-command-line-interface-cli.md), in any CI, GitHub Actions included, using a [project token](project-tokens.md) stored as the `ARGOS_TOKEN` secret. See [Run Argos in CI](../how-to-guides/ci-pipelines/run-argos-in-ci.md). [OIDC and tokenless authentication](../integrations/github-actions-authentication.md) need a connected GitHub repository, so use a project token until you link one.
+You don't need to install the GitHub App or connect a Git provider. A project without a connected repository still receives builds from the Argos SDKs and the [Argos CLI](../../sdks-reference/argos-command-line-interface-cli.md), in any CI, GitHub Actions included, using a [project API key](project-api-keys.md) stored as the `ARGOS_TOKEN` secret. See [Run Argos in CI](../how-to-guides/ci-pipelines/run-argos-in-ci.md). [OIDC and tokenless authentication](../integrations/github-actions-authentication.md) need a connected GitHub repository, so use a project API key until you link one.
 
 You review these builds in the Argos dashboard. Features that depend on a repository, such as commit statuses and pull request comments, become available once you link one.
 
@@ -93,7 +93,7 @@ Only project admins can delete a project. To keep it under another account inste
 2. On the **Delete Project** card, select **Delete**.
 3. Type the project's full name (`account/project`), then `delete my project`, and select **Delete**.
 
-Argos warns that this can't be undone. Once the project is deleted, uploads with its project tokens fail and Argos stops updating its commit statuses. If the Argos check is a required status check in your Git provider, remove it there, or open pull requests keep waiting for it.
+Argos warns that this can't be undone. Once the project is deleted, uploads with its project API keys fail and Argos stops updating its commit statuses. If the Argos check is a required status check in your Git provider, remove it there, or open pull requests keep waiting for it.
 
 ### Uninstall the GitHub App
 
@@ -102,7 +102,7 @@ You uninstall the Argos GitHub App from GitHub, not from Argos:
 * **Personal account:** in GitHub's **Settings → Applications → Installed GitHub Apps**, select **Configure** next to Argos, then **Uninstall**.
 * **Organization:** in the organization's **Settings → GitHub Apps** (under "Third-party Access"), select **Configure** next to Argos, then **Uninstall**.
 
-When GitHub notifies Argos, Argos disconnects each repository it can no longer access from its Argos projects. Their builds no longer get commit statuses or pull request comments, and uploads that use [OIDC or tokenless authentication](../integrations/github-actions-authentication.md) fail. Uploads with a project token are still accepted.
+When GitHub notifies Argos, Argos disconnects each repository it can no longer access from its Argos projects. Their builds no longer get commit statuses or pull request comments, and uploads that use [OIDC or tokenless authentication](../integrations/github-actions-authentication.md) fail. Uploads with a project API key are still accepted.
 
 Removing a repository from the app's **Repository access** has the same effect on that repository. To undo it, [install the app](../integrations/github-integration.md#install-the-argos-github-app) again and reconnect the repository from the project's settings.
 

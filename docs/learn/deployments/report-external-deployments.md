@@ -28,7 +28,7 @@ Argos records the deployment when all of these hold:
 
 * **One origin covers at least 80% of the screenshots that have a URL.** A test that leaves your app for a sign-in or payment page doesn't prevent it. A suite split between two sites does.
 * **The origin is public:** `http` or `https` on a domain name. Argos skips `localhost`, IP addresses, private domains such as `.local`, `.test` or `.internal`, and the URLs of the deployments it hosts.
-* **The build doesn't use [tokenless authentication](../integrations/github-actions-authentication.md#tokenless-authentication).** Authenticate with a project token or [GitHub Actions OIDC](../integrations/github-actions-authentication.md#oidc). This keeps the pull request of a fork from putting its URL in your pull request comment.
+* **The build doesn't use [tokenless authentication](../integrations/github-actions-authentication.md#tokenless-authentication).** Authenticate with a project API key or [GitHub Actions OIDC](../integrations/github-actions-authentication.md#oidc). This keeps the pull request of a fork from putting its URL in your pull request comment.
 * **The commit has no deployment yet.** A deployment you report takes precedence, even one you report after the build.
 * **On a branch other than the production branch, the origin isn't your production site:** the URL or a domain of your latest `production` deployment. Smoke tests of a pull request against production don't make production its preview.
 * **The build runs in [CI mode](../platform-fundamentals/build-modes.md#ci-mode).** Argos skips [Monitoring mode](../platform-fundamentals/build-modes.md#monitoring-mode) builds, which capture a live site on a schedule.
@@ -41,7 +41,7 @@ Report the deployment instead when your tests run on a local server, or when the
 
 ### Report the deployment
 
-You need a [project token](../account-and-access/project-tokens.md) with the **Upload deployments** permission, stored as the `ARGOS_TOKEN` secret of your CI.
+You need a [project API key](../account-and-access/project-api-keys.md) with the **Upload deployments** permission, stored as the `ARGOS_TOKEN` secret of your CI.
 
 Once your host has deployed a commit, send the deployment URL to the [create a deployment](https://argos-ci.com/docs/api-reference/reference/deployments#post-deployments) endpoint:
 
@@ -92,7 +92,7 @@ The environment decides where Argos shows the deployment:
 * **Build page:** Argos shows the latest deployment of the build's commit, whatever its environment.
 
 {% hint style="warning" %}
-[Tokenless authentication](../integrations/github-actions-authentication.md#tokenless-authentication) can't report a `production` deployment, nor a deployment of the production branch: Argos answers `403 Forbidden`. Use a project token or [GitHub Actions OIDC](../integrations/github-actions-authentication.md#oidc).
+[Tokenless authentication](../integrations/github-actions-authentication.md#tokenless-authentication) can't report a `production` deployment, nor a deployment of the production branch: Argos answers `403 Forbidden`. Use a project API key or [GitHub Actions OIDC](../integrations/github-actions-authentication.md#oidc).
 {% endhint %}
 
 ### How Argos links builds
@@ -119,4 +119,4 @@ To switch:
 * [Run on preview deployments](../how-to-guides/ci-pipelines/run-on-preview-deployments.md)
 * [Deployments overview](./)
 * [Environments](environments.md)
-* [Project tokens](../account-and-access/project-tokens.md)
+* [Project API keys](../account-and-access/project-api-keys.md)

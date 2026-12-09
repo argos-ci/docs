@@ -16,7 +16,7 @@ The [test page](test-page.md) hands you a prompt that does exactly that.
 - A flaky test on the [Tests dashboard](tests-dashboard.md).
 - An AI agent with access to the repository that contains the test.
 - The [Argos CLI](../../sdks-reference/argos-command-line-interface-cli.md), the [MCP server](../../agents/mcp-server.md), or plain HTTP access to the [REST API](https://argos-ci.com/docs/api-reference) — whichever your agent already has.
-- A token the agent can read with. A [project token](../account-and-access/project-tokens.md) with the **Read projects** permission is enough to read a test and its changes; ignoring a change needs a [personal access token](../../sdks-reference/argos-command-line-interface-cli.md#project-tokens-and-personal-access-tokens).
+- An API key the agent can read with. A [project API key](../account-and-access/project-api-keys.md) with the **Read projects** permission is enough to read a test and its changes; ignoring a change needs a [personal API key](../../sdks-reference/argos-command-line-interface-cli.md#project-api-keys-and-personal-api-keys).
 
 ### Quick start
 
@@ -30,10 +30,10 @@ From the [Tests dashboard](tests-dashboard.md), select the test you want to fix.
 
 {% step %}
 
-#### Give the agent a token
+#### Give the agent an API key
 
 ```bash
-export ARGOS_TOKEN=<project-token>
+export ARGOS_TOKEN=<project-api-key>
 ```
 
 Skip this if your agent is already connected to the [MCP server](../../agents/mcp-server.md) or signed in with `argos login`.
@@ -68,7 +68,7 @@ If a change turns out to be noise that genuinely cannot be made deterministic, t
 
 ### Resolve the test when the fix merges
 
-Ask the agent to write `Fixes <test ID>` in the description of the pull request it opens. When you merge it, Argos [resolves the test](resolve-flaky-tests.md) in the merge commit and tells you if it flakes again in a later build. An agent with a personal access token can also resolve it directly:
+Ask the agent to write `Fixes <test ID>` in the description of the pull request it opens. When you merge it, Argos [resolves the test](resolve-flaky-tests.md) in the merge commit and tells you if it flakes again in a later build. An agent with a personal API key can also resolve it directly:
 
 ```bash
 argos test resolve <testId> --commit <merge-commit-sha> --project owner/project
@@ -89,7 +89,7 @@ argos test changes <testId> --json  # each change with its occurrence count and 
 
 Over MCP, they're the `getTest` and `listTestChanges` tools. Over HTTP, they're `GET /projects/{owner}/{project}/tests/{testId}` and `GET /projects/{owner}/{project}/tests/{testId}/changes`.
 
-Install the [Argos agent skills](../../agents/agent-skills.md) to teach your assistant the CLI's commands, flags, and token rules up front:
+Install the [Argos agent skills](../../agents/agent-skills.md) to teach your assistant the CLI's commands, flags, and API key rules up front:
 
 ```bash
 npx skills add https://argos-ci.com

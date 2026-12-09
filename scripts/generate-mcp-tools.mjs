@@ -4,8 +4,8 @@
  * from the Argos OpenAPI specification.
  *
  * The MCP server derives its tools from that specification (`apps/backend/src/mcp`
- * in argos-ci/argos): every operation a personal access token or an OAuth token
- * can call becomes a tool, and the API marks it `x-gitbook-mcp: true` with the
+ * in argos-ci/argos): every operation a personal API key or an OAuth token can
+ * call becomes a tool, and the API marks it `x-gitbook-mcp: true` with the
  * same predicate. Listing the marked operations keeps the page and the server
  * in agreement. The page is generated whole: edit this script, not the page.
  *
@@ -158,7 +158,7 @@ function renderTable(group) {
     tool.type,
     tool.scopes.length > 0
       ? tool.scopes.map((scope) => `\`${scope}\``).join(", ")
-      : "Personal access token only",
+      : "Personal API key only",
   ]);
   const header = ["Tool", "Description", "Type", "Scope"];
   const widths = header.map((cell, index) =>
@@ -196,7 +196,7 @@ description: >-
 
 # MCP server tools
 
-The [Argos MCP server](mcp-server.md) exposes ${count} tools. Each tool is an operation of the [Argos REST API](https://argos-ci.com/docs/api-reference) that a personal access token or an OAuth token can call, named after the operation's \`operationId\`, with the same parameters and permissions. Operations only a project token can call, such as uploading a build, are not tools.
+The [Argos MCP server](mcp-server.md) exposes ${count} tools. Each tool is an operation of the [Argos REST API](https://argos-ci.com/docs/api-reference) that a personal API key or an OAuth token can call, named after the operation's \`operationId\`, with the same parameters and permissions. Operations only a project API key can call, such as uploading a build, are not tools.
 
 {% hint style="info" %}
 This list is generated from the [OpenAPI specification](https://api.argos-ci.com/v2/openapi.yaml), which marks every operation exposed as a tool with \`x-gitbook-mcp: true\`. Select a tool to see its parameters and response in the API reference.
@@ -207,7 +207,7 @@ Each table lists:
 - **Tool**: the name your agent calls.
 - **Description**: what the tool does.
 - **Type**: **Read** tools only read data. **Write** tools change it. **Destructive** tools delete something or do what can't be undone, such as sending invites. MCP clients receive this as the tool's \`readOnlyHint\` and \`destructiveHint\` annotations.
-- **Scope**: the OAuth scope the tool needs. A scope only narrows what your role in the team allows, never widens it. A [personal access token](mcp-server.md#personal-access-token) isn't restricted by scope.
+- **Scope**: the OAuth scope the tool needs. A scope only narrows what your role in the team allows, never widens it. A [personal API key](mcp-server.md#personal-api-key) isn't restricted by scope.
 
 ${renderGroups(groups)}
 `;

@@ -52,13 +52,13 @@ A member signed in another way who opens the team sees **Sign-in required**, wit
 
 Signing in with the required method opens a new session. A SAML SSO sign-in counts only for the team whose identity provider you signed in through.
 
-### Personal access tokens and applications
+### Personal API keys and applications
 
-A personal access token, or an application you authorize such as the Argos CLI or an MCP client, keeps the sign-in method of the session you created or authorized it from. When that method is not the one a team requires, the token or application loses access to that team and keeps access to your other accounts.
+A personal API key, or an application you authorize such as the Argos CLI or an MCP client, keeps the sign-in method of the session you created or authorized it from. When that method is not the one a team requires, the API key or application loses access to that team and keeps access to your other accounts.
 
-To restore its access, sign in with the required method, then create a new token or authorize the application again. For the CLI, run `argos login`.
+To restore its access, sign in with the required method, then create a new API key or authorize the application again. For the CLI, run `argos login`.
 
-[Project tokens](project-tokens.md) don't belong to a user, so CI uploads keep working.
+[Project API keys](project-api-keys.md) don't belong to a user, so CI uploads keep working.
 
 ### When the team loses the setup
 
@@ -102,8 +102,8 @@ If your Argos account is linked to another GitHub account, open your personal **
 
 <details>
 
-<summary>A token or the CLI is refused with "requires sign-in with"</summary>
+<summary>An API key or the CLI is refused with "requires sign-in with"</summary>
 
-The token, or the application's authorization, was issued from a session that doesn't meet the team's requirement. Sign in with the required method, then create a new token, or run `argos login` again.
+The API key, or the application's authorization, was issued from a session that doesn't meet the team's requirement. Sign in with the required method, then create a new API key, or run `argos login` again.
 
 </details>

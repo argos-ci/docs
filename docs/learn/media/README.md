@@ -70,7 +70,7 @@ bun add --dev @argos-ci/cli
 #### Upload a file
 
 ```bash
-ARGOS_TOKEN=<your-project-token> npx argos media upload after.png
+ARGOS_TOKEN=<your-project-api-key> npx argos media upload after.png
 ```
 
 The CLI prints the share URL and a Markdown embed:
