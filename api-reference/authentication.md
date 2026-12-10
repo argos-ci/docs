@@ -51,7 +51,7 @@ The API key reaches the projects of the accounts in its scope, with your own rol
 
 ### OAuth access token
 
-An OAuth access token also acts as a user, but you don't create it by hand: Argos issues it to an application you authorize. `argos login` authorizes the [Argos CLI](https://argos-ci.com/docs/sdks-reference/argos-command-line-interface-cli#authentication), and an MCP client asks for authorization when it first connects to the [Argos MCP server](https://argos-ci.com/docs/agents/mcp-server).
+An OAuth access token also acts as a user, but you don't create it by hand: Argos issues it to an application you authorize. `argos login` authorizes the [Argos CLI](https://argos-ci.com/docs/reference/argos-command-line-interface-cli#authentication), and an MCP client asks for authorization when it first connects to the [Argos MCP server](https://argos-ci.com/docs/agents/mcp-server).
 
 The token only reaches the scopes and accounts granted during authorization, and expires after an hour. The application renews it without asking you again. To revoke an application, open your personal account's **Settings → Applications** and use the **Authorized applications** card.
 
