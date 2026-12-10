@@ -56,33 +56,6 @@ The chart beside them breaks the same counts down over time, which is what tells
 
 In the sidebar, **First change** and **Last change** link to the builds where the test first and last changed — regardless of the selected period, so you can find the origin of a long-running flake.
 
-### Compare with another tool's flake rate
-
-Flakiness is a score, not a rate. To compare Argos with a tool that reports flakes as a percentage of screenshot comparisons, compute a rate from the counts behind the score. In Argos a test is one screenshot, and the [API](https://argos-ci.com/docs/api-reference/reference/visual-testing/tests) and the CLI return these counts for each test under `metrics`:
-
-- `total`: the auto-approved builds that compared the screenshot.
-- `changes`: how many of those it changed in.
-- `uniqueChanges`: the one-off changes, each a distinct change seen on a single day.
-
-| Rate                      | Formula                             | What it measures                                                                                                     |
-| ------------------------- | ----------------------------------- | -------------------------------------------------------------------------------------------------------------------- |
-| **Change rate**           | `changes / total`                   | The share of comparisons in which the screenshot changed.                                                            |
-| **Recurring change rate** | `(changes - uniqueChanges) / total` | The same, without the one-off change a UI change made on purpose leaves before it becomes the baseline. Approximate. |
-
-Compute them from the counts rather than from stability, which is rounded. For the whole project, add up `changes` and `total` over every test:
-
-```bash
-argos test list --project team/project --metrics-period 30d --limit 10000 --json \
-  | jq '(map(.metrics.changes) | add) / (map(.metrics.total) | add)'
-```
-
-Before you compare the numbers:
-
-- Argos counts only auto-approved builds. A tool that also counts pull request comparisons divides by more comparisons, and counts more changes made on purpose.
-- Ignored changes are included.
-- `test list` returns only the tests in the latest auto-approved build, so deleted and renamed tests drop out.
-- The period is the last 24 hours, 3, 7, 30 or 90 days. [Analytics](../account-and-access/analytics.md) count screenshots and builds, not flakiness.
-
 ### Explore the changes
 
 A **change** is one exact visual difference, not one occurrence of it. Argos groups every diff that looks the same under a single change, so a screenshot flickering between two states is two changes here — however many builds it flickered in. That grouping is what makes a recurring change visible: it's the one with a high occurrence count.
