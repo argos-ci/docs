@@ -32,17 +32,25 @@ Once the test is [resolved](resolve-flaky-tests.md), a **Resolved** or **Regress
 
 Every number and chart on the page is computed over a period you pick at the top: the last 24 hours, 3 days, 7 days, 30 days, or 90 days. It defaults to the last 7 days, and it lives in the URL — so a link you share opens on the same window you were looking at.
 
-Only **auto-approved builds** count. A change on a branch usually means someone changed the UI on purpose; a change on an auto-approved build means the test moved on its own. A project that [turns off auto-approval](../platform-fundamentals/baseline-build.md#turn-off-auto-approval) has no auto-approved builds, so its metrics stop updating.
+### What counts toward the metrics
+
+Only **auto-approved builds** count. A change on a branch usually means someone changed the UI on purpose; a change on an auto-approved build means the test moved on its own.
+
+- **Pull request builds never count**, even once approved. They still show the [flaky badge](flaky-test-detection.md), which reads these metrics, but they don't add to them.
+- **Pushes to an [auto-approved branch](../platform-fundamentals/baseline-build.md#auto-approved-branches) count** when no pull request is linked to the build. By default, that is your default branch.
+- **Ignored changes still count.** Ignoring a change hides it from reviews and notifications, not from the metrics: an ignored flake is still a flake. The score drops once the change stops coming back and falls out of the period.
+
+A project that [turns off auto-approval](../platform-fundamentals/baseline-build.md#turn-off-auto-approval) has no auto-approved builds, so its metrics stop updating.
 
 ### Read the metrics
 
-| Metric          | What it means                                                                           |
-| --------------- | --------------------------------------------------------------------------------------- |
-| **Flakiness**   | An overall score from 0 to 100 derived from stability and consistency. Higher is worse. |
-| **Builds**      | How many builds ran the test over the period.                                           |
-| **Changes**     | How many times it changed over the period.                                              |
-| **Stability**   | The share of builds where it did _not_ change. Lower means it changes often.            |
-| **Consistency** | The share of changes that were one-offs. Lower means the same change keeps coming back. |
+| Metric          | What it means                                                                                                                        |
+| --------------- | ------------------------------------------------------------------------------------------------------------------------------------ |
+| **Flakiness**   | A score from 0 to 100: 100 minus the average of stability and consistency. Higher is worse, and Argos flags a test as flaky from 35. |
+| **Builds**      | How many auto-approved builds ran the test over the period.                                                                          |
+| **Changes**     | How many of those builds it changed in, ignored changes included.                                                                    |
+| **Stability**   | The share of builds where it did _not_ change. Lower means it changes often.                                                         |
+| **Consistency** | The share of changes that were one-offs. Lower means the same change keeps coming back.                                              |
 
 The chart beside them breaks the same counts down over time, which is what tells a test that has _always_ been flaky apart from one that only started recently. A cliff in the chart usually points at the commit that introduced the instability.
 

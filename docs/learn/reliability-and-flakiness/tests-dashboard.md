@@ -24,8 +24,8 @@ Tests are sorted by **flakiness score** (descending). The tests at the top are t
 * **Test**: The latest screenshot uploaded for the test, the test name, and the build name. A **Resolved** or **Regressed** badge flags the tests someone [resolved](resolve-flaky-tests.md).
 * **Last change**: The most recent change detected on an auto-approved build during the selected period.
 * **Flakiness**: A score that summarizes how flaky a test is based on its stability and consistency.
-* **Changes**: The number of changes detected for the test during the selected period.
-* **Stability**: The ratio of changes to total [auto-approved builds](../platform-fundamentals/baseline-build.md#auto-approved-builds). A lower stability rate means the test is more likely to be flaky.
+* **Changes**: The number of changes detected for the test on auto-approved builds during the selected period.
+* **Stability**: The share of [auto-approved builds](../platform-fundamentals/baseline-build.md#auto-approved-builds) in which the test did not change. A lower stability rate means the test is more likely to be flaky.
 * **Consistency**: The ratio of one-off changes to total changes. A lower consistency rate means the test is more likely to be flaky.
 
 ### Filter and time range
