@@ -32,21 +32,56 @@ Once the test is [resolved](resolve-flaky-tests.md), a **Resolved** or **Regress
 
 Every number and chart on the page is computed over a period you pick at the top: the last 24 hours, 3 days, 7 days, 30 days, or 90 days. It defaults to the last 7 days, and it lives in the URL — so a link you share opens on the same window you were looking at.
 
-Only **auto-approved builds** count. A change on a branch usually means someone changed the UI on purpose; a change on an auto-approved build means the test moved on its own. A project that [turns off auto-approval](../platform-fundamentals/baseline-build.md#turn-off-auto-approval) has no auto-approved builds, so its metrics stop updating.
+### What counts toward the metrics
+
+Only **auto-approved builds** count. A change on a branch usually means someone changed the UI on purpose; a change on an auto-approved build means the test moved on its own.
+
+- **Pull request builds never count**, even once approved. They still show the [flaky badge](flaky-test-detection.md), which reads these metrics, but they don't add to them.
+- **Pushes to an [auto-approved branch](../platform-fundamentals/baseline-build.md#auto-approved-branches) count** when no pull request is linked to the build. By default, that is your default branch.
+- **Ignored changes still count.** Ignoring a change hides it from reviews and notifications, not from the metrics: an ignored flake is still a flake. The score drops once the change stops coming back and falls out of the period.
+
+A project that [turns off auto-approval](../platform-fundamentals/baseline-build.md#turn-off-auto-approval) has no auto-approved builds, so its metrics stop updating.
 
 ### Read the metrics
 
-| Metric          | What it means                                                                           |
-| --------------- | --------------------------------------------------------------------------------------- |
-| **Flakiness**   | An overall score from 0 to 100 derived from stability and consistency. Higher is worse. |
-| **Builds**      | How many builds ran the test over the period.                                           |
-| **Changes**     | How many times it changed over the period.                                              |
-| **Stability**   | The share of builds where it did _not_ change. Lower means it changes often.            |
-| **Consistency** | The share of changes that were one-offs. Lower means the same change keeps coming back. |
+| Metric          | What it means                                                                                                                        |
+| --------------- | ------------------------------------------------------------------------------------------------------------------------------------ |
+| **Flakiness**   | A score from 0 to 100: 100 minus the average of stability and consistency. Higher is worse, and Argos flags a test as flaky from 35. |
+| **Builds**      | How many auto-approved builds ran the test over the period.                                                                          |
+| **Changes**     | How many of those builds it changed in, ignored changes included.                                                                    |
+| **Stability**   | The share of builds where it did _not_ change. Lower means it changes often.                                                         |
+| **Consistency** | The share of changes that were one-offs. Lower means the same change keeps coming back.                                              |
 
 The chart beside them breaks the same counts down over time, which is what tells a test that has _always_ been flaky apart from one that only started recently. A cliff in the chart usually points at the commit that introduced the instability.
 
 In the sidebar, **First change** and **Last change** link to the builds where the test first and last changed — regardless of the selected period, so you can find the origin of a long-running flake.
+
+### Compare with another tool's flake rate
+
+Flakiness is a score, not a rate. To compare Argos with a tool that reports flakes as a percentage of screenshot comparisons, compute a rate from the counts behind the score. In Argos a test is one screenshot, and the [API](https://argos-ci.com/docs/api-reference/reference/visual-testing/tests) and the CLI return these counts for each test under `metrics`:
+
+- `total`: the auto-approved builds that compared the screenshot.
+- `changes`: how many of those it changed in.
+- `uniqueChanges`: the one-off changes, each a distinct change seen on a single day.
+
+| Rate                      | Formula                             | What it measures                                                                                                     |
+| ------------------------- | ----------------------------------- | -------------------------------------------------------------------------------------------------------------------- |
+| **Change rate**           | `changes / total`                   | The share of comparisons in which the screenshot changed.                                                            |
+| **Recurring change rate** | `(changes - uniqueChanges) / total` | The same, without the one-off change a UI change made on purpose leaves before it becomes the baseline. Approximate. |
+
+Compute them from the counts rather than from stability, which is rounded. For the whole project, add up `changes` and `total` over every test:
+
+```bash
+argos test list --project team/project --metrics-period 30d --limit 10000 --json \
+  | jq '(map(.metrics.changes) | add) / (map(.metrics.total) | add)'
+```
+
+Before you compare the numbers:
+
+- Argos counts only auto-approved builds. A tool that also counts pull request comparisons divides by more comparisons, and counts more changes made on purpose.
+- Ignored changes are included.
+- `test list` returns only the tests in the latest auto-approved build, so deleted and renamed tests drop out.
+- The period is the last 24 hours, 3, 7, 30 or 90 days. [Analytics](../account-and-access/analytics.md) count screenshots and builds, not flakiness.
 
 ### Explore the changes
 
