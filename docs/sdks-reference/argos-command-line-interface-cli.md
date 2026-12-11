@@ -113,7 +113,7 @@ Run `argos <command> --help` for a command's exact arguments, flags, and default
 | `project deployments`                      | List a project's deployments, most recent first.                    |
 | `project domain get \| set`                | Read or set the domain production deployments are served on.        |
 | `project token list \| create \| revoke`    | Manage the API keys CI authenticates with on a project.             |
-| `automation <subcommand>`                  | List, create, replace, and deactivate a project's automation rules. |
+| `automation <subcommand>`                  | Create, test, pause and follow a project's automation rules.        |
 | `account get \| update`                    | Read plan and usage, and set the role users get when they join.     |
 | `account member <subcommand>`              | List a team's members, change their role, remove them.              |
 | `account invite <subcommand>`              | Invite people, cancel invites, rotate the invite link.              |
@@ -495,15 +495,14 @@ argos project token revoke <tokenId> --project team/project
 
 ### Automation rules
 
-`automation` manages the [automation rules](../learn/review-workflow/automations.md) that run when a build event matches. Rules are never deleted — deactivating one keeps its run history, which is what tells you why something fired:
+`automation` manages a project's [automations](../learn/automations/README.md): list and read rules, create and change them, pause, resume or delete them, test their actions, and read their runs. Every `automation` command needs a [personal API key](#project-api-keys-and-personal-api-keys) or an `argos login` session, with the administrator role on the project.
 
 ```bash
 argos automation list --project team/project --active true --json
-argos automation get <ruleId> --project team/project
-argos automation deactivate <ruleId> --project team/project
+argos automation get <ruleId> --project team/project --json
 ```
 
-`create` and `update` take the rule definition as JSON, inline with `--definition` or from a file with `--definition-file`. `update` replaces the whole definition, so send the events, conditions, and actions you want the rule to end up with:
+`create` and `update` take the rule definition as JSON, inline with `--definition` or from a file with `--definition-file`. A definition is a `name` and a `graph`: the trigger, then the steps. See [Rule definition](../learn/automations/build-automations-with-ai-agents.md#rule-definition). `update` replaces the whole definition: start from the `graph` that `get` prints with `--json`.
 
 ```bash
 argos automation create --project team/project --definition-file rule.json
@@ -511,16 +510,46 @@ argos automation create --project team/project --definition-file rule.json
 
 ```json
 {
-  "name": "Notify on regressions",
-  "events": ["build.completed"],
-  "conditions": [{ "type": "build-conclusion", "value": "changes-detected" }],
-  "actions": [
-    { "type": "sendSlackMessage", "payload": { "name": "argos-alerts" } }
-  ]
+  "name": "Post in Slack when a build needs review",
+  "graph": {
+    "version": 1,
+    "trigger": {
+      "events": ["build.completed"],
+      "when": {
+        "match": "all",
+        "conditions": [{ "type": "build-conclusion", "value": "changes-detected" }]
+      }
+    },
+    "steps": [
+      {
+        "id": "notify",
+        "type": "action",
+        "action": { "type": "sendSlackMessage", "payload": { "name": "argos-alerts" } }
+      }
+    ]
+  }
 }
 ```
 
-Action targets must belong to the project's account: a Slack channel connected to it, or the id of a Microsoft Teams or Discord webhook registered on it. Run `argos automation create --help` for the example inline.
+A rule without **Paths**, waits or schedule can also be written as `events`, `conditions` and `actions`, as `argos automation create --help` shows. Action targets must belong to the project's account: a channel of its Slack workspace, the id of a Microsoft Teams or Discord channel or of a webhook registered on it, and members of the project.
+
+The other commands follow a rule once it exists:
+
+| Command | What it does |
+| --- | --- |
+| `pause <ruleId>` | Stop a rule, and cancel its runs waiting at a **Delay** or a **Wait for review**. |
+| `resume <ruleId>` | Run a paused rule again, from the next event or scheduled time. |
+| `delete <ruleId>` | Delete a rule. To stop it for a while, pause it instead. |
+| `runs <ruleId>` | List a rule's runs: the steps they went through, and why an action failed. |
+| `targets` | List what actions can reach, with the ids their payloads take: channels, webhooks, members and outside addresses. |
+| `test` | Send actions once, as a test, about the project's latest event of the kind. |
+| `resend-confirmation` | Send the confirmation email again to an outside address that hasn't confirmed. |
+
+{% hint style="info" %}
+`pause`, `resume`, `delete`, `runs`, `targets`, `test` and `resend-confirmation` ship with the next release of the CLI. Until then, `argos automation deactivate <ruleId>` pauses a rule.
+{% endhint %}
+
+Run `argos automation <command> --help` for each command's arguments and flags.
 
 ### Managing a team
 
@@ -717,5 +746,6 @@ The [`argos-javascript`](https://github.com/argos-ci/argos-javascript) repositor
 * [`argos-cli`](https://github.com/argos-ci/argos-javascript/tree/main/skills/argos-cli): use Argos CLI commands, flags, authentication, and output formats.
 * [`argos-pr-review`](https://github.com/argos-ci/argos-javascript/tree/main/skills/argos-pr-review): review a pull request with an Argos build as visual evidence.
 * [`argos-upload`](https://github.com/argos-ci/argos-javascript/tree/main/skills/argos-upload): share a screenshot or a screen recording by link, and embed it in a pull request.
+* [`argos-automation`](https://github.com/argos-ci/argos-javascript/tree/main/skills/argos-automation): build an automation end to end. See [Build automations with AI agents](../learn/automations/build-automations-with-ai-agents.md).
 
 See [Review builds with AI agents](../learn/review-workflow/review-builds-with-ai-agents.md) to install and use the skills in a pull request review workflow.
