@@ -542,8 +542,8 @@ The other commands follow a rule once it exists:
 | `delete <ruleId>` | Delete a rule. To stop it for a while, pause it instead. |
 | `runs <ruleId>` | List a rule's runs: the steps they went through, and why an action failed. |
 | `targets` | List what actions can reach, with the ids their payloads take: channels, webhooks, members and outside addresses. |
-| `test` | Send actions once, as a test, about the project's latest event of the kind. |
-| `resend-confirmation` | Send the confirmation email again to an outside address that hasn't confirmed. |
+| `test --event <event> --actions-file <path>` | Send actions once, as a test, about the project's latest event of the kind. `--actions` takes them inline. |
+| `resend-confirmation <email>` | Send the confirmation email again to an outside address that hasn't confirmed. |
 
 {% hint style="info" %}
 `pause`, `resume`, `delete`, `runs`, `targets`, `test` and `resend-confirmation` ship with the next release of the CLI. Until then, `argos automation deactivate <ruleId>` pauses a rule.
