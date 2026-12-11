@@ -14,9 +14,9 @@ The Microsoft Teams integration is configured at team level and is available on 
 
 ### What you get
 
-- Automatic Teams notifications when builds are created, reviewed, approved, or rejected.
-- Fine-grained control over notifications using automation conditions.
-- Notifications rendered as adaptive cards, with the build status, project, screenshot counts, pull request, commit with its title and author, branch, and a direct link to the build. See [what a notification shows](../review-workflow/automations.md#what-a-notification-shows).
+- Teams notifications when a build completes or gets reviewed, when a test regresses, or on a schedule with a summary of the project's activity.
+- Fine-grained control over notifications with [automation conditions](../automations/triggers-and-conditions.md#only-when).
+- Notifications rendered as adaptive cards, with the build status, project, screenshot counts, pull request, commit with its title and author, branch, and a direct link to the build. See [what a notification shows](../automations/steps.md#what-a-notification-shows).
 
 ![Microsoft Teams notification sent by Argos](../../.gitbook/assets/msteams-notification-example.png)
 
@@ -114,24 +114,23 @@ The same menu holds **Copy webhook URL** and **Remove channel**.
 
 ### Set up Microsoft Teams notifications
 
-Create a notification rule with Argos [automations](../review-workflow/automations.md):
+Create a notification rule with Argos [automations](../automations/README.md):
 
-1. Select a project in your Argos team.
-2. Go to the **Automations** tab and select **New Automation**.
-3. Name your automation, e.g., "Notify Teams on build completion".
-4. Under **WHEN**, select one or several events that trigger the notification.
-5. (Optional) Under **IF**, add conditions such as "Build type is check".
-6. Under **THEN**, choose the action **Post in Microsoft Teams channel**. If no channel is connected yet, select **Connect Microsoft Teams** and follow the steps above.
-7. Select the channel to notify.
-8. Select **Send Test Notification** to verify the rule. A card built from your project's latest build is sent to the selected channel.
-9. Select **Create Rule** to activate it.
+1. Open your project in Argos and select the **Automations** tab.
+2. Select **New automation**.
+3. Name your automation, such as "Notify Teams when a build needs review".
+4. Select the **Trigger** node and tick the events under **Events**. Optionally, add conditions under **Only when**, such as **Build type** is **Check**. See [Triggers and conditions](../automations/triggers-and-conditions.md).
+5. Select **+** below the trigger and choose **Post in Microsoft Teams**. If no channel is connected yet, select **Connect Microsoft Teams** and follow the steps above.
+6. Select the channel to notify.
+7. Select **Send test to #channel** to check the rule. Argos posts a test card about a recent build of the project in the channel. See [Send a test](../automations/testing-and-runs.md#send-a-test).
+8. Select **Create rule** to activate it.
 
 ### Troubleshooting and tips
 
 - **"This does not look like a Microsoft Teams webhook URL".** Argos only accepts URLs served by Microsoft: `powerplatform.com`, `logic.azure.com`, and `webhook.office.com`. Copy the URL from the flow details page rather than retyping it.
 - **Nothing arrives in the channel.** Check that the flow is still **Active** in Teams. Deleting or disabling the flow silently stops delivery; use **Send a test message** in Argos to surface the error.
 - **Notifications stopped after a while.** The webhook signature can be rotated or revoked on the Microsoft side. Recreate the flow and replace the URL in Argos.
-- **Send Test Notification does nothing.** The automation form must be valid first, including the rule name.
+- **The test button is disabled.** Its hint says why: select an event in the trigger, or choose a channel that still exists.
 - Only Argos team admins can add, test, or remove channels.
 
 Need help setting up the Microsoft Teams integration? Reach out via [Discord](https://argos-ci.com/discord) or [contact support](https://argos-ci.com/contact).

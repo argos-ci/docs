@@ -6,7 +6,7 @@ description: >-
 
 # MCP server tools
 
-The [Argos MCP server](mcp-server.md) exposes 106 tools. Each tool is an operation of the [Argos REST API](https://argos-ci.com/docs/api-reference) that a personal API key or an OAuth token can call, named after the operation's `operationId`, with the same parameters and permissions. Operations only a project API key can call, such as uploading a build, are not tools.
+The [Argos MCP server](mcp-server.md) exposes 112 tools. Each tool is an operation of the [Argos REST API](https://argos-ci.com/docs/api-reference) that a personal API key or an OAuth token can call, named after the operation's `operationId`, with the same parameters and permissions. Operations only a project API key can call, such as uploading a build, are not tools.
 
 {% hint style="info" %}
 This list is generated from the [OpenAPI specification](https://api.argos-ci.com/v2/openapi.yaml), which marks every operation exposed as a tool with `x-gitbook-mcp: true`. Select a tool to see its parameters and response in the API reference.
@@ -178,13 +178,19 @@ Each table lists:
 
 ### Automations
 
-| Tool                                                                                                                                                                    | Description                       | Type        | Scope            |
-| ----------------------------------------------------------------------------------------------------------------------------------------------------------------------- | --------------------------------- | ----------- | ---------------- |
-| [`listAutomationRules`](https://argos-ci.com/docs/api-reference/reference/integrations/automations#get-projects-owner-project-automation-rules)                         | List a project's automation rules | Read        | `projects:read`  |
-| [`createAutomationRule`](https://argos-ci.com/docs/api-reference/reference/integrations/automations#post-projects-owner-project-automation-rules)                       | Create an automation rule         | Write       | `projects:write` |
-| [`getAutomationRule`](https://argos-ci.com/docs/api-reference/reference/integrations/automations#get-projects-owner-project-automation-rules-ruleid)                    | Get an automation rule            | Read        | `projects:read`  |
-| [`updateAutomationRule`](https://argos-ci.com/docs/api-reference/reference/integrations/automations#put-projects-owner-project-automation-rules-ruleid)                 | Update an automation rule         | Write       | `projects:write` |
-| [`deactivateAutomationRule`](https://argos-ci.com/docs/api-reference/reference/integrations/automations#post-projects-owner-project-automation-rules-ruleid-deactivate) | Deactivate an automation rule     | Destructive | `projects:write` |
+| Tool                                                                                                                                                                                 | Description                            | Type        | Scope            |
+| ------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------ | -------------------------------------- | ----------- | ---------------- |
+| [`listAutomationRules`](https://argos-ci.com/docs/api-reference/reference/integrations/automations#get-projects-owner-project-automation-rules)                                      | List a project's automation rules      | Read        | `projects:read`  |
+| [`createAutomationRule`](https://argos-ci.com/docs/api-reference/reference/integrations/automations#post-projects-owner-project-automation-rules)                                    | Create an automation rule              | Write       | `projects:write` |
+| [`getAutomationRule`](https://argos-ci.com/docs/api-reference/reference/integrations/automations#get-projects-owner-project-automation-rules-ruleid)                                 | Get an automation rule                 | Read        | `projects:read`  |
+| [`updateAutomationRule`](https://argos-ci.com/docs/api-reference/reference/integrations/automations#put-projects-owner-project-automation-rules-ruleid)                              | Update an automation rule              | Write       | `projects:write` |
+| [`deleteAutomationRule`](https://argos-ci.com/docs/api-reference/reference/integrations/automations#delete-projects-owner-project-automation-rules-ruleid)                           | Delete an automation rule              | Destructive | `projects:write` |
+| [`deactivateAutomationRule`](https://argos-ci.com/docs/api-reference/reference/integrations/automations#post-projects-owner-project-automation-rules-ruleid-deactivate)              | Pause an automation rule               | Destructive | `projects:write` |
+| [`activateAutomationRule`](https://argos-ci.com/docs/api-reference/reference/integrations/automations#post-projects-owner-project-automation-rules-ruleid-activate)                  | Resume an automation rule              | Write       | `projects:write` |
+| [`listAutomationRuleRuns`](https://argos-ci.com/docs/api-reference/reference/integrations/automations#get-projects-owner-project-automation-rules-ruleid-runs)                       | List an automation rule's runs         | Read        | `projects:read`  |
+| [`getAutomationActionTargets`](https://argos-ci.com/docs/api-reference/reference/integrations/automations#get-projects-owner-project-automation-actions-targets)                     | List what automation actions can reach | Read        | `projects:read`  |
+| [`testAutomationActions`](https://argos-ci.com/docs/api-reference/reference/integrations/automations#post-projects-owner-project-automation-actions-test)                            | Send automation actions as a test      | Destructive | `projects:write` |
+| [`resendAutomationEmailConfirmation`](https://argos-ci.com/docs/api-reference/reference/integrations/automations#post-projects-owner-project-automation-actions-email-confirmations) | Resend an email confirmation           | Write       | `projects:write` |
 
 ## Deployments
 

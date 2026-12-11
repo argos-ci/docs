@@ -16,6 +16,7 @@ Can't expose a public endpoint? Poll the [events feed](#read-events-from-the-api
 
 | Event                | Sent when                                                                                                                                                                                                            |
 | -------------------- | -------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| `activity.summarized` | An [automation on a schedule](../automations/scheduled-summaries.md) summarizes the project's activity since its previous run. |
 | `build.completed`    | A build finishes comparing its screenshots.                                                                                                                                                                          |
 | `build.reviewed`     | A build receives a review: an approval, a rejection or a comment. This includes the [automatic approvals](../review-workflow/review-a-build.md#when-new-commits-are-pushed) Argos makes when new commits are pushed. |
 | `deployment.created` | A [deployment](../deployments/README.md) starts uploading its files.                                                                                                                                                 |
@@ -51,7 +52,7 @@ Argos doesn't follow redirects, so enter the final URL.
 
 #### Choose the events
 
-Every event is selected by default. Untick the ones your endpoint doesn't need.
+Every event is selected by default. Untick the ones your endpoint doesn't need. With none selected, the webhook receives only the events [automations](../automations/steps.md#call-a-webhook) send it.
 {% endstep %}
 
 {% step %}
@@ -193,6 +194,7 @@ The body is a JSON object:
 * `build` for `build.completed` and `build.reviewed`: the build, in the same shape as a build returned by the [REST API](https://argos-ci.com/docs/api-reference), with its `status`, `conclusion`, screenshot `stats`, `head` and `base` commits, and `url`.
 * `review` for `build.reviewed`: the review, with its `state` (`approved`, `rejected` or `commented`), the `user` who submitted it, and the coding `agent` that submitted it on their behalf, if any. See [Agent attribution](https://argos-ci.com/docs/api-reference/agent-attribution) for how `agent` is filled.
 * `deployment` for `deployment.created` and `deployment.ready`: the deployment, with its `status`, `environment`, `branch`, `commitSha` and `url`.
+* `automationRule` (`id` and `name`) and `summary` for `activity.summarized`: the rule whose schedule ran, and the counts of the period, from `from` to `to`. See [Scheduled summaries](../automations/scheduled-summaries.md#webhook-event).
 * `test`, `resolution`, `build` and `changeRate` for `test.regressed`: the test (`id`, `name`, `buildName` and `url`); its `resolution`, in the same shape as the REST API returns it, with who resolved it and in which `commit` or `pullRequest`; the `build` that caught it flaking; and `changeRate`, the counts Argos compared when the test kept changing as often as before its fix (`changes` and `builds` since the fix, `previousChanges` and `previousBuilds` in the 30 days before), or `null` when the build captured one of its recurring changes. See [How Argos detects a regression](../reliability-and-flakiness/resolve-flaky-tests.md#how-argos-detects-a-regression).
 
 `data` describes the objects as they were when the event happened: a `build.completed` event delivered after a retry still shows the build before anyone reviewed it.
@@ -545,6 +547,6 @@ Argos retries an attempt that failed or timed out, even when your endpoint proce
 
 <summary>What's the difference between webhooks and automations?</summary>
 
-[Automations](../review-workflow/automations.md) post build notifications to Slack, Microsoft Teams or Discord, with conditions set per project. Webhooks send every selected event of the account's projects to your own endpoint, as JSON, for your code to act on.
+Webhooks send every selected event of the account's projects to your own endpoint, as JSON, for your code to act on. [Automations](../automations/README.md) react to the events of one project, filter them with conditions, and run steps: post in Slack, Microsoft Teams or Discord, request a review, send an email, or call one of your webhooks with the event.
 
 </details>

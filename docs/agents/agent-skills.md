@@ -1,8 +1,8 @@
 ---
 description: >-
   Installable agent skills that teach your AI assistant the Argos CLI, a
-  complete pull-request visual review workflow, and how to share screenshots
-  and recordings by link.
+  complete pull-request visual review workflow, how to build automations, and
+  how to share screenshots and recordings by link.
 ---
 
 # Agent skills
@@ -16,6 +16,7 @@ Argos publishes [agent skills](https://skills.sh) — reusable instruction packs
 | `argos-cli`       | The [Argos CLI](../sdks-reference/argos-command-line-interface-cli.md): commands, flags, authentication rules, and output formats.          |
 | `argos-pr-review` | A complete pull-request visual review workflow: find the Argos build, inspect snapshots, summarize changes, and approve or request changes. |
 | `argos-upload`    | When and how to share a screenshot or a screen recording by link, how to embed it so a pull request actually renders it, and how to read back the comments a human pinned on it. |
+| `argos-automation` | How to build an [automation](../learn/automations/README.md) end to end, from a description of what should happen. |
 
 ## Installation
 
@@ -35,6 +36,8 @@ https://github.com/acme/app/pull/123
 ```
 
 For the full workflow (the API keys to set, what the agent does, and how to phrase prompts when your assistant does not support skills), see [Review builds with AI agents](../learn/review-workflow/review-builds-with-ai-agents.md).
+
+To let an agent set up a rule that notifies a channel, reminds reviewers or emails a summary, use `$argos-automation`. See [Build automations with AI agents](../learn/automations/build-automations-with-ai-agents.md).
 
 The `argos-cli` skill also covers the flakiness commands, so an agent can investigate an unstable test and silence a change it can't fix — see [Fix flaky tests with AI agents](../learn/reliability-and-flakiness/fix-flaky-tests-with-ai-agents.md).
 

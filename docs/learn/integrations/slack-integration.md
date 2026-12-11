@@ -12,20 +12,21 @@ The Slack integration is available on Pro and Enterprise plans.
 
 ### What you get
 
-* Automatic Slack notifications when builds are created, reviewed, approved, or rejected.
+* Slack notifications when a build completes or gets reviewed, when a test regresses, or on a schedule with a summary of the project's activity.
 * Rich previews when pasting an Argos build URL in Slack.
-* Fine-grained control over notifications using automation conditions.
+* Fine-grained control over notifications with [automation conditions](../automations/triggers-and-conditions.md#only-when).
 
 ### Slack notifications
 
-Notifications are driven by [**automations**](../review-workflow/automations.md): rules that post messages to the right channels at the right time. Typical signals you may want to route to Slack:
+Notifications are driven by [**automations**](../automations/README.md): rules that post messages to the right channels at the right time. Typical signals you may want to route to Slack:
 
 * A build is ready for review.
-* Changes are requested.
-* A build is auto-approved on main.
-* Only failed or blocking builds.
+* A build waits a day without a review.
+* A build is rejected.
+* A test you resolved regresses.
+* A weekly summary of the project's activity.
 
-Notifications include the build status, the commit with its title and author, the branch, the pull request, and a direct link to the build. See [what a notification shows](../review-workflow/automations.md#what-a-notification-shows).
+Notifications include the build status, the commit with its title and author, the branch, the pull request, and a direct link to the build. See [what a notification shows](../automations/steps.md#what-a-notification-shows).
 
 ![Slack notification sent by Argos](<../../.gitbook/assets/slack notification example 937c6480622562c1b7b2641fd364e254.png>)
 
@@ -54,29 +55,26 @@ Connecting your Slack workspace enables URL unfurling and makes Slack available 
 
 ### Set up Slack notifications
 
-Create a notification rule with Argos automations:
+Create a notification rule with Argos [automations](../automations/README.md):
 
-1. Select a project in your Argos team.
-2. Go to the **Automations** tab and select **New Automation**.
-3. Name your automation, e.g., "Notify Slack on build completion".
-4. Under **WHEN**, select one or several events that trigger the notification.
-5.  (Optional) Under **IF**, add conditions such as "Build type is check".
-
-    ![Automation conditions example](<../../.gitbook/assets/automation conditions 6bc66f9d8c99db7e8601ac368a9fda4c.png>)
-6. Under **THEN**, choose the action **Post in Slack channel**. If your workspace isn't connected yet, select **Connect to Slack** and follow the connection flow.
-7.  Select the Slack channel and optionally provide the channel ID.
+1. Open your project in Argos and select the **Automations** tab.
+2. Select **New automation**, or start from the **Post in Slack when a build needs review** recipe.
+3. Name your automation, such as "Notify Slack when a build needs review".
+4. Select the **Trigger** node and tick the events under **Events**. Optionally, add conditions under **Only when**, such as **Build type** is **Check**. See [Triggers and conditions](../automations/triggers-and-conditions.md).
+5. Select **+** below the trigger and choose **Post in Slack**. If your workspace isn't connected yet, select **Connect Slack** and follow the connection flow.
+6.  Enter the Slack **Channel**, and optionally its **Channel ID**.
 
     ![Locate Slack channel ID](<../../.gitbook/assets/slack channel id 7e607e0f5800c51bc38f17bb856ac88c.png>)
 
     _Finding the ID of a Slack channel_
-8. Select **Send test notification** to verify the connection. A test message is sent to the selected channel.
-9. Select **Create Rule** to activate it.
+7. Select **Send test to #channel** to check the connection. Argos posts a test message about a recent build of the project in the channel. See [Send a test](../automations/testing-and-runs.md#send-a-test).
+8. Select **Create rule** to activate it.
 
 ### Troubleshooting and tips
 
 * Make sure the Argos app is authorized in your Slack workspace.
 * For private channels, manually invite the bot with `/invite @Argos`.
 * Only Argos team admins can configure Slack integrations.
-* You can test notifications anytime using **Send test notification**.
+* You can test a Slack step anytime with its **Send test to #channel** button.
 
 Need help setting up Slack integration? Reach out via [Discord](https://argos-ci.com/discord) or [contact support](https://argos-ci.com/contact).

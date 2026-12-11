@@ -18,6 +18,7 @@ Every agent feature is available on every plan, including the free [Hobby plan](
 
 - To review builds with an AI agent in a pull request, follow the [Review builds with AI agents](../learn/review-workflow/review-builds-with-ai-agents.md) guide — it combines the CLI and agent skills.
 - To let an agent track down what makes a screenshot unstable, follow [Fix flaky tests with AI agents](../learn/reliability-and-flakiness/fix-flaky-tests-with-ai-agents.md).
+- To let an agent create and test automations, such as a Slack post when a build needs review, follow [Build automations with AI agents](../learn/automations/build-automations-with-ai-agents.md).
 - To give a general-purpose assistant access to your Argos account, connect it to the [MCP server](mcp-server.md). [MCP server tools](mcp-tools.md) lists every tool it gets and the scope each one needs.
 - To let a coding agent use your design system's components, connect it to the [Storybook MCP](storybook-mcp.md) of your Storybook deployed on Argos.
 - To let an agent answer questions about Argos itself, point it at the [AI-ready docs](ai-ready-docs.md).
