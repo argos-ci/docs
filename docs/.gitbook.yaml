@@ -123,6 +123,10 @@ redirects:
   # Agents
   mcp: ./agents/mcp-server.md
 
+  # Automations (moved out of Review workflow)
+  learn/review-workflow/automations: ./learn/automations/README.md
+  automations: ./learn/automations/README.md
+
   # Deployments
   deployments/environments: ./learn/deployments/environments.md
 

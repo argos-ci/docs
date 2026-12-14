@@ -7,7 +7,7 @@ description: >-
 
 # Integrations
 
-Argos integrates with your Git provider to post build statuses on pull requests, and with Slack, Microsoft Teams, or Discord to notify your team. Which notifications go where is decided by [automations](../review-workflow/automations.md). To act on builds and deployments from your own code, use [webhooks](webhooks.md).
+Argos integrates with your Git provider to post build statuses on pull requests, and with Slack, Microsoft Teams, or Discord to notify your team. Which notifications go where is decided by [automations](../automations/README.md). To act on builds and deployments from your own code, use [webhooks](webhooks.md).
 
 ### Git providers
 

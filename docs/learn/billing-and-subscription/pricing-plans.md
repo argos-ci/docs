@@ -33,7 +33,7 @@ Hobby and Pro run the same visual testing product: every way to capture, upload,
 | [Deployment access protection](../deployments/access-protection.md)                                | Public, Standard protection                   | Adds All deployments                                |
 | [Custom domains](../deployments/urls-and-domains.md#custom-domain) for deployments                                | No                                | Yes                                |
 | [Media share pages](../media/share-links-retention-and-limits.md)                                | Public only, 30-day retention, 50 MB per file | Team-only or public, 1-year retention, 500 MB per file      |
-| [Slack](../integrations/slack-integration.md), [Microsoft Teams](../integrations/microsoft-teams-integration.md), [Discord](../integrations/discord-integration.md) and [automations](../review-workflow/automations.md) | No | Yes |
+| [Slack](../integrations/slack-integration.md), [Microsoft Teams](../integrations/microsoft-teams-integration.md), [Discord](../integrations/discord-integration.md) and [automations](../automations/README.md) | No | Yes |
 | [GitHub SSO](../account-and-access/github-single-sign-on.md) and [SAML SSO](../account-and-access/saml-single-sign-on.md)               | No                                | Paid add-ons                                |
 
 [Enterprise](#enterprise-plan) includes everything in Pro.
@@ -54,7 +54,7 @@ Designed for teams, with usage-based pricing. Pro includes everything in Hobby, 
 
 - **No hard screenshot limit.** Screenshots beyond the included volume are billed at the per-screenshot rate, so uploads keep going instead of pausing. You can cap the extra cost with [spend management](spend-management.md#manage-your-spend).
 - **Team collaboration.** Invite members to your team, so several people review and approve builds.
-- **Chat notifications and automations.** Connect [Slack](../integrations/slack-integration.md), [Microsoft Teams](../integrations/microsoft-teams-integration.md) or [Discord](../integrations/discord-integration.md), and post build events to channels with [automations](../review-workflow/automations.md).
+- **Chat notifications and automations.** Connect [Slack](../integrations/slack-integration.md), [Microsoft Teams](../integrations/microsoft-teams-integration.md) or [Discord](../integrations/discord-integration.md), and post build events to channels with [automations](../automations/README.md).
 - **Custom domains for deployments.** Serve production [deployments](../deployments/README.md) from a [domain you own](../deployments/urls-and-domains.md#custom-domain). During the Pro trial, custom domains unlock once you add a payment method.
 - **Access protection for all deployments.** The [All deployments](../deployments/access-protection.md#all-deployments) mode requires sign-in on the production domain too.
 - **Team-only media.** [Media share pages](../media/share-links-retention-and-limits.md) can be restricted to the team, with larger files and longer retention.
