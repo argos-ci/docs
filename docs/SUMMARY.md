@@ -6,13 +6,13 @@
   * [Vitest browser mode visual testing quickstart](quickstart/vitest-quickstart.md "Vitest")
   * [Storybook visual testing quickstart](quickstart/storybook-quickstart/README.md "Storybook")
     * [Storybook Test Runner visual testing quickstart](quickstart/storybook-quickstart/storybook-test-runner-quickstart.md "Test Runner")
-    * [Legacy Storybook (\<v8) visual testing quickstart](quickstart/storybook-quickstart/storybook-legacy-less-than-v8-quickstart.md "Legacy (\<v8)")
+    * [Legacy Storybook (\<v8) visual testing quickstart](quickstart/storybook-quickstart/storybook-legacy-less-than-v8-quickstart.md "Legacy (<v8)")
   * [Cypress visual testing quickstart](quickstart/cypress-quickstart.md "Cypress")
   * [WebdriverIO visual testing quickstart](quickstart/webdriverio-quickstart.md "WebdriverIO")
   * [Puppeteer visual testing quickstart](quickstart/puppeteer-quickstart.md "Puppeteer")
   * [Visual testing with any test framework](quickstart/any-test-framework.md "Any test framework")
 
-## Learn
+## <i class="fa-graduation-cap">:graduation-cap:</i> Learn
 
 * [Core concepts](learn/platform-fundamentals/README.md)
   * [How Argos detects visual differences](learn/platform-fundamentals/how-argos-detects-visual-differences.md "Diff algorithm")

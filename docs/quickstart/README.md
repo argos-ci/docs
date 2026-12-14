@@ -1,5 +1,6 @@
 ---
 description: Install Argos, upload your first screenshots, and review your first build.
+expanded: true
 icon: bolt
 ---
 
@@ -27,7 +28,7 @@ Set up Argos visual testing in this repository.
 
 The agent can't create the Argos project or store the API key for you. Once it is done, [create a project](https://app.argos-ci.com/new), add its [project API key](../learn/account-and-access/project-api-keys.md) to your CI secrets as `ARGOS_TOKEN`, and open a pull request to get your first build.
 
-To let the agent review the builds that follow, see [Argos for AI agents](../agents/README.md).
+To let the agent review the builds that follow, see [Argos for AI agents](../agents/).
 
 ## Install manually
 
