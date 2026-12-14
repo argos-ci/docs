@@ -55,20 +55,15 @@ Connecting your Slack workspace enables URL unfurling and makes Slack available 
 
 ### Set up Slack notifications
 
-Create a notification rule with Argos [automations](../automations/README.md):
+Slack messages come from an [automation](../automations/README.md#create-an-automation). Start from the **Post in Slack when a build needs review** recipe, or add a step to any rule:
 
-1. Open your project in Argos and select the **Automations** tab.
-2. Select **New automation**, or start from the **Post in Slack when a build needs review** recipe.
-3. Name your automation, such as "Notify Slack when a build needs review".
-4. Select the **Trigger** node and tick the events under **Events**. Optionally, add conditions under **Only when**, such as **Build type** is **Check**. See [Triggers and conditions](../automations/triggers-and-conditions.md).
-5. Select **+** below the trigger and choose **Post in Slack**. If your workspace isn't connected yet, select **Connect Slack** and follow the connection flow.
-6.  Enter the Slack **Channel**, and optionally its **Channel ID**.
+1. Select **+** on the canvas and choose **Post in Slack**. If your workspace isn't connected yet, select **Connect Slack** and follow the connection flow.
+2.  Enter the Slack **Channel**, and optionally its **Channel ID**.
 
     ![Locate Slack channel ID](<../../.gitbook/assets/slack channel id 7e607e0f5800c51bc38f17bb856ac88c.png>)
 
     _Finding the ID of a Slack channel_
-7. Select **Send test to #channel** to check the connection. Argos posts a test message about a recent build of the project in the channel. See [Send a test](../automations/testing-and-runs.md#send-a-test).
-8. Select **Create rule** to activate it.
+3. Select **Send test to #channel** to check the connection. Argos posts a test message about a recent build of the project in the channel. See [Send a test](../automations/testing-and-runs.md#send-a-test).
 
 ### Troubleshooting and tips
 

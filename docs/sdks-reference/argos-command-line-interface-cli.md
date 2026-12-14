@@ -508,29 +508,6 @@ argos automation get <ruleId> --project team/project --json
 argos automation create --project team/project --definition-file rule.json
 ```
 
-```json
-{
-  "name": "Post in Slack when a build needs review",
-  "graph": {
-    "version": 1,
-    "trigger": {
-      "events": ["build.completed"],
-      "when": {
-        "match": "all",
-        "conditions": [{ "type": "build-conclusion", "value": "changes-detected" }]
-      }
-    },
-    "steps": [
-      {
-        "id": "notify",
-        "type": "action",
-        "action": { "type": "sendSlackMessage", "payload": { "name": "argos-alerts" } }
-      }
-    ]
-  }
-}
-```
-
 A rule without **Paths**, waits or schedule can also be written as `events`, `conditions` and `actions`, as `argos automation create --help` shows. Action targets must belong to the project's account: a channel of its Slack workspace, the id of a Microsoft Teams or Discord channel or of a webhook registered on it, and members of the project.
 
 The other commands follow a rule once it exists:

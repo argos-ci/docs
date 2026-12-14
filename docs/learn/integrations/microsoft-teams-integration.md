@@ -114,16 +114,11 @@ The same menu holds **Copy webhook URL** and **Remove channel**.
 
 ### Set up Microsoft Teams notifications
 
-Create a notification rule with Argos [automations](../automations/README.md):
+Teams messages come from an [automation](../automations/README.md#create-an-automation). In a rule:
 
-1. Open your project in Argos and select the **Automations** tab.
-2. Select **New automation**.
-3. Name your automation, such as "Notify Teams when a build needs review".
-4. Select the **Trigger** node and tick the events under **Events**. Optionally, add conditions under **Only when**, such as **Build type** is **Check**. See [Triggers and conditions](../automations/triggers-and-conditions.md).
-5. Select **+** below the trigger and choose **Post in Microsoft Teams**. If no channel is connected yet, select **Connect Microsoft Teams** and follow the steps above.
-6. Select the channel to notify.
-7. Select **Send test to #channel** to check the rule. Argos posts a test card about a recent build of the project in the channel. See [Send a test](../automations/testing-and-runs.md#send-a-test).
-8. Select **Create rule** to activate it.
+1. Select **+** on the canvas and choose **Post in Microsoft Teams**. If no channel is connected yet, select **Connect Microsoft Teams** and follow the steps above.
+2. Select the channel to notify.
+3. Select **Send test to #channel** to check the rule. Argos posts a test card about a recent build of the project in the channel. See [Send a test](../automations/testing-and-runs.md#send-a-test).
 
 ### Troubleshooting and tips
 

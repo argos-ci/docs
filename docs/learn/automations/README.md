@@ -101,7 +101,7 @@ Open a rule's menu (**⋮**) to **Edit**, **Pause**, **Resume** or **Delete** it
 * **Resume** runs it again from the next event, or the next scheduled time. Events that happened while it was paused don't run it.
 * **Delete** removes the rule and cancels its waiting runs. You can't undo it. To stop a rule for a while, pause it instead.
 
-Saving changes to a paused rule keeps it paused. A run waiting at a **Delay** or a **Wait for review** goes on with the rule as you saved it, and stops if you removed the step it waits at.
+Saving changes to a paused rule keeps it paused. For runs waiting at a **Delay** or a **Wait for review** when you edit, pause or delete a rule, see [When a waiting run stops](steps.md#when-a-waiting-run-stops).
 
 ### Limits
 

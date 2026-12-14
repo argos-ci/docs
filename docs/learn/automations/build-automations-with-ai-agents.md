@@ -63,47 +63,9 @@ Whichever way it connects, an agent goes through the same operations:
 
 To change a rule, the agent reads it with `getAutomationRule`, edits the `graph` it returns, and sends it back with `updateAutomationRule`, which replaces the whole definition.
 
-### MCP tools
+### Tools and commands
 
-| Tool | What it does | Scope |
-| --- | --- | --- |
-| `listAutomationRules` | List a project's automation rules. | `projects:read` |
-| `getAutomationRule` | Get a rule, with the `graph` to edit. | `projects:read` |
-| `createAutomationRule` | Create a rule. | `projects:write` |
-| `updateAutomationRule` | Replace a rule's definition. | `projects:write` |
-| `deactivateAutomationRule` | Pause a rule. | `projects:write` |
-| `activateAutomationRule` | Resume a paused rule. | `projects:write` |
-| `deleteAutomationRule` | Delete a rule. | `projects:write` |
-| `listAutomationRuleRuns` | List a rule's runs. | `projects:read` |
-| `getAutomationActionTargets` | List what actions can reach, with their ids. | `projects:read` |
-| `testAutomationActions` | Send actions once, as a test. | `projects:write` |
-| `resendAutomationEmailConfirmation` | Send the confirmation email again to an outside address. | `projects:write` |
-
-See [MCP server tools](../../agents/mcp-tools.md#automations) for the type of each tool.
-
-### CLI commands
-
-The `argos automation` commands cover the same operations:
-
-| Command | What it does |
-| --- | --- |
-| `argos automation list` | List a project's rules. |
-| `argos automation get` | Print a rule, with its `graph`. |
-| `argos automation create` | Create a rule from a JSON definition. |
-| `argos automation update` | Replace a rule's definition. |
-| `argos automation pause` | Pause a rule. |
-| `argos automation resume` | Resume a paused rule. |
-| `argos automation delete` | Delete a rule. |
-| `argos automation runs` | List a rule's runs. |
-| `argos automation targets` | List what actions can reach. |
-| `argos automation test` | Send actions once, as a test. |
-| `argos automation resend-confirmation` | Send the confirmation email again to an outside address. |
-
-{% hint style="info" %}
-`pause`, `resume`, `delete`, `runs`, `targets`, `test` and `resend-confirmation` ship with the next release of the CLI. Until then, `argos automation deactivate` pauses a rule.
-{% endhint %}
-
-See [Automation rules](../../sdks-reference/argos-command-line-interface-cli.md#automation-rules) in the CLI reference.
+Every operation is an MCP tool and an `argos automation` command. [MCP server tools](../../agents/mcp-tools.md#automations) lists the tools with their scopes, and [Automation rules](../../sdks-reference/argos-command-line-interface-cli.md#automation-rules) in the CLI reference lists the commands.
 
 ### Rule definition
 

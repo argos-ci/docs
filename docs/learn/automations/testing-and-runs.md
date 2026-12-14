@@ -68,11 +68,4 @@ Fix the rule or the integration, then send a test to check it.
 
 #### Why a run was cancelled
 
-A run waiting at a **Delay** or a **Wait for review** is cancelled when:
-
-* A newer build of the pull request replaced its build.
-* The automation was paused or deleted.
-* The rule changed and no longer has the step it waited at.
-* Its build was deleted, or its test is no longer regressed.
-
-To read the reason, show the run on the canvas and select the step it waited at.
+A run waiting at a **Delay** or a **Wait for review** is cancelled for one of the reasons in [When a waiting run stops](steps.md#when-a-waiting-run-stops). To read which, show the run on the canvas and select the step it waited at.

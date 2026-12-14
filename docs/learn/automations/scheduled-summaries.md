@@ -58,10 +58,7 @@ When every count is 0, the run sends nothing: none of its actions run, and the r
 
 ### Steps on a schedule
 
-A schedule has no build, so some steps don't run on it:
-
-* **Post in Slack**, **Post in Microsoft Teams**, **Post in Discord**, **Call a webhook**, **Send an email** and **Delay** run on a schedule.
-* **Paths**, **Wait for review** and **Request a review** don't. The add-step menu disables them.
+A schedule has no build, so some steps don't run on it, and the add-step menu disables them. See [Which steps run on which trigger](steps.md#which-steps-run-on-which-trigger).
 
 ### Webhook event
 
