@@ -1,48 +1,50 @@
 ---
-description: Get a project-wide view of test stability, with every test ranked by flakiness score in the Argos dashboard.
+description: Get a project-wide view of snapshot stability, with every snapshot ranked by flakiness score in the Argos dashboard.
 ---
 
-# Tests dashboard
+# Snapshots dashboard
 
-The Tests dashboard gives you a view of test stability ranked by flakiness score, so the most flaky tests show up first. It comes in two scopes: a **project** dashboard for a single project, and an **account** dashboard that aggregates tests across every project you can access.
+A **snapshot** is a screenshot, or a [text file](../how-to-guides/visual-coverage/compare-non-image-files.md) such as JSON or Markdown, that Argos follows across builds by its name.
 
-![Tests dashboard showing a list of tests with flakiness metrics](<../../.gitbook/assets/tests dashboard 0e272203e4b55b8d11f669564169009f.png>)
+The Snapshots dashboard shows how stable your snapshots are, ranked by flakiness score, so the most flaky ones show up first. It comes in two scopes: a **project** dashboard for a single project, and an **account** dashboard that aggregates snapshots across every project you can access.
 
-_**A project Tests dashboard with flakiness metrics**_
+![Snapshots dashboard showing a list of snapshots with flakiness metrics](<../../.gitbook/assets/tests dashboard 0e272203e4b55b8d11f669564169009f.png>)
+
+_**A project Snapshots dashboard with flakiness metrics**_
 
 ### Open the project dashboard
 
 1. Open your project in Argos.
-2. Select the **Tests** tab.
+2. Select the **Snapshots** tab.
 
-### How tests are ranked
+### How snapshots are ranked
 
-Tests are sorted by **flakiness score** (descending). The tests at the top are the most flaky.
+Snapshots are sorted by **flakiness score** (descending). The ones at the top are the most flaky.
 
 ### Columns explained
 
-* **Test**: The latest screenshot uploaded for the test, the test name, and the build name. A **Resolved** or **Regressed** badge flags the tests someone [resolved](resolve-flaky-tests.md).
+* **Snapshot**: The latest screenshot or text file uploaded for it, its name, and its build name. A **Resolved** or **Regressed** badge flags the snapshots someone [resolved](resolve-flaky-tests.md).
 * **Last change**: The most recent change detected on an auto-approved build during the selected period.
-* **Flakiness**: A score that summarizes how flaky a test is based on its stability and consistency.
-* **Changes**: The number of changes detected for the test on auto-approved builds during the selected period.
-* **Stability**: The share of [auto-approved builds](../platform-fundamentals/baseline-build.md#auto-approved-builds) in which the test did not change. A lower stability rate means the test is more likely to be flaky.
-* **Consistency**: The ratio of one-off changes to total changes. A lower consistency rate means the test is more likely to be flaky.
+* **Flakiness**: A score that summarizes how flaky a snapshot is based on its stability and consistency.
+* **Changes**: The number of changes detected for the snapshot on auto-approved builds during the selected period.
+* **Stability**: The share of [auto-approved builds](../platform-fundamentals/baseline-build.md#auto-approved-builds) in which the snapshot did not change. A lower stability rate means it is more likely to be flaky.
+* **Consistency**: The ratio of one-off changes to total changes. A lower consistency rate means the snapshot is more likely to be flaky.
 
 ### Filter and time range
 
-* Filter tests by **build name** to focus on a subset of runs.
+* Filter snapshots by **build name** to focus on a subset of runs.
 * Choose a **time period** to control which changes and scores are included.
 
-### Open a test page
+### Open a snapshot page
 
-Select any row to open the [test page](test-page.md), which breaks the same metrics down over time, lists every change the test produced, and carries its discussion.
+Select any row to open the [snapshot page](test-page.md), which breaks the same metrics down over time, lists every change the snapshot produced, and carries its discussion.
 
-### See tests across all your projects
+### See snapshots across all your projects
 
-The account-level **Tests** dashboard aggregates the active tests across every project you can see and ranks them by flakiness, so the noisiest tests surface first — wherever they live.
+The account-level **Snapshots** dashboard aggregates the active snapshots across every project you can see and ranks them by flakiness, so the noisiest ones surface first — wherever they live.
 
 1. Select your account or team in Argos.
-2. Select the **Tests** tab.
+2. Select the **Snapshots** tab.
 
-It shows the same flakiness, stability, and consistency metrics as the project dashboard, plus a **Project** column so you can tell where each test comes from. A test counts as **active** when it appears in the latest auto-approved build for its build name. You only see tests from projects you have access to.
+It shows the same flakiness, stability, and consistency metrics as the project dashboard, plus a **Project** column so you can tell where each snapshot comes from. A snapshot counts as **active** when it appears in the latest auto-approved build for its build name. You only see snapshots from projects you have access to.
 

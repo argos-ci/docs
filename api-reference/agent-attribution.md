@@ -11,7 +11,7 @@ A coding agent that posts a comment or submits a review through the Argos CLI or
 
 ## The `agent` field
 
-Comments on builds, tests and media, and build reviews, carry an `agent` field:
+Comments on builds, snapshot tests and media, and build reviews, carry an `agent` field:
 
 ```json
 "agent": { "id": "claude-code", "name": "Claude Code" }

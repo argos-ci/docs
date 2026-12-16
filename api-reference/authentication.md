@@ -29,7 +29,7 @@ The API tells credentials apart by their prefix. An API key that starts with `ar
 
 ### Project API key
 
-A project API key acts as the projects it is linked to, not as a person. CI uses it to upload builds and deployments, and scripts can use it to read builds and tests.
+A project API key acts as the projects it is linked to, not as a person. CI uses it to upload builds and deployments, and scripts can use it to read builds and snapshot tests.
 
 To create one, open the project's **Settings → Authentication** and, on the **Project API keys** card, select **Create API key**. For an API key linked to several projects, use **Team Settings → API keys** instead. Argos shows the API key once: copy it right away.
 

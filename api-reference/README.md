@@ -48,7 +48,7 @@ Your project API key can create and update builds in your project, depending on 
 
 A **personal API key** acts as you: Argos checks each request against your permissions and records you as the author. Endpoints that act on behalf of a user, such as submitting a review, posting a comment, or resolving a thread, require one, or an OAuth access token. Create one in your personal account's **Settings → API keys**.
 
-Each endpoint only accepts some kinds of credential: uploads take a project API key only, user actions a personal API key or an OAuth access token, and reading builds, tests and media any of them. A credential of a kind the endpoint doesn't accept gets a [`401 Unauthorized`](errors.md) response, such as "This endpoint requires a project API key". See [Authentication](authentication.md) for how to get each credential, which endpoints accept it, and what each authentication error means.
+Each endpoint only accepts some kinds of credential: uploads take a project API key only, user actions a personal API key or an OAuth access token, and reading builds, snapshot tests and media any of them. A credential of a kind the endpoint doesn't accept gets a [`401 Unauthorized`](errors.md) response, such as "This endpoint requires a project API key". See [Authentication](authentication.md) for how to get each credential, which endpoints accept it, and what each authentication error means.
 
 ## Making a request
 

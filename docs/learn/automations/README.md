@@ -1,10 +1,10 @@
 ---
-description: "Rules that react to builds, reviews, test regressions or a schedule: post in Slack, Microsoft Teams or Discord, call a webhook, request a review or send an email."
+description: "Rules that react to builds, reviews, snapshot regressions or a schedule: post in Slack, Microsoft Teams or Discord, call a webhook, request a review or send an email."
 ---
 
 # Automations
 
-An automation is a rule on a project: a trigger, then the steps it runs. When a build completes, gets reviewed, or a test regresses, or at a time you set, Argos runs the steps for you: it posts in a channel, calls a webhook, asks for a review or sends an email. Nobody has to watch Argos to know a build needs review.
+An automation is a rule on a project: a trigger, then the steps it runs. When a build completes, gets reviewed, or a snapshot regresses, or at a time you set, Argos runs the steps for you: it posts in a channel, calls a webhook, asks for a review or sends an email. Nobody has to watch Argos to know a build needs review.
 
 ![The automation editor: a rule drawn on the canvas, from its trigger down to its steps, with the panel of the selected trigger on the right](../../.gitbook/assets/automation-editor.png)
 
@@ -12,7 +12,7 @@ An automation is a rule on a project: a trigger, then the steps it runs. When a 
 
 You build a rule on a canvas, top to bottom:
 
-* The **trigger** starts it: one or more events (**Build Completed**, **Build Reviewed**, **Test Regressed**) with optional conditions, or a **Schedule**. See [Triggers and conditions](triggers-and-conditions.md).
+* The **trigger** starts it: one or more events (**Build Completed**, **Build Reviewed**, **Snapshot Regressed**) with optional conditions, or a **Schedule**. See [Triggers and conditions](triggers-and-conditions.md).
 * **Steps** run below it, in order: actions, **Paths** that split the rule by conditions, a **Delay**, or a **Wait for review**. See [Steps](steps.md).
 
 Select a node on the canvas to edit it in the panel on the right.
@@ -82,14 +82,14 @@ Select **Create rule**. The rule is active right away. If a step is incomplete, 
 
 A recipe sets the trigger and the steps of a common rule. You fill in what only you know, such as the channel or the recipients.
 
-![The four recipes: Post in Slack when a build needs review, Remind reviewers after a day, Weekly activity summary by email, and Alert when a test regresses](../../.gitbook/assets/automation-recipes.png)
+![The four recipes: Post in Slack when a build needs review, Remind reviewers after a day, Weekly activity summary by email, and Alert when a snapshot regresses](../../.gitbook/assets/automation-recipes.png)
 
 | Recipe | What it sets up |
 | --- | --- |
 | **Post in Slack when a build needs review** | **Build Completed**, only when the build conclusion is **Changes detected**, then **Post in Slack**. |
 | **Remind reviewers after a day** | **Build Completed** with **Changes detected**, then a **Wait for review** of 1 day. When it times out, **Post in Slack**. |
 | **Weekly activity summary by email** | A **Schedule** every Monday at 9:00 AM in your time zone, then **Send an email** with the week's activity. |
-| **Alert when a test regresses** | **Test Regressed**, then **Post in Slack**. |
+| **Alert when a snapshot regresses** | **Snapshot Regressed**, then **Post in Slack**. |
 
 ### Manage automations
 

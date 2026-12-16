@@ -96,17 +96,17 @@ Run `argos <command> --help` for a command's exact arguments, flags, and default
 | `build download <buildReference>`          | Download the screenshots a build captured.                          |
 | `build subscribe \| unsubscribe`           | Follow or stop following a build's notifications.                   |
 | `baseline download`                        | Download the screenshots of a project's latest baseline.            |
-| `test list`                                | List a project's tests, flakiest first.                             |
-| `test get <testId>`                        | Fetch a test with its flakiness metrics.                            |
-| `test changes <testId>`                    | List a test's distinct changes, most frequent first.                |
-| `test resolve \| unresolve <testId>`       | Mark a fixed flaky test as resolved, or stop watching it.           |
-| `test subscribe \| unsubscribe <testId>`   | Follow or stop following a test's notifications.                    |
+| `test list`                                | List a project's snapshot tests, flakiest first.                      |
+| `test get <testId>`                        | Fetch a snapshot test with its flakiness metrics.                     |
+| `test changes <testId>`                    | List a snapshot test's distinct changes, most frequent first.         |
+| `test resolve \| unresolve <testId>`       | Mark a fixed flaky snapshot test as resolved, or stop watching it.    |
+| `test subscribe \| unsubscribe <testId>`   | Follow or stop following a snapshot test's notifications.             |
 | `change list`                              | List the changes currently ignored in a project.                    |
 | `change ignore \| unignore <changeId>`     | Silence a flaky change, or bring it back under review.              |
 | `review create \| list \| dismiss`         | Submit, list, and dismiss reviews on a build.                       |
 | `review reviewer list \| add \| remove`    | List, request, and cancel review requests on a build.               |
 | `comment <subcommand>`                     | List, post, and act on the comments on a build.                     |
-| `test comment <subcommand>`                | The same, on the comments on a test.                                |
+| `test comment <subcommand>`                | The same, on the comments on a snapshot test.                         |
 | `project get \| update`                    | Read a project's settings, and change them one flag at a time.      |
 | `project transfer`                         | Move a project to another account.                                  |
 | `project contributor list \| set \| remove` | Manage who can reach a project outside the team's own roles.        |
@@ -310,25 +310,25 @@ argos build snapshots 72652 --project team/project --needs-review --json
 
 `build get` returns the build's status, branch, commit, stats, and URL. `build snapshots` returns its diffs — each with a status, score, diff mask URL, baseline file, current file, and the metadata your SDK provided. Add `--needs-review` to get only the diffs awaiting a decision. See [JSON output and exit codes](#json-output-and-exit-codes) for the schemas of their `--json` output.
 
-When a diff belongs to a tracked test it also carries that test's [flakiness metrics](../learn/reliability-and-flakiness/flaky-test-detection.md) under `test.metrics`, and — when the diff is a change — its ignore state and occurrence count under `change`. `--metrics-period` sets the window those are computed over (`24h`, `3d`, `7d`, `30d`, `90d`; defaults to `7d`).
+A **snapshot test** is a snapshot that Argos follows across builds by its name, listed in the app under [**Snapshots**](../learn/reliability-and-flakiness/tests-dashboard.md). When a diff belongs to one, it also carries its [flakiness metrics](../learn/reliability-and-flakiness/flaky-test-detection.md) under `test.metrics`, and — when the diff is a change — its ignore state and occurrence count under `change`. `--metrics-period` sets the window those are computed over (`24h`, `3d`, `7d`, `30d`, `90d`; defaults to `7d`).
 
-To start from the project rather than from a build, `test list` returns the tests currently running in it, flakiest first — the first page is your flakiness backlog:
+To start from the project rather than from a build, `test list` returns the snapshot tests currently running in it, flakiest first — the first page is your flakiness backlog:
 
 ```bash
 argos test list --project team/project --limit 20 --json
 argos test list --project team/project --build-name unit --search carousel
 ```
 
-A test is listed when it appeared in the latest [auto-approved build](../learn/platform-fundamentals/baseline-build.md#auto-approved-builds) of its build name, so tests that were deleted, renamed, or skipped drop out on their own. Each one carries its `resolutionStatus`, and `--resolution unresolved|resolved|regressed` keeps the tests in one state: `--resolution regressed` lists the fixes that didn't hold.
+A snapshot test is listed when it appeared in the latest [auto-approved build](../learn/platform-fundamentals/baseline-build.md#auto-approved-builds) of its build name, so snapshot tests that were deleted, renamed, or skipped drop out on their own. Each one carries its `resolutionStatus`, and `--resolution unresolved|resolved|regressed` keeps the tests in one state: `--resolution regressed` lists the fixes that didn't hold.
 
-A high occurrence count or flakiness score is a strong flakiness signal. Take the diff's `test.id` and look at the whole test — the CLI equivalent of the [test page](../learn/reliability-and-flakiness/test-page.md):
+A high occurrence count or flakiness score is a strong flakiness signal. Take the diff's `test.id` and look at the whole snapshot test — the CLI equivalent of the [snapshot page](../learn/reliability-and-flakiness/test-page.md):
 
 ```bash
 argos test get <testId> --json
 argos test changes <testId> --json
 ```
 
-`test get` returns the test's name, build name, and `ongoing` or `removed` status; its `metrics` for the period; a `series` of the same counts bucketed over time, which distinguishes a test that has always been flaky from one that started recently; `firstSeenChange` / `lastSeenChange`; and its `resolution` (see [Resolving a flaky test](#resolving-a-flaky-test)).
+`test get` returns the snapshot test's name, build name, and `ongoing` or `removed` status; its `metrics` for the period; a `series` of the same counts bucketed over time, which distinguishes a snapshot test that has always been flaky from one that started recently; `firstSeenChange` / `lastSeenChange`; and its `resolution` (see [Resolving a flaky test](#resolving-a-flaky-test)).
 
 `test changes` lists its distinct changes, the ones that came back most often first. Each carries its `id`, whether it is `ignored`, its `occurrences`, when it was `firstSeen` and `lastSeen`, and the `diff` of its latest occurrence with the mask, baseline, and captured screenshot URLs. `--ignored true|false` narrows the list to ignored or still-reviewable changes.
 
@@ -347,7 +347,7 @@ argos change unignore <changeId> --project team/project
 
 The ignore feature must be enabled for the project (**Project Settings → Flaky detection**, on by default). Argos can also [ignore recurring flaky changes automatically](../learn/reliability-and-flakiness/flaky-test-detection.md#automatically-ignore-recurring-flaky-changes).
 
-`change list` audits what has been silenced so far, most recently ignored first, with the test each change belongs to. Pass any of those ids back to `change unignore` to bring it under review again:
+`change list` audits what has been silenced so far, most recently ignored first, with the snapshot test each change belongs to. Pass any of those ids back to `change unignore` to bring it under review again:
 
 ```bash
 argos change list --project team/project --json
@@ -357,18 +357,18 @@ To let an agent do the investigation instead, see [Fix flaky tests with AI agent
 
 ### Resolving a flaky test
 
-Once a flaky test is fixed, `test resolve` marks it as resolved: Argos marks it as regressed, and notifies the users following it, when a later auto-approved build containing the fix shows it flaking again. `test unresolve` stops watching it. Both are the CLI equivalent of the **Resolve** button on the [test page](../learn/reliability-and-flakiness/test-page.md), and both need a [personal API key](#project-api-keys-and-personal-api-keys) with review permission. See [Resolve flaky tests](../learn/reliability-and-flakiness/resolve-flaky-tests.md) for how Argos detects a regression.
+Once a flaky snapshot test is fixed, `test resolve` marks it as resolved: Argos marks it as regressed, and notifies the users following it, when a later auto-approved build containing the fix shows it flaking again. `test unresolve` stops watching it. Both are the CLI equivalent of the **Resolve** button on the [snapshot page](../learn/reliability-and-flakiness/test-page.md), and both need a [personal API key](#project-api-keys-and-personal-api-keys) with review permission. See [Resolve flaky tests](../learn/reliability-and-flakiness/resolve-flaky-tests.md) for how Argos detects a regression.
 
 ```bash
 argos test resolve <testId> --commit <sha> --project team/project
 argos test unresolve <testId> --project team/project
 ```
 
-`--commit` takes the full SHA of the commit carrying the fix, usually the merge commit of the pull request that fixed the test: only builds containing it can regress the test, so builds still running without the fix don't raise a false alarm. Without it, any auto-approved build from now on can. Resolving again replaces the previous resolution and clears a regression. Resolving a test follows it.
+`--commit` takes the full SHA of the commit carrying the fix, usually the merge commit of the pull request that fixed the snapshot test: only builds containing it can regress it, so builds still running without the fix don't raise a false alarm. Without it, any auto-approved build from now on can. Resolving again replaces the previous resolution and clears a regression. Resolving a snapshot test follows it.
 
-Both commands print the test's resolution: its `status` (`unresolved`, `resolved` or `regressed`), `resolvedAt` and `resolvedBy`, the `commit`, the `pullRequest` that resolved it, and `regressedAt` and `regressedBuild` once it regressed.
+Both commands print the snapshot test's resolution: its `status` (`unresolved`, `resolved` or `regressed`), `resolvedAt` and `resolvedBy`, the `commit`, the `pullRequest` that resolved it, and `regressedAt` and `regressedBuild` once it regressed.
 
-A merged pull request whose description says `Fixes <testId>` resolves the test without the CLI. See [Resolve a test from a pull request](../learn/reliability-and-flakiness/resolve-flaky-tests.md#resolve-a-test-from-a-pull-request).
+A merged pull request whose description says `Fixes <testId>` resolves the snapshot test without the CLI. See [Resolve a snapshot from a pull request](../learn/reliability-and-flakiness/resolve-flaky-tests.md#resolve-a-snapshot-from-a-pull-request).
 
 ### Downloading screenshots and baselines
 
@@ -416,7 +416,7 @@ argos review dismiss <buildReference> <reviewId>
 
 `--event` is one of `approve`, `reject`, or `comment`, and `--body` / `--body-file` attach a Markdown summary. Dismissing a review stops it counting toward the [build status](../learn/review-workflow/review-a-build.md#how-reviews-decide-the-build-status).
 
-Comments live in two groups: `comment` for a [build's review discussion](../learn/review-workflow/review-a-build.md#comment-on-exactly-what-changed), and `test comment` for a [test's own thread](../learn/reliability-and-flakiness/test-page.md#discuss-the-test-with-your-team). Both take the same subcommands — `list`, `create`, `get`, `edit`, `delete`, `resolve`, `unresolve`, `react`, `unreact`, `subscribe`, `unsubscribe`:
+Comments live in two groups: `comment` for a [build's review discussion](../learn/review-workflow/review-a-build.md#comment-on-exactly-what-changed), and `test comment` for a [snapshot test's own thread](../learn/reliability-and-flakiness/test-page.md#discuss-the-snapshot-with-your-team). Both take the same subcommands — `list`, `create`, `get`, `edit`, `delete`, `resolve`, `unresolve`, `react`, `unreact`, `subscribe`, `unsubscribe`:
 
 ```bash
 argos comment list <buildReference> --json
@@ -437,7 +437,7 @@ argos review reviewer remove <buildReference> <userId>
 
 User ids come from `argos account member list --json` or `argos whoami --json`. You cannot request yourself.
 
-To follow a build or a test without commenting on it, subscribe to its notifications. Unsubscribing is recorded as intentional, so Argos won't subscribe you again automatically:
+To follow a build or a snapshot test without commenting on it, subscribe to its notifications. Unsubscribing is recorded as intentional, so Argos won't subscribe you again automatically:
 
 ```bash
 argos build subscribe <buildReference>

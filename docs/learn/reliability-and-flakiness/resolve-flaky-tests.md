@@ -1,54 +1,54 @@
 ---
 description: >-
-  Mark a flaky test as resolved once your fix lands. Argos watches it and tells
+  Mark a flaky snapshot as resolved once your fix lands. Argos watches it and tells
   the people following it if it flakes again.
 ---
 
 # Resolve flaky tests
 
-Fixing a flaky test is half the work: you also want to know the fix held. Resolve the test once the fix lands and Argos keeps watching it. If a build containing the fix shows the test flaking again, Argos marks it as **regressed** and notifies everyone following it.
+Fixing a flaky snapshot is half the work: you also want to know the fix held. Resolve the snapshot once the fix lands and Argos keeps watching it. If a build containing the fix shows it flaking again, Argos marks it as **regressed** and notifies everyone following it.
 
-![A test resolved by a pull request, then caught flaking in a later build](<../../.gitbook/assets/test page regressed.png>)
+![A snapshot resolved by a pull request, then caught flaking in a later build](<../../.gitbook/assets/test page regressed.png>)
 
-_A test resolved by a pull request, then caught flaking again in build #128_
+_A snapshot resolved by a pull request, then caught flaking again in build #128_
 
 ### How Argos detects a regression
 
-A resolved test regresses when an [auto-approved build](../platform-fundamentals/baseline-build.md#auto-approved-builds) contains the fix and shows the test still flakes.
+A resolved snapshot regresses when an [auto-approved build](../platform-fundamentals/baseline-build.md#auto-approved-builds) contains the fix and shows it still flakes.
 
-**The build contains the fix** when the test was resolved in a commit and the build ran on that commit or on a later commit that has it in its history. Argos checks the history with the commits your CI sends and with your Git provider. When the test was resolved without a commit, every auto-approved build created after the resolution counts. The build it is compared with must contain the fix too, so the build that brings the fix in never regresses the test: its baseline may have caught the test flaking, and going back to normal there looks like one of its changes.
+**The build contains the fix** when the snapshot was resolved in a commit and the build ran on that commit or on a later commit that has it in its history. Argos checks the history with the commits your CI sends and with your Git provider. When the snapshot was resolved without a commit, every auto-approved build created after the resolution counts. The build it is compared with must contain the fix too, so the build that brings the fix in never regresses the snapshot: its baseline may have caught it flaking, and going back to normal there looks like one of its changes.
 
-**The test still flakes** when the build captures a change on it, and either:
+**The snapshot still flakes** when the build captures a change on it, and either:
 
 - **The change is recurring.** Argos already saw it on an auto-approved build: the same diff, recognized by its fingerprint (see [How Argos recognizes the same change](flaky-test-detection.md#how-argos-recognizes-the-same-change)). A change seen for the first time is what an intentional UI change looks like once it is merged, so on its own it doesn't count. A glitch that comes and goes does: the diff it leaves when it appears and the one it leaves when it goes away share a fingerprint.
-- **The test changes as often as before.** Some tests come out different every time, so no diff ever repeats. Since the fix, the test changed in at least 3 auto-approved builds, and in as large a share of them as in the 30 days before you resolved it, or more. Argos counts from the day after the fix reached your auto-approved branch. A test that changed fewer than 3 times in those 30 days is only checked for recurring changes.
+- **The snapshot changes as often as before.** Some snapshots come out different every time, so no diff ever repeats. Since the fix, the snapshot changed in at least 3 auto-approved builds, and in as large a share of them as in the 30 days before you resolved it, or more. Argos counts from the day after the fix reached your auto-approved branch. A snapshot that changed fewer than 3 times in those 30 days is only checked for recurring changes.
 
-Only auto-approved builds count, as for the [flakiness metrics](flaky-test-detection.md): a change on a pull request is usually the point of the pull request. [Ignored changes](ignored-changes.md) count too, because an ignored change that comes back means the test still flakes.
+Only auto-approved builds count, as for the [flakiness metrics](flaky-test-detection.md): a change on a pull request is usually the point of the pull request. [Ignored changes](ignored-changes.md) count too, because an ignored change that comes back means the snapshot still flakes.
 
-When Argos can't tell whether a build contains the fix, for example because your Git provider doesn't know the commit, the build does not regress the test.
+When Argos can't tell whether a build contains the fix, for example because your Git provider doesn't know the commit, the build does not regress the snapshot.
 
 {% hint style="info" %}
-Resolving a test doesn't change how its changes are reviewed. To stop a change from asking for review, [ignore it](flaky-test-detection.md#ignore-changes).
+Resolving a snapshot doesn't change how its changes are reviewed. To stop a change from asking for review, [ignore it](flaky-test-detection.md#ignore-changes).
 {% endhint %}
 
-### Resolve a test from its page
+### Resolve a snapshot from its page
 
-1. Open the [test page](test-page.md).
+1. Open the [snapshot page](test-page.md).
 2. Select **Resolve**.
 
-**Resolve** watches every auto-approved build from now on. If the fix hasn't reached your auto-approved branch yet, the builds still running without it would mark the test as regressed too early. Resolve it in the commit carrying the fix instead:
+**Resolve** watches every auto-approved build from now on. If the fix hasn't reached your auto-approved branch yet, the builds still running without it would mark the snapshot as regressed too early. Resolve it in the commit carrying the fix instead:
 
 1. Open the menu next to **Resolve** and select **Resolve in a commit…**.
-2. Paste the full commit SHA, usually the merge commit of the pull request that fixed the test.
+2. Paste the full commit SHA, usually the merge commit of the pull request that fixed the snapshot.
 3. Select **Resolve**.
 
-The header shows a **Resolved** badge, and the **Activity** feed records who resolved the test and in which commit. Select **Unresolve** to stop watching it.
+The header shows a **Resolved** badge, and the **Activity** feed records who resolved the snapshot and in which commit. Select **Unresolve** to stop watching it.
 
-Resolving a test requires the **review** permission on the project. See [Team members & roles](../account-and-access/team-members-and-roles.md).
+Resolving a snapshot requires the **review** permission on the project. See [Team members & roles](../account-and-access/team-members-and-roles.md).
 
-### Resolve a test from a pull request
+### Resolve a snapshot from a pull request
 
-Write a keyword followed by the test ID in the description of the pull request that fixes the test:
+Write a keyword followed by the snapshot's ID in the description of the pull request that fixes it:
 
 ```
 The price column animated on load. Wait for the animation to end.
@@ -56,64 +56,66 @@ The price column animated on load. Wait for the animation to end.
 Fixes WEB-XF23D
 ```
 
-When the pull request is merged, Argos resolves the test in the merge commit, so only builds that contain the fix can regress it. Nothing happens while the pull request is open, or if it is closed without being merged.
+When the pull request is merged, Argos resolves the snapshot in the merge commit, so only builds that contain the fix can regress it. Nothing happens while the pull request is open, or if it is closed without being merged.
 
 - **Keywords:** `fix`, `fixes`, `fixed`, `close`, `closes`, `closed`, `resolve`, `resolves`, `resolved`, in any case, optionally followed by a colon: `Fixes: WEB-XF23D`.
-- **Several tests:** repeat the keyword, or list the IDs after it: `Fixes WEB-XF23D, WEB-K8P2`.
-- **The test ID** is the last part of the test page URL, also shown in its breadcrumb. It starts with the project name in capitals.
-- **Which tests:** only the tests of the projects linked to the pull request's repository. A description can't resolve a test of another project.
-- **Credit:** the activity feed shows the pull request. When the author's GitHub account is connected to Argos, the resolution is theirs and they follow the test.
+- **Several snapshots:** repeat the keyword, or list the IDs after it: `Fixes WEB-XF23D, WEB-K8P2`.
+- **The ID** is the last part of the snapshot page URL, also shown in its breadcrumb. It starts with the project name in capitals.
+- **Which snapshots:** only the ones of the projects linked to the pull request's repository. A description can't resolve a snapshot of another project.
+- **Credit:** the activity feed shows the pull request. When the author's GitHub account is connected to Argos, the resolution is theirs and they follow the snapshot.
 
 This works with pull requests on [GitHub](../integrations/github-integration.md). GitLab merge requests are not supported yet.
 
 {% hint style="success" %}
-Asking an agent to fix the test? Tell it to write `Fixes <test ID>` in its pull request description, so the test resolves itself when you merge. See [Fix flaky tests with AI agents](fix-flaky-tests-with-ai-agents.md).
+Asking an agent to fix the snapshot? Tell it to write `Fixes <test ID>` in its pull request description, so the snapshot resolves itself when you merge. See [Fix flaky tests with AI agents](fix-flaky-tests-with-ai-agents.md).
 {% endhint %}
 
-### Resolve a test from the CLI, the API, or an agent
+### Resolve a snapshot from the CLI, the API, or an agent
+
+The CLI, the REST API and the MCP server call it a snapshot test, and their commands, paths and tools name it `test`:
 
 ```bash
 argos test resolve <testId> --commit <sha> --project owner/project
 argos test unresolve <testId> --project owner/project
 ```
 
-Both need a [personal API key](../../sdks-reference/argos-command-line-interface-cli.md#project-api-keys-and-personal-api-keys) with review permission. Leave out `--commit` to resolve the test from now on. See [Resolving a flaky test](../../sdks-reference/argos-command-line-interface-cli.md#resolving-a-flaky-test) in the CLI reference.
+Both need a [personal API key](../../sdks-reference/argos-command-line-interface-cli.md#project-api-keys-and-personal-api-keys) with review permission. Leave out `--commit` to resolve the snapshot from now on. See [Resolving a flaky test](../../sdks-reference/argos-command-line-interface-cli.md#resolving-a-flaky-test) in the CLI reference.
 
-The same operations are `resolveTest` and `unresolveTest` in the [REST API](https://argos-ci.com/docs/api-reference) and on the [MCP server](../../agents/mcp-server.md). `getTest` returns a test's `resolution`.
+The same operations are `resolveTest` and `unresolveTest` in the [REST API](https://argos-ci.com/docs/api-reference) and on the [MCP server](../../agents/mcp-server.md). `getTest` returns a snapshot's `resolution`.
 
-### Get notified when a test regresses
+### Get notified when a snapshot regresses
 
-When a test regresses, Argos emails the users following it. Resolving a test follows it for you, like commenting does, and so does resolving it from a pull request you authored. Use the bell in the test's **Activity** header to follow or unfollow it. Only members of the project are notified.
+When a snapshot regresses, Argos emails the users following it. Resolving a snapshot follows it for you, like commenting does, and so does resolving it from a pull request you authored. Use the bell in the snapshot's **Activity** header to follow or unfollow it. Only members of the project are notified.
 
-To stop these emails for every test, turn off **Tests** in your personal settings, under **Notifications**.
+To stop these emails for every snapshot, turn off **Snapshots** in your personal settings, under **Notifications**.
 
-To hear about regressions somewhere else, subscribe a [webhook](../integrations/webhooks.md) to the `test.regressed` event: post to a chat, open an issue, or hand the test back to an agent. The event carries the test, its resolution, the build that caught it and, when that is what regressed it, how often the test changed since the fix and before. An agent connected to the [MCP server](../../agents/mcp-server.md) can poll the same event, and the [events feed](../integrations/webhooks.md#read-events-from-the-api) of the REST API returns it.
+To hear about regressions somewhere else, subscribe a [webhook](../integrations/webhooks.md) to the `test.regressed` event: post to a chat, open an issue, or hand the snapshot back to an agent. The event carries the snapshot, its resolution, the build that caught it and, when that is what regressed it, how often the snapshot changed since the fix and before. An agent connected to the [MCP server](../../agents/mcp-server.md) can poll the same event, and the [events feed](../integrations/webhooks.md#read-events-from-the-api) of the REST API returns it.
 
 ### Find the fixes that didn't hold
 
-The [Tests dashboard](tests-dashboard.md) shows a **Resolved** or **Regressed** badge next to each resolved test. From the CLI:
+The [Snapshots dashboard](tests-dashboard.md) shows a **Resolved** or **Regressed** badge next to each resolved snapshot. From the CLI:
 
 ```bash
 argos test list --resolution regressed --project owner/project --json
 ```
 
-A regressed test stays regressed until you act on it. Open its page: the **Activity** feed links to the build that caught it flaking, with how often the test changed since the fix and before when that is what regressed it, and the changes list shows what moved. Once it is fixed again, select **Resolve again**, or merge a new pull request that says `Fixes <test ID>`. To stop tracking it instead, select **Unresolve** in the menu next to the button.
+A regressed snapshot stays regressed until you act on it. Open its page: the **Activity** feed links to the build that caught it flaking, with how often the snapshot changed since the fix and before when that is what regressed it, and the changes list shows what moved. Once it is fixed again, select **Resolve again**, or merge a new pull request that says `Fixes <test ID>`. To stop tracking it instead, select **Unresolve** in the menu next to the button.
 
 ### FAQ
 
 <details>
 
-<summary>Why didn't my test regress when it changed?</summary>
+<summary>Why didn't my snapshot regress when it changed?</summary>
 
-Check the conditions in [How Argos detects a regression](#how-argos-detects-a-regression): the build must be an auto-approved build and contain the commit the test was resolved in. Then the change must be one Argos already saw, or the test must keep changing as often as before the fix, in at least 3 builds. A single change that appears for the first time is not enough.
+Check the conditions in [How Argos detects a regression](#how-argos-detects-a-regression): the build must be an auto-approved build and contain the commit the snapshot was resolved in. Then the change must be one Argos already saw, or the snapshot must keep changing as often as before the fix, in at least 3 builds. A single change that appears for the first time is not enough.
 
 </details>
 
 <details>
 
-<summary>Can I resolve a test that isn't flaky?</summary>
+<summary>Can I resolve a snapshot that isn't flaky?</summary>
 
-Yes. Any test can be resolved, and Argos watches it the same way.
+Yes. Any snapshot can be resolved, and Argos watches it the same way.
 
 </details>
 

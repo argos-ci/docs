@@ -14,7 +14,7 @@ The Discord integration is configured at team level and is available on Pro and 
 
 ### What you get
 
-- Discord notifications when a build completes or gets reviewed, when a test regresses, or on a schedule with a summary of the project's activity.
+- Discord notifications when a build completes or gets reviewed, when a snapshot regresses, or on a schedule with a summary of the project's activity.
 - Fine-grained control over notifications with [automation conditions](../automations/triggers-and-conditions.md#only-when).
 - Notifications rendered as embeds, with the build status, project, commit with its title and author, branch, pull request, and a direct link to the build. See [what a notification shows](../automations/steps.md#what-a-notification-shows).
 

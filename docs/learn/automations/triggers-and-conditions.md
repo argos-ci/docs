@@ -1,5 +1,5 @@
 ---
-description: "What starts an automation: Build Completed, Build Reviewed, Test Regressed or a Schedule, and the conditions that narrow it to the builds you care about."
+description: "What starts an automation: Build Completed, Build Reviewed, Snapshot Regressed or a Schedule, and the conditions that narrow it to the builds you care about."
 ---
 
 # Triggers and conditions
@@ -17,15 +17,15 @@ The trigger is the first node of a rule. Select it to choose when the rule runs.
 | --- | --- |
 | **Build Completed** | A build finishes comparing its screenshots. |
 | **Build Reviewed** | A build receives a review: an approval, a rejection or a comment. This includes the approvals Argos makes itself. |
-| **Test Regressed** | A [resolved test](../reliability-and-flakiness/resolve-flaky-tests.md) changes again in an auto-approved build that contains its fix. See [How Argos detects a regression](../reliability-and-flakiness/resolve-flaky-tests.md#how-argos-detects-a-regression). |
+| **Snapshot Regressed** | A [resolved snapshot](../reliability-and-flakiness/resolve-flaky-tests.md) changes again in an auto-approved build that contains its fix. See [How Argos detects a regression](../reliability-and-flakiness/resolve-flaky-tests.md#how-argos-detects-a-regression). |
 
-Tick several events to run the rule on any of them. On **Test Regressed**, the build is the auto-approved build that caught the test changing again.
+Tick several events to run the rule on any of them. On **Snapshot Regressed**, the build is the auto-approved build that caught the snapshot changing again.
 
 Some steps and conditions only make sense on some events, such as **Wait for review**, which needs **Build Completed** alone. When the events you tick don't fit a step, the trigger panel lists the steps that won't run, and the canvas marks them. See [Which steps run on which trigger](steps.md#which-steps-run-on-which-trigger).
 
 ### Only when
 
-Conditions narrow the trigger to the builds you care about. Without conditions, the rule runs on every event you ticked: the trigger node reads **Every build**, or **Every regression** for **Test Regressed**.
+Conditions narrow the trigger to the builds you care about. Without conditions, the rule runs on every event you ticked: the trigger node reads **Every build**, or **Every regression** for **Snapshot Regressed**.
 
 Select **Add condition…** to add one. With two conditions or more, choose how they combine:
 
@@ -45,15 +45,15 @@ Most conditions compare one value with **is** or **is not**. **Paths** take the 
 | **Merge queue** | Whether the build ran in a [merge queue](../integrations/github-integration.md#merge-queue-support). | is in, is not in | All |
 | **Review state** | **Approved**, **Rejected** or **Commented**. | is, is not | **Build Reviewed** only |
 | **Reviewed by** | **A person**, **A coding agent** reviewing on someone's behalf, or **Argos (auto-approval)**. | is, is not | **Build Reviewed** only |
-| **Test name** | The name of the test that regressed, by a glob pattern such as `checkout/*`. | matches, doesn't match | **Test Regressed** only |
+| **Snapshot name** | The name of the snapshot that regressed, by a glob pattern such as `checkout/*`. | matches, doesn't match | **Snapshot Regressed** only |
 
-"All" means **Build Completed**, **Build Reviewed** and **Test Regressed**. No condition runs on a **Schedule**, which has no build to test. A condition for one event alone needs that event as the trigger's only event, so **Add condition…** lists it only then. Tick another event afterwards, and the trigger node says what's wrong, such as **Needs Build Reviewed only**.
+"All" means **Build Completed**, **Build Reviewed** and **Snapshot Regressed**. No condition runs on a **Schedule**, which has no build to test. A condition for one event alone needs that event as the trigger's only event, so **Add condition…** lists it only then. Tick another event afterwards, and the trigger node says what's wrong, such as **Needs Build Reviewed only**.
 
 **Build name** appears in the menu once the project has builds, and lists the names they used.
 
 #### Glob patterns
 
-**Build branch** with **matches** or **does not match**, and **Test name**, take a glob pattern:
+**Build branch** with **matches** or **does not match**, and **Snapshot name**, take a glob pattern:
 
 * `*` matches any characters except `/`: `release/*` matches `release/2.4`, not `release/2.4/hotfix`.
 * `**` matches across `/`: `release/**` matches both.
@@ -65,7 +65,7 @@ Most conditions compare one value with **is** or **is not**. **Paths** take the 
 
 * **Changed screenshots**, **Added screenshots**, **Removed screenshots** and **Ignored screenshots**, as the build page groups them. See [Snapshot statuses](../review-workflow/review-a-build.md#snapshot-statuses).
 * **Framework test failures**: the screenshots your test framework took when a test failed.
-* **Flaky changes**: the changed screenshots Argos marks as flaky on the build page. A change is flaky when Argos saw it more than once in the last 7 days, or when its test's flakiness over those days is 0.35 or more. See [Flaky test detection](../reliability-and-flakiness/flaky-test-detection.md).
+* **Flaky changes**: the changed screenshots Argos marks as flaky on the build page. A change is flaky when Argos saw it more than once in the last 7 days, or when its snapshot's flakiness over those days is 0.35 or more. See [Flaky test detection](../reliability-and-flakiness/flaky-test-detection.md).
 * **Changes that aren't flaky**: the other changed screenshots. **Flaky changes** and **Changes that aren't flaky** add up to **Changed screenshots**.
 
 For example, **Changes that aren't flaky** **more than** `0` runs the rule only when a build has a change worth a look.
@@ -108,8 +108,8 @@ This skips builds without changes and [auto-approved builds](../platform-fundame
 
 <details>
 
-<summary>A regression in the checkout tests</summary>
+<summary>A regression in the checkout snapshots</summary>
 
-**Test Regressed**: **Test name** matches `checkout/**`.
+**Snapshot Regressed**: **Snapshot name** matches `checkout/**`.
 
 </details>
