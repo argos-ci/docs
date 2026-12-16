@@ -21,7 +21,7 @@ Can't expose a public endpoint? Poll the [events feed](#read-events-from-the-api
 | `build.reviewed`     | A build receives a review: an approval, a rejection or a comment. This includes the [automatic approvals](../review-workflow/review-a-build.md#when-new-commits-are-pushed) Argos makes when new commits are pushed. |
 | `deployment.created` | A [deployment](../deployments/README.md) starts uploading its files.                                                                                                                                                 |
 | `deployment.ready`   | A deployment is ready to be served.                                                                                                                                                                                  |
-| `test.regressed`     | A [resolved visual test](../reliability-and-flakiness/resolve-flaky-tests.md) flakes again in an auto-approved build containing its fix.                                                                                   |
+| `test.regressed`     | A [resolved snapshot](../reliability-and-flakiness/resolve-flaky-tests.md) flakes again in an auto-approved build containing its fix.                                                                                   |
 
 ### Add a webhook
 
@@ -195,7 +195,7 @@ The body is a JSON object:
 * `review` for `build.reviewed`: the review, with its `state` (`approved`, `rejected` or `commented`), the `user` who submitted it, and the coding `agent` that submitted it on their behalf, if any. See [Agent attribution](https://argos-ci.com/docs/api-reference/agent-attribution) for how `agent` is filled.
 * `deployment` for `deployment.created` and `deployment.ready`: the deployment, with its `status`, `environment`, `branch`, `commitSha` and `url`.
 * `automationRule` (`id` and `name`) and `summary` for `activity.summarized`: the rule whose schedule ran, and the counts of the period, from `from` to `to`. See [Scheduled summaries](../automations/scheduled-summaries.md#webhook-event).
-* `test`, `resolution`, `build` and `changeRate` for `test.regressed`: the visual test (`id`, `name`, `buildName` and `url`); its `resolution`, in the same shape as the REST API returns it, with who resolved it and in which `commit` or `pullRequest`; the `build` that caught it flaking; and `changeRate`, the counts Argos compared when the visual test kept changing as often as before its fix (`changes` and `builds` since the fix, `previousChanges` and `previousBuilds` in the 30 days before), or `null` when the build captured one of its recurring changes. See [How Argos detects a regression](../reliability-and-flakiness/resolve-flaky-tests.md#how-argos-detects-a-regression).
+* `test`, `resolution`, `build` and `changeRate` for `test.regressed`: the snapshot (`id`, `name`, `buildName` and `url`); its `resolution`, in the same shape as the REST API returns it, with who resolved it and in which `commit` or `pullRequest`; the `build` that caught it flaking; and `changeRate`, the counts Argos compared when the snapshot kept changing as often as before its fix (`changes` and `builds` since the fix, `previousChanges` and `previousBuilds` in the 30 days before), or `null` when the build captured one of its recurring changes. See [How Argos detects a regression](../reliability-and-flakiness/resolve-flaky-tests.md#how-argos-detects-a-regression).
 
 `data` describes the objects as they were when the event happened: a `build.completed` event delivered after a retry still shows the build before anyone reviewed it.
 
@@ -304,7 +304,7 @@ A `deployment.ready` event. A `deployment.created` event has the same shape, wit
 {% endtab %}
 
 {% tab title="Test event" %}
-A `test.regressed` event, on a visual test resolved by a pull request and caught on one of its recurring changes. `build` is shortened here: it has the same fields as in a build event.
+A `test.regressed` event, on a snapshot resolved by a pull request and caught on one of its recurring changes. `build` is shortened here: it has the same fields as in a build event.
 
 ```json
 {

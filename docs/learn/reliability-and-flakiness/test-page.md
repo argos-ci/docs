@@ -1,32 +1,32 @@
 ---
 description: >-
-  Investigate a single visual test on its own page: flakiness metrics over time, every
+  Investigate a single snapshot on its own page: flakiness metrics over time, every
   change it produced, discussion with your team, and a prompt to hand to an AI
   agent.
 ---
 
-# Visual test page
+# Snapshot page
 
-The [Visual tests dashboard](tests-dashboard.md) tells you _which_ visual tests are flaky. The visual test page tells you _why_. It gathers everything Argos knows about one visual test: how often it changed, what those changes looked like, when they started, what your team said about it, and a prompt you can hand to an AI agent to fix it.
+The [Snapshots dashboard](tests-dashboard.md) tells you _which_ snapshots are flaky. The snapshot page tells you _why_. It gathers everything Argos knows about one snapshot: how often it changed, what those changes looked like, when they started, what your team said about it, and a prompt you can hand to an AI agent to fix it.
 
-![Visual test page showing history and flaky score](<../../.gitbook/assets/test page example 44fb44458d2d5a457bad6eb9d6ddb29c.png>)
+![Snapshot page showing history and flaky score](<../../.gitbook/assets/test page example 44fb44458d2d5a457bad6eb9d6ddb29c.png>)
 
-_A visual test page with its metrics and change history_
+_A snapshot page with its metrics and change history_
 
-### Open a visual test page
+### Open a snapshot page
 
 Any of these routes get you there:
 
-- From the [Visual tests dashboard](tests-dashboard.md), select a row.
-- From a build review, select the [flaky badge](flaky-test-detection.md) next to a changed visual test.
-- From the [Ignored changes](ignored-changes.md) page, select the visual test a change belongs to.
+- From the [Snapshots dashboard](tests-dashboard.md), select a row.
+- From a build review, select the [flaky badge](flaky-test-detection.md) next to a changed snapshot.
+- From the [Ignored changes](ignored-changes.md) page, select the snapshot a change belongs to.
 
-The page header shows the visual test's name and its status:
+The page header shows the snapshot's name and its status:
 
-- **Ongoing** — the visual test still runs. It appeared in the latest build of its build name.
+- **Ongoing** — the snapshot still runs. It appeared in the latest build of its build name.
 - **Removed** — it did not, so it was deleted, renamed, or skipped.
 
-Once the visual test is [resolved](resolve-flaky-tests.md), a **Resolved** or **Regressed** badge sits next to its status, and the button on the right resolves it, unresolves it, or resolves it again.
+Once the snapshot is [resolved](resolve-flaky-tests.md), a **Resolved** or **Regressed** badge sits next to its status, and the button on the right resolves it, unresolves it, or resolves it again.
 
 ### Choose the period
 
@@ -34,7 +34,7 @@ Every number and chart on the page is computed over a period you pick at the top
 
 ### What counts toward the metrics
 
-Only **auto-approved builds** count. A change on a branch usually means someone changed the UI on purpose; a change on an auto-approved build means the visual test moved on its own.
+Only **auto-approved builds** count. A change on a branch usually means someone changed the UI on purpose; a change on an auto-approved build means the snapshot moved on its own.
 
 - **Pull request builds never count**, even once approved. They still show the [flaky badge](flaky-test-detection.md), which reads these metrics, but they don't add to them.
 - **Pushes to an [auto-approved branch](../platform-fundamentals/baseline-build.md#auto-approved-branches) count** when no pull request is linked to the build. By default, that is your default branch.
@@ -46,15 +46,15 @@ A project that [turns off auto-approval](../platform-fundamentals/baseline-build
 
 | Metric          | What it means                                                                                                                        |
 | --------------- | ------------------------------------------------------------------------------------------------------------------------------------ |
-| **Flakiness**   | A score from 0 to 100: 100 minus the average of stability and consistency. Higher is worse, and Argos flags a visual test as flaky from 35. |
-| **Builds**      | How many auto-approved builds ran the visual test over the period.                                                                          |
+| **Flakiness**   | A score from 0 to 100: 100 minus the average of stability and consistency. Higher is worse, and Argos flags a snapshot as flaky from 35. |
+| **Builds**      | How many auto-approved builds ran the snapshot over the period.                                                                          |
 | **Changes**     | How many of those builds it changed in, ignored changes included.                                                                    |
 | **Stability**   | The share of builds where it did _not_ change. Lower means it changes often.                                                         |
 | **Consistency** | The share of changes that were one-offs. Lower means the same change keeps coming back.                                              |
 
-The chart beside them breaks the same counts down over time, which is what tells a visual test that has _always_ been flaky apart from one that only started recently. A cliff in the chart usually points at the commit that introduced the instability.
+The chart beside them breaks the same counts down over time, which is what tells a snapshot that has _always_ been flaky apart from one that only started recently. A cliff in the chart usually points at the commit that introduced the instability.
 
-In the sidebar, **First change** and **Last change** link to the builds where the visual test first and last changed — regardless of the selected period, so you can find the origin of a long-running flake.
+In the sidebar, **First change** and **Last change** link to the builds where the snapshot first and last changed — regardless of the selected period, so you can find the origin of a long-running flake.
 
 ### Explore the changes
 
@@ -73,42 +73,42 @@ Use the **All** / **Ignored** toggle above the list to switch between every chan
 From the toolbar you can **Ignore** the change you're looking at, exactly as you would from a build review — see [Ignore changes](flaky-test-detection.md#ignore-changes).
 
 {% hint style="info" %}
-Comment pins aren't available in this view. The changes explorer shows a visual test's history rather than one build's review, so comments belong to the visual test as a whole — see below.
+Comment pins aren't available in this view. The changes explorer shows a snapshot's history rather than one build's review, so comments belong to the snapshot as a whole — see below.
 {% endhint %}
 
-### Discuss the visual test with your team
+### Discuss the snapshot with your team
 
-The **Activity** section in the sidebar is the visual test's own conversation, separate from any build review. Use it for what belongs to the visual test rather than to one run: "this one has been flaky since we added the carousel", "waiting on the upstream fix", "safe to ignore until Q3".
+The **Activity** section in the sidebar is the snapshot's own conversation, separate from any build review. Use it for what belongs to the snapshot rather than to one run: "this one has been flaky since we added the carousel", "waiting on the upstream fix", "safe to ignore until Q3".
 
 - **Leave a comment** in the composer at the bottom. Comments are written in Markdown, with `/` slash commands for formatting and **@mentions** to notify a teammate.
 - **Reply** to a comment to start a thread, **react** with an emoji, and **resolve** a thread once it's settled — reopening it if it comes back.
-- The feed opens with when Argos first saw the visual test, then every thread, oldest first.
-- It also records each time the visual test was [resolved](resolve-flaky-tests.md), with the commit or pull request, each time it was unresolved, and each build that caught it flaking again.
+- The feed opens with when Argos first saw the snapshot, then every thread, oldest first.
+- It also records each time the snapshot was [resolved](resolve-flaky-tests.md), with the commit or pull request, each time it was unresolved, and each build that caught it flaking again.
 
-Unlike [build comments](../review-workflow/review-a-build.md#comment-on-exactly-what-changed), a comment on a visual test posts immediately: there's no pending review to batch it into.
+Unlike [build comments](../review-workflow/review-a-build.md#comment-on-exactly-what-changed), a comment on a snapshot posts immediately: there's no pending review to batch it into.
 
-Use the bell in the **Activity** header to **follow** the visual test and get notified of new comments, and of a [regression](resolve-flaky-tests.md#get-notified-when-a-visual-test-regresses) once it is resolved. Commenting or resolving the visual test follows it for you.
+Use the bell in the **Activity** header to **follow** the snapshot and get notified of new comments, and of a [regression](resolve-flaky-tests.md#get-notified-when-a-snapshot-regresses) once it is resolved. Commenting or resolving the snapshot follows it for you.
 
 Leaving comments requires a role that can review — see [Team members & roles](../account-and-access/team-members-and-roles.md).
 
 ### Fix the flakiness with an AI agent
 
-The **Fix with AI** card gives you a prompt to copy into a coding agent working in your repository — Claude Code, Codex, Grok Build (formerly Cursor), or any other. The prompt names the visual test, carries the flakiness Argos measured, and tells the agent how to pull the recurring changes and their screenshots for itself before it starts editing.
+The **Fix with AI** card gives you a prompt to copy into a coding agent working in your repository — Claude Code, Codex, Grok Build (formerly Cursor), or any other. The prompt names the snapshot, carries the flakiness Argos measured, and tells the agent how to pull the recurring changes and their screenshots for itself before it starts editing.
 
 1. Select **Copy prompt**. Use **Preview the prompt** first if you want to read it.
 2. Paste it into your agent, in a session that has access to the repository.
 
-The card expands on its own when the visual test looks flaky. On a stable one there's nothing to fix, so it stays folded into its header — still one click away.
+The card expands on its own when the snapshot looks flaky. On a stable one there's nothing to fix, so it stays folded into its header — still one click away.
 
 For what the agent needs to authenticate and what to expect from it, see [Fix flaky tests with AI agents](fix-flaky-tests-with-ai-agents.md).
 
-### Resolve the visual test once it is fixed
+### Resolve the snapshot once it is fixed
 
-When the fix lands, select **Resolve**, or **Resolve in a commit…** from the menu next to it. Argos then watches the visual test and tells its followers if it flakes again in a build containing the fix. A merged pull request whose description says `Fixes <test ID>` resolves it for you. See [Resolve flaky tests](resolve-flaky-tests.md).
+When the fix lands, select **Resolve**, or **Resolve in a commit…** from the menu next to it. Argos then watches the snapshot and tells its followers if it flakes again in a build containing the fix. A merged pull request whose description says `Fixes <test ID>` resolves it for you. See [Resolve flaky tests](resolve-flaky-tests.md).
 
 ### Read the same data from the API or CLI
 
-Everything on this page is available outside the UI, so you can script it or hand it to an agent. In CLI commands, API paths and MCP tool names, a visual test is a `test`:
+Everything on this page is available outside the UI, so you can script it or hand it to an agent. The CLI, the REST API and the MCP server call it a snapshot test, and their commands, paths and tools name it `test`:
 
 ```bash
 argos test get <testId> --json

@@ -1,10 +1,10 @@
 ---
-description: "Run an automation every day, weekday or week to post or email a summary of the project's activity: builds, approvals, rejections and visual test regressions."
+description: "Run an automation every day, weekday or week to post or email a summary of the project's activity: builds, approvals, rejections and snapshot regressions."
 ---
 
 # Scheduled summaries
 
-A **Schedule** trigger runs a rule at a time you set, with a summary of the project's activity since its previous run: how many builds ran, how many were approved or rejected, and how many visual tests regressed. Use it for a weekly digest by email, or a daily recap in a channel.
+A **Schedule** trigger runs a rule at a time you set, with a summary of the project's activity since its previous run: how many builds ran, how many were approved or rejected, and how many snapshots regressed. Use it for a weekly digest by email, or a daily recap in a channel.
 
 ### Set up a schedule
 
@@ -48,7 +48,7 @@ The summary covers the period since the schedule's previous time: the past week 
 | **Builds** | The builds created in the period. |
 | **Approved** | The builds approved in the period. The approvals Argos makes itself don't count. |
 | **Rejected** | The builds rejected in the period. |
-| **Visual tests regressed** | The visual tests that [regressed](../reliability-and-flakiness/resolve-flaky-tests.md#how-argos-detects-a-regression) in the period. |
+| **Snapshots regressed** | The snapshots that [regressed](../reliability-and-flakiness/resolve-flaky-tests.md#how-argos-detects-a-regression) in the period. |
 
 A Slack, Microsoft Teams or Discord message shows the counts under an **Activity summary** title, with the project and the start of the period, in the schedule's time zone. An email shows the same, with your note above. See [Automation emails](automation-emails.md).
 
@@ -71,7 +71,7 @@ A schedule has no build, so some steps don't run on it, and the add-step menu di
 | `builds` | Builds created in the period. |
 | `approvedBuilds` | Builds approved in the period, the approvals Argos made itself left out. |
 | `rejectedBuilds` | Builds rejected in the period. |
-| `regressedTests` | Visual tests that regressed in the period. |
+| `regressedTests` | Snapshots that regressed in the period. |
 
 A webhook can also subscribe to `activity.summarized` in its settings: it then receives the summaries of every scheduled automation of the projects it covers. See [Webhooks](../integrations/webhooks.md).
 

@@ -175,10 +175,10 @@ The rest opens as sheets. Drag a sheet by its handle to resize it or close it:
 
 On the build overview, **Submit review** sits beside **Review changes** at the bottom of the screen, so you can rule on a build without opening a snapshot.
 
-The phone layout applies under 768px wide, and to a phone held in landscape. Tablets keep the desktop layout. The other pages of the app are laid out for phones too: builds, visual tests, analytics, settings and team pages fit the screen, each breadcrumb opens its menu with one tap, and wide tables scroll inside their box.
+The phone layout applies under 768px wide, and to a phone held in landscape. Tablets keep the desktop layout. The other pages of the app are laid out for phones too: builds, snapshots, analytics, settings and team pages fit the screen, each breadcrumb opens its menu with one tap, and wide tables scroll inside their box.
 
 {% hint style="info" %}
-A few tools stay on a computer: side-by-side view, the overlay color and opacity, the zoom buttons, the image actions (copy link, Markdown embed, download), and journeys. A visual test's page and a shared media show their desktop layout, scaled to the width of the phone.
+A few tools stay on a computer: side-by-side view, the overlay color and opacity, the zoom buttons, the image actions (copy link, Markdown embed, download), and journeys. A snapshot's page and a shared media show their desktop layout, scaled to the width of the phone.
 {% endhint %}
 
 ### Request reviewers

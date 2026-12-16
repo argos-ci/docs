@@ -1,42 +1,42 @@
 ---
-description: See flaky badges, stability scores, and detailed history so you can review changed visual tests in Argos with confidence.
+description: See flaky badges, stability scores, and detailed history so you can review changed snapshots in Argos with confidence.
 ---
 
 # Flaky test detection
 
-Argos flags unstable visual tests so you can decide with confidence. See a flaky badge next to every changed visual test and dive into detailed history and stability scores on a dedicated page.
+Argos flags unstable snapshots so you can decide with confidence. See a flaky badge next to every changed snapshot and dive into detailed history and stability scores on a dedicated page.
 
-![Flaky indicator next to a visual test change](<../../.gitbook/assets/flaky indicator 8b0a3212a9d038be252e87cea60354d8.png>)
+![Flaky indicator next to a snapshot change](<../../.gitbook/assets/flaky indicator 8b0a3212a9d038be252e87cea60354d8.png>)
 
 _Example of the flaky indicator in a build review_
 
 ### View flaky indicators in your build review
 
 1. Open any build in Argos.
-2. Spot the flaky badge beside each changed visual test.
-3. Hover over the badge to see details about the visual test's stability.
+2. Spot the flaky badge beside each changed snapshot.
+3. Hover over the badge to see details about the snapshot's stability.
 
-### Explore the visual test page
+### Explore the snapshot page
 
-Select the flaky badge to open the [visual test page](test-page.md), which gathers everything Argos knows about that one visual test: its flakiness score, how its metrics moved over time, every change it produced, the discussion your team had about it, and a prompt to hand to an AI agent.
+Select the flaky badge to open the [snapshot page](test-page.md), which gathers everything Argos knows about that one snapshot: its flakiness score, how its metrics moved over time, every change it produced, the discussion your team had about it, and a prompt to hand to an AI agent.
 
-### See all flaky visual tests at a glance
+### See all flaky snapshots at a glance
 
-The visual test page focuses on a single visual test. For a project-wide view that ranks every visual test by flakiness score, open the [Visual tests dashboard](tests-dashboard.md).
+The snapshot page focuses on a single snapshot. For a project-wide view that ranks every snapshot by flakiness score, open the [Snapshots dashboard](tests-dashboard.md).
 
 ### Ignore changes
 
 When reviewing a build in Argos, you may encounter changes that are not relevant or are caused by flakiness. You can **ignore a specific change** directly from the UI.
 
-From the build page or the visual test page, select the **Ignore** button next to the change you want to ignore.
+From the build page or the snapshot page, select the **Ignore** button next to the change you want to ignore.
 
 Once ignored, Argos will no longer notify you if this **exact same change** happens again in future builds. This lets you filter out noise while keeping future regressions detectable.
 
-An ignored change still counts toward the visual test's [flakiness metrics](test-page.md#what-counts-toward-the-metrics): ignoring a change silences it, it doesn't fix the visual test.
+An ignored change still counts toward the snapshot's [flakiness metrics](test-page.md#what-counts-toward-the-metrics): ignoring a change silences it, it doesn't fix the snapshot.
 
 #### How Argos recognizes the same change
 
-Each visual change carries a **fingerprint**: a stable signature computed from the shape of its diff. Visually similar diffs on the same visual test produce the same fingerprint, and an ignored change pairs a visual test with a fingerprint — any future diff matching the pair is ignored automatically. The fingerprint absorbs pixel-level noise such as antialiasing but distinguishes genuinely different changes, so ignoring one flaky change never hides a new regression elsewhere in the screenshot. You'll encounter the fingerprint in the [API](https://argos-ci.com/docs/api-reference) and [CLI](../../sdks-reference/argos-command-line-interface-cli.md#silencing-a-flaky-change) as part of a change's identity.
+Each visual change carries a **fingerprint**: a stable signature computed from the shape of its diff. Visually similar diffs on the same snapshot produce the same fingerprint, and an ignored change pairs a snapshot with a fingerprint — any future diff matching the pair is ignored automatically. The fingerprint absorbs pixel-level noise such as antialiasing but distinguishes genuinely different changes, so ignoring one flaky change never hides a new regression elsewhere in the screenshot. You'll encounter the fingerprint in the [API](https://argos-ci.com/docs/api-reference) and [CLI](../../sdks-reference/argos-command-line-interface-cli.md#silencing-a-flaky-change) as part of a change's identity.
 
 The fingerprint comes from the mask, which depends on the [diff settings](../platform-fundamentals/how-argos-detects-visual-differences.md#diff-settings) the screenshot was compared with. After you change them, some ignored changes stop matching and need to be ignored again.
 
