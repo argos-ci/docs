@@ -1,5 +1,5 @@
 ---
-description: "See who did what in your Argos team: members, sign-in settings, API keys, billing, integrations, projects and tests, with how each person signed in and the CLI, MCP client or coding agent they went through."
+description: "See who did what in your Argos team: members, sign-in settings, API keys, billing, integrations, projects and visual tests, with how each person signed in and the CLI, MCP client or coding agent they went through."
 ---
 
 # Audit log
@@ -38,7 +38,7 @@ Go to **Team Settings → Audit log**. Filter it by:
 | Billing        | The [spend limit](../billing-and-subscription/spend-management.md), the subscription cancelled or resumed, the SAML SSO add-on.                                                       |
 | Integrations   | Webhooks, Slack, Discord and Microsoft Teams channels, GitLab, static IP.                                                                                                             |
 | Projects       | Projects created, their settings changed, transferred and deleted, repositories linked and unlinked, project contributors, deployment and custom domains, automations, media deleted. |
-| Tests          | Changes ignored and unignored, tests resolved and unresolved.                                                                                                                         |
+| Visual tests   | Changes ignored and unignored, visual tests resolved and unresolved.                                                                                                                         |
 
 Comments, reviews, uploads and personal account settings are not in the audit log. A build keeps its own reviews.
 

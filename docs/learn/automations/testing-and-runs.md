@@ -10,7 +10,7 @@ Test an action before you save the rule, then check its runs to see what it did 
 
 The panel of a **Post in Slack**, **Post in Microsoft Teams**, **Post in Discord** or **Send an email** step has a test button: **Send test to #design**, or **Send test email**. It sends the step once, as the rule would, so you can check the channel or the email before saving.
 
-* The test uses the project's latest event of the trigger's first event: its latest build for **Build Completed**, its latest reviewed build for **Build Reviewed**, its latest regression for **Test Regressed**, and its last 7 days of activity for a **Schedule**.
+* The test uses the project's latest event of the trigger's first event: its latest build for **Build Completed**, its latest reviewed build for **Build Reviewed**, its latest regression for **Visual Test Regressed**, and its last 7 days of activity for a **Schedule**.
 * The message says it's a test, and ignores the rule's conditions.
 * A test email goes to you only.
 * Nothing is saved and no run is recorded. You can test a rule you haven't saved yet.

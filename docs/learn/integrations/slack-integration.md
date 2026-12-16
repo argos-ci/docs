@@ -12,7 +12,7 @@ The Slack integration is available on Pro and Enterprise plans.
 
 ### What you get
 
-* Slack notifications when a build completes or gets reviewed, when a test regresses, or on a schedule with a summary of the project's activity.
+* Slack notifications when a build completes or gets reviewed, when a visual test regresses, or on a schedule with a summary of the project's activity.
 * Rich previews when pasting an Argos build URL in Slack.
 * Fine-grained control over notifications with [automation conditions](../automations/triggers-and-conditions.md#only-when).
 
@@ -23,7 +23,7 @@ Notifications are driven by [**automations**](../automations/README.md): rules t
 * A build is ready for review.
 * A build waits a day without a review.
 * A build is rejected.
-* A test you resolved regresses.
+* A visual test you resolved regresses.
 * A weekly summary of the project's activity.
 
 Notifications include the build status, the commit with its title and author, the branch, the pull request, and a direct link to the build. See [what a notification shows](../automations/steps.md#what-a-notification-shows).

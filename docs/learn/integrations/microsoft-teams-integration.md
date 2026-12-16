@@ -14,7 +14,7 @@ The Microsoft Teams integration is configured at team level and is available on 
 
 ### What you get
 
-- Teams notifications when a build completes or gets reviewed, when a test regresses, or on a schedule with a summary of the project's activity.
+- Teams notifications when a build completes or gets reviewed, when a visual test regresses, or on a schedule with a summary of the project's activity.
 - Fine-grained control over notifications with [automation conditions](../automations/triggers-and-conditions.md#only-when).
 - Notifications rendered as adaptive cards, with the build status, project, screenshot counts, pull request, commit with its title and author, branch, and a direct link to the build. See [what a notification shows](../automations/steps.md#what-a-notification-shows).
 

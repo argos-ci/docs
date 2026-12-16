@@ -45,7 +45,7 @@ When a channel is removed from the team's settings, the step says so: choose ano
 
 #### What a notification shows
 
-On a build event, Slack, Microsoft Teams and Discord messages carry the same details: the build status and a link to the build, the project, the screenshot counts, the pull request when there is one, the commit, the branch, and the commit's author. On **Build Reviewed**, the status is the review. On **Test Regressed**, the message names the test that regressed and why Argos considers it regressed.
+On a build event, Slack, Microsoft Teams and Discord messages carry the same details: the build status and a link to the build, the project, the screenshot counts, the pull request when there is one, the commit, the branch, and the commit's author. On **Build Reviewed**, the status is the review. On **Visual Test Regressed**, the message names the visual test that regressed and why Argos considers it regressed.
 
 The commit is shown by its short SHA, linked to your repository, followed by its title. On a pull request, it is the pull request's head commit, the one that was pushed, rather than the merge commit GitHub Actions checks out.
 
@@ -113,13 +113,13 @@ A run waiting at a **Delay** or a **Wait for review** is cancelled when:
 * a newer build of the same pull request replaces its build;
 * you pause or delete the rule;
 * you remove the step it waits at;
-* its build is deleted, or its test is no longer regressed.
+* its build is deleted, or its visual test is no longer regressed.
 
 Other edits apply: when the wait ends, the run goes on with the rule as you last saved it.
 
 ### Which steps run on which trigger
 
-| Step | Build Completed | Build Reviewed | Test Regressed | Schedule |
+| Step | Build Completed | Build Reviewed | Visual Test Regressed | Schedule |
 | --- | --- | --- | --- | --- |
 | **Post in Slack**, **Post in Microsoft Teams**, **Post in Discord** | Yes | Yes | Yes | Yes |
 | **Call a webhook** | Yes | Yes | Yes | Yes |

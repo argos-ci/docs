@@ -82,14 +82,14 @@ When you create an API key, keep **Standard**, the default, or choose **Advanced
 | ------------------- | ------------------ | ---------------------------------------------------------------- |
 | `builds:write`      | Upload builds      | Create, update and finalize builds and their screenshots.        |
 | `deployments:write` | Upload deployments | Create and finalize deployments.                                 |
-| `projects:read`     | Read projects      | Read builds, screenshot diffs, tests and deployments.            |
+| `projects:read`     | Read projects      | Read builds, screenshot diffs, visual tests and deployments.     |
 | `media:read`        | Read media         | Read the images and videos uploaded to the projects.             |
 | `media:write`       | Upload media       | Upload images and videos, and delete the ones already uploaded.  |
 
 An API key limited to what it is used for does less harm if it leaks. Under **Advanced**, keep:
 
 * **Upload builds** to upload builds from CI, and **Upload deployments** to [deploy](../deployments/README.md) too.
-* **Read projects** to read builds, tests and deployments, for example with the [Argos CLI](../../sdks-reference/argos-command-line-interface-cli.md#inspecting-builds-and-tests) or an AI agent.
+* **Read projects** to read builds, visual tests and deployments, for example with the [Argos CLI](../../sdks-reference/argos-command-line-interface-cli.md#inspecting-builds-and-tests) or an AI agent.
 * **Upload media** to [upload or delete standalone media](../media/standalone-media-upload.md), and **Read media** to read it.
 * Both **Read projects** and **Upload builds** for [`argos baseline download`](../../sdks-reference/argos-command-line-interface-cli.md#downloading-screenshots-and-baselines).
 

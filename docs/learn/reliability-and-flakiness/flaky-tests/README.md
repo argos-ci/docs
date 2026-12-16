@@ -7,7 +7,7 @@ description: A playbook for tackling visual flakiness, with detection, ignoring 
 The most reliable visual test suite is one where flakiness is fixed at the source. This playbook covers the strategies that make screenshots deterministic — from waiting for loading to freezing dynamic values.
 
 {% hint style="info" %}
-Argos also detects and filters flakiness for you: see [Flaky test detection](../flaky-test-detection.md) for flaky badges, ignore, and auto-ignore, and the [Tests dashboard](../tests-dashboard.md) for a project-wide ranking.
+Argos also detects and filters flakiness for you: see [Flaky test detection](../flaky-test-detection.md) for flaky badges, ignore, and auto-ignore, and the [Visual tests dashboard](../tests-dashboard.md) for a project-wide ranking.
 {% endhint %}
 
 ### Common causes
