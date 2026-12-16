@@ -284,7 +284,7 @@ This setup does not support [tokenless authentication](github-actions-authentica
 7. Select **Create a new project** at the top right.
 8. Select **Continue with GitHub (no-content access)**.
 
-![Argos GitHub app without content access](<../../.gitbook/assets/create project 97d56ce76dfd351b29e727076e01021c.jpg>)
+![The Create a new Project page with the Continue with GitHub (no-content access) button](<../../.gitbook/assets/create project 97d56ce76dfd351b29e727076e01021c.jpg>)
 
 9. Choose the repository you want to connect.
 

@@ -10,7 +10,7 @@ To add visual testing to [WebdriverIO](https://webdriver.io/), the Node.js test 
 
 * **Baselines from your Git history.** There are no reference images to commit or update.
 * **Review on the pull request.** Visual changes become a pull request check that your team [approves or rejects](../learn/review-workflow/review-a-build.md).
-* **Flaky test detection.** Argos [flags unstable tests](../learn/reliability-and-flakiness/flaky-test-detection.md) with a flaky badge and a stability score.
+* **Flaky test detection.** Argos [flags unstable tests](../learn/reliability-and-flakiness/flaky-test-detection.md) with a flakiness score.
 
 ### Prerequisites
 

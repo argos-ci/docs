@@ -48,7 +48,7 @@ You can also use a [Project Access Token](https://docs.gitlab.com/ee/user/projec
 4. Select **Continue with GitLab**.
 5. Pick your GitLab organization and the desired repository. The new project appears in your projects list.
 
-![Configure GitLab in Argos](<../../.gitbook/assets/argos create new project ab30905e08e499062fcc221cdb79f779.png>)
+![The Create a new Project page with the Continue with GitLab button](<../../.gitbook/assets/argos create new project ab30905e08e499062fcc221cdb79f779.png>)
 {% endstep %}
 {% endstepper %}
 

@@ -1,24 +1,23 @@
 ---
-description: See flaky badges, stability scores, and detailed history so you can review changed snapshots in Argos with confidence.
+description: See flakiness scores, recurring changes, and detailed history so you can review changed snapshots in Argos with confidence.
 ---
 
 # Flaky test detection
 
-Argos flags unstable snapshots so you can decide with confidence. See a flaky badge next to every changed snapshot and dive into detailed history and stability scores on a dedicated page.
+Argos flags unstable snapshots so you can decide with confidence. The build review shows how flaky each changed snapshot is and how often its change came back, and a dedicated page holds the full history.
 
-![Flaky indicator next to a snapshot change](<../../.gitbook/assets/flaky indicator 8b0a3212a9d038be252e87cea60354d8.png>)
+<figure><img src="../../.gitbook/assets/flaky indicator 8b0a3212a9d038be252e87cea60354d8.png" alt="The Change section calling a change flaky, above the Snapshot insights section with a flakiness score of 71" width="336"><figcaption><p><em>The flakiness of a changed snapshot in a build review</em></p></figcaption></figure>
 
-_Example of the flaky indicator in a build review_
+### See flakiness in your build review
 
-### View flaky indicators in your build review
-
-1. Open any build in Argos.
-2. Spot the flaky badge beside each changed snapshot.
-3. Hover over the badge to see details about the snapshot's stability.
+1. Open a build in Argos and select a changed snapshot.
+2. Open the **Snapshot** tab of the right sidebar.
+3. Read the **Change** section: **Occurrences** counts the auto-approved builds that showed this exact change in the last seven days. Above one, Argos calls the change flaky and safe to ignore.
+4. Read the **Snapshot insights** section: the flakiness score of the snapshot, with the builds, changes, stability, and consistency behind it.
 
 ### Explore the snapshot page
 
-Select the flaky badge to open the [snapshot page](test-page.md), which gathers everything Argos knows about that one snapshot: its flakiness score, how its metrics moved over time, every change it produced, the discussion your team had about it, and a prompt to hand to an AI agent.
+Select **See all** in the **Snapshot insights** section to open the [snapshot page](test-page.md), which gathers everything Argos knows about that one snapshot: its flakiness score, how its metrics moved over time, every change it produced, the discussion your team had about it, and a prompt to hand to an AI agent.
 
 ### See all flaky snapshots at a glance
 

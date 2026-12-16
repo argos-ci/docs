@@ -8,7 +8,7 @@ Tags let you categorize screenshots so you can quickly filter a build down to th
 
 ### Filtering by tags in the UI
 
-![Filter button](<../../.gitbook/assets/filter button 2 3476f14b8e3670b8e55d112ce91efa7b.png>)
+![The snapshot list filtered by a snapshot tag, with the filter menu open on the test tags](<../../.gitbook/assets/filter button 2 3476f14b8e3670b8e55d112ce91efa7b.png>)
 
 1. Open a build in Argos.
 2. Click the **Filter button**.
