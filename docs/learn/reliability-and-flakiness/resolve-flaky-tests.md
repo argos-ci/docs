@@ -72,7 +72,7 @@ Asking an agent to fix the visual test? Tell it to write `Fixes <test ID>` in it
 
 ### Resolve a visual test from the CLI, the API, or an agent
 
-The CLI, the API and the MCP server call a visual test a `test`:
+In CLI commands, API paths and MCP tool names, a visual test is a `test`:
 
 ```bash
 argos test resolve <testId> --commit <sha> --project owner/project

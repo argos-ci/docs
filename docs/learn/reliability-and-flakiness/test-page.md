@@ -108,7 +108,7 @@ When the fix lands, select **Resolve**, or **Resolve in a commit…** from the m
 
 ### Read the same data from the API or CLI
 
-Everything on this page is available outside the UI, so you can script it or hand it to an agent. The CLI, the API and the MCP server call a visual test a `test`:
+Everything on this page is available outside the UI, so you can script it or hand it to an agent. In CLI commands, API paths and MCP tool names, a visual test is a `test`:
 
 ```bash
 argos test get <testId> --json
