@@ -18,7 +18,7 @@ _A snapshot page with its metrics and change history_
 Any of these routes get you there:
 
 - From the [Snapshots dashboard](tests-dashboard.md), select a row.
-- From a build review, select the [flaky badge](flaky-test-detection.md) next to a changed snapshot.
+- From a build review, select **See all** in the [Snapshot insights](flaky-test-detection.md) section of the sidebar.
 - From the [Ignored changes](ignored-changes.md) page, select the snapshot a change belongs to.
 
 The page header shows the snapshot's name and its status:
@@ -36,7 +36,7 @@ Every number and chart on the page is computed over a period you pick at the top
 
 Only **auto-approved builds** count. A change on a branch usually means someone changed the UI on purpose; a change on an auto-approved build means the snapshot moved on its own.
 
-- **Pull request builds never count**, even once approved. They still show the [flaky badge](flaky-test-detection.md), which reads these metrics, but they don't add to them.
+- **Pull request builds never count**, even once approved. They still show the [Snapshot insights](flaky-test-detection.md), which read these metrics, but they don't add to them.
 - **Pushes to an [auto-approved branch](../platform-fundamentals/baseline-build.md#auto-approved-branches) count** when no pull request is linked to the build. By default, that is your default branch.
 - **Ignored changes still count.** Ignoring a change hides it from reviews and notifications, not from the metrics: an ignored flake is still a flake. The score drops once the change stops coming back and falls out of the period.
 
