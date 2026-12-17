@@ -80,7 +80,7 @@ The diff viewer offers several ways to compare a snapshot:
 * **Split view** — baseline and changes side by side. This is the default.
 * **Single view** — one image at a time, switching between **Baseline** and **Changes**.
 * **Changes overlay** — changed pixels are highlighted with a red overlay. Toggle it on and off, and customize its color and opacity from the toolbar.
-* **Layout shift** — when content only moved, the overlay leaves it out and outlines each moved block with how far it went. See [Layout shifts](../platform-fundamentals/how-argos-detects-visual-differences.md#layout-shifts).
+* **Layout shift** — when content moved, line up the two screenshots so it sits side by side, with a blank where rows were added or removed. Turn it off to see the screenshots as they were captured. See [Layout shifts](../platform-fundamentals/how-argos-detects-visual-differences.md#layout-shifts).
 * **Highlight and navigate changes** — flash the changed regions and jump from one to the next.
 * **Fit or expand** — fit the screenshot to the screen or inspect it at full size; zoom and pan stay in sync between the baseline and changes panes.
 * **ARIA view** — when a snapshot has an [ARIA snapshot](../how-to-guides/visual-coverage/adding-aria-snapshots-manually.md), switch between the screenshot and its accessibility tree.
@@ -137,7 +137,7 @@ Press `?` on a build page to see the full list of shortcuts. The ones you'll use
 | `⇧` `←` / `⇧` `→` | Go to the previous / next step of the journey |
 | `S`               | Toggle side-by-side view                      |
 | `D`               | Toggle the changes overlay                    |
-| `⇧` `D`           | Toggle the layout shift outlines              |
+| `⇧` `D`           | Toggle the layout shift view                  |
 | `H`               | Highlight the changed regions                 |
 | `J` / `K`         | Go to the previous / next change              |
 | `G`               | Expand or collapse a group of similar changes |
