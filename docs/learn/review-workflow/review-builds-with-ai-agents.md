@@ -55,6 +55,19 @@ The `$argos-pr-review` skill contains the detailed review workflow. The `$argos-
 {% endstep %}
 {% endstepper %}
 
+### Start from the build page
+
+When an agent is installed on your computer, you can hand it a build from Argos. Open the build and select the **Hand to an agent** button in the header:
+
+* **Review build** asks the agent to review the build against its pull request.
+* **Handle comments** asks the agent to make the changes reviewers asked for in their comments, then to reply to them. The agent needs your repository for this one.
+
+![The Hand to an agent menu, open on the agents that can review the build](../../.gitbook/assets/review-agent-menu.png)
+
+The first two rows go to the agent you used last. To pick another one, use **Review build with…** or **Handle comments with…**: they open Claude, Codex or Grok Build (formerly Cursor), or copy the prompt for any other agent. The agent opens with the prompt typed in but not sent, so you can add to it first.
+
+The button is there when you are signed in and the build can be reviewed.
+
 ### What the agent does
 
 The agent will inspect the pull request, find the Argos build from the pull request status check or Argos comment, and use Argos build data to understand the visual changes.

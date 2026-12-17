@@ -238,7 +238,7 @@ When a banner appears or an element grows, everything below it moves. Argos tell
 
 ![A banner added 88 px to the page: the baseline is left blank beside it, and the rest of the page lines up](../../.gitbook/assets/review-layout-shift.png)
 
-Press `⇧` `D`, or turn off **Layout shift** in the toolbar, to see the original screenshots.
+Press `⇧` `D`, or turn off **Layout shift** in the bar under the snapshot, to see the original screenshots.
 
 Blocks that moved sideways are outlined in both panes, with the direction and distance they moved, such as ← 8 px. When the screenshots can't be lined up, for example because two columns moved by different amounts, every moved block is outlined instead.
 
