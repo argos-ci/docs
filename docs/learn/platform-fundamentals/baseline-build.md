@@ -47,21 +47,21 @@ When you push directly to a baseline branch that isn't auto-approved, as in a tr
 
 ### Check whether a build can be a baseline
 
-Every completed build shows whether it's **eligible to become a baseline** for future builds. Look for the baseline-eligibility chip next to the build status on the build page, in the [Builds list](../review-workflow/builds-list.md), and in the build's **Info** panel:
+Every completed build shows whether it's **eligible to become a baseline** for future builds. Hover its status on the build page, or its baseline-eligibility chip in the [Builds list](../review-workflow/builds-list.md):
 
 * **Eligible as baseline** — "This build is eligible to be used as a baseline by future builds."
 * **Not eligible as baseline** — "This build is not eligible to be used as a baseline by future builds."
 
-![The baseline eligibility chip and its explanation on the build page](../../.gitbook/assets/baseline-eligibility-chip.png)
+![The status of a build hovered, saying the build is not eligible as a baseline and why](../../.gitbook/assets/baseline-eligibility-chip.png)
 
-When a build isn't eligible, the **Baseline eligibility** section of the Info panel lists which criteria it failed to meet.
+When a build isn't eligible, both list the criteria it failed to meet. So does the **Baseline eligibility** row in the [details of the build](../review-workflow/review-a-build.md#find-the-details-of-a-build).
 
-![The Baseline eligibility section in the build Info panel listing the unmet criteria](../../.gitbook/assets/baseline-eligibility-info-panel.png)
+![The Baseline eligibility row in the details of a build, listing the unmet criteria](../../.gitbook/assets/baseline-eligibility-info-panel.png)
 
 {% hint style="info" %}
-The chip appears once a build is complete, and it reflects the build on its own. The comparison-dependent criteria — matching build name, mode, and commit ancestry — depend on the build being compared, so Argos evaluates them when a new build looks for its baseline.
+Eligibility appears once a build is complete, and it reflects the build on its own. The comparison-dependent criteria — matching build name, mode, and commit ancestry — depend on the build being compared, so Argos evaluates them when a new build looks for its baseline.
 
-The chip also requires approval, which Argos [waives](#when-the-baseline-must-be-approved) when the new build's baseline branch is auto-approved, for a [stacked pull request](../review-workflow/stacked-pull-requests.md), and for a build named with `ARGOS_REFERENCE_COMMIT`. A build marked not eligible only because it isn't approved can still become a baseline that way.
+Eligibility also requires approval, which Argos [waives](#when-the-baseline-must-be-approved) when the new build's baseline branch is auto-approved, for a [stacked pull request](../review-workflow/stacked-pull-requests.md), and for a build named with `ARGOS_REFERENCE_COMMIT`. A build marked not eligible only because it isn't approved can still become a baseline that way.
 {% endhint %}
 
 ### The baseline branch

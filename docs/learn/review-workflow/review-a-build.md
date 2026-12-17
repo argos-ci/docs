@@ -21,7 +21,28 @@ You can open a build from several places:
 * The [pull request comment](pull-request-comments.md) Argos posts on your PR.
 * The [Argos status check](summary-checks.md) on your commit or pull request.
 
+The build opens on its **overview**: its status, what changed, its deployment, its reviewers and its activity. Select **Review changes**, or press `↵`, to go through the snapshots. To come back to the overview, select the home button above the snapshot list.
+
 The build page shows each screenshot with its **baseline** (the reference) next to the **changes** (the new screenshot), and highlights the visual diff between them. See [How Argos detects visual differences](../platform-fundamentals/how-argos-detects-visual-differences.md) for how the diff is computed, and use [Tags](tags.md) or the [Language filter](tags.md#filter-by-language) to narrow the screenshot list down to what you care about.
+
+### Find the details of a build
+
+The **Context** card of the overview says what the build ran on and what it was compared to: the framework, the browsers, the viewports and the color schemes of its snapshots, its branch, and the branch and the number of its [baseline build](../platform-fundamentals/baseline-build.md).
+
+Select **More details** at the bottom of the card to see the rest:
+
+* **Created**, **Completed** and **Processed**: when the build started, when its upload finished and when Argos finished comparing it, with how long each step took.
+* **Name** and **Mode**: its [build name](../how-to-guides/ci-pipelines/monorepos-setup.md) and its [build mode](../platform-fundamentals/build-modes.md).
+* **Pull request**, **Base commit** and **Changes commit**: the code the build compares. **Base branch** is there too when Argos can tell where it comes from, such as the pull request or the project settings.
+* **Tests status**: whether your tests passed, when your SDK reports it.
+* **Baseline eligibility**: whether the next builds can be [compared to this one](../platform-fundamentals/baseline-build.md#check-whether-a-build-can-be-a-baseline), and why not.
+* **Total screenshots**, and the shards of a [parallel build](../how-to-guides/ci-pipelines/parallel-testing-sharding.md).
+
+![The Context card of a build with More details open](../../.gitbook/assets/review-build-details.png)
+
+Argos remembers whether you left **More details** open.
+
+A build that is still running, failed or expired has no overview. Its details are in the **Info** tab, next to its **Snapshots** tab.
 
 ### Snapshot statuses
 
@@ -41,6 +62,14 @@ While Argos is still comparing a snapshot, the CLI and the API report it as `pen
 
 A build concludes with **Changes detected**, and waits for a review, when at least one snapshot is changed, added, or removed. The other statuses never ask for one. A [subset build](../how-to-guides/ci-pipelines/subset-builds.md) runs only part of your tests, so a missing snapshot may come from a test that didn't run: it lists removed snapshots under **Skipped**, and they don't count as changes.
 
+#### Jump to a status
+
+The button above the snapshot list, such as **10 snapshots**, counts the snapshots of the build. Select it to see how many have each status, and to jump to the first one of a status.
+
+![The menu that counts the snapshots of each status, with the key that jumps to it](../../.gitbook/assets/review-status-menu.png)
+
+The keys `1` to `7` do the same without opening the menu. See [Keyboard shortcuts](#keyboard-shortcuts).
+
 #### Added and removed snapshots
 
 An added snapshot has nothing to compare with: the baseline pane says **New screenshot**, and the changes pane shows the snapshot. A removed snapshot is the reverse: the baseline pane shows it, and the changes pane says **Removed screenshot**.
@@ -51,7 +80,7 @@ In an [orphan build](../platform-fundamentals/baseline-build.md#orphan-builds), 
 
 ### Choose how the snapshot list is shown
 
-The **Display options** button, next to the filter button at the top of the build sidebar, changes how the snapshot list is laid out. Your choices are kept in your browser and apply to every build.
+The **Display options** button, next to the filter button above the snapshot list, changes how the snapshot list is laid out. Your choices are kept in your browser and apply to every build.
 
 * **Group by**: **Status**, the default, lists snapshots in one section per status, changes first. **Test** lists them in one section per test.
 * **Show**: **Screenshots** shows a thumbnail of each snapshot. **Names** shows a compact list of their names, to scan a large build at a glance.
@@ -75,15 +104,39 @@ Similar changes are not stacked when grouping by test: they usually come from di
 
 ### Compare baseline and changes
 
-The diff viewer offers several ways to compare a snapshot:
+#### Choose a view
 
-* **Split view** — baseline and changes side by side. This is the default.
-* **Single view** — one image at a time, switching between **Baseline** and **Changes**.
-* **Changes overlay** — changed pixels are highlighted with a red overlay. Toggle it on and off, and customize its color and opacity from the toolbar.
-* **Layout shift** — when content moved, line up the two screenshots so it sits side by side. See [Layout shifts](../platform-fundamentals/how-argos-detects-visual-differences.md#layout-shifts).
-* **Highlight and navigate changes** — flash the changed regions and jump from one to the next.
-* **Fit or expand** — fit the screenshot to the screen or inspect it at full size; zoom and pan stay in sync between the baseline and changes panes.
-* **ARIA view** — when a snapshot has an [ARIA snapshot](../how-to-guides/visual-coverage/adding-aria-snapshots-manually.md), switch between the screenshot and its accessibility tree.
+The view menu, at the top right of the snapshot, is named after the current view. It offers:
+
+* **Side by side**, the default: the baseline and the changes next to each other. Zoom and pan stay in sync between the two.
+* **Baseline** or **Changes**: one side alone.
+* **Onion skin**: the changes laid over the baseline, with a slider to fade from one to the other.
+* **Swipe**: both sides in one frame, with a handle to drag across.
+
+**Onion skin** and **Swipe** need a screenshot on both sides, so they are unavailable for an added or a removed snapshot and for a text file.
+
+![The view menu, with the key of each view](../../.gitbook/assets/review-view-menu.png)
+
+#### Adjust the display
+
+The **Display settings** button, next to the view menu, holds what you set once and rarely change:
+
+* **Fit to screen**: fit the screenshot to the pane, or show it at full size.
+* **ARIA snapshot**: show the accessibility tree in place of the screenshot, when the snapshot has an [ARIA snapshot](../how-to-guides/visual-coverage/adding-aria-snapshots-manually.md).
+* **Comments**: show or hide the comments pinned to the screenshot.
+* **Changes overlay**: the color and the opacity of the overlay.
+
+![The display settings: fit to screen, comments, and the color and opacity of the changes overlay](../../.gitbook/assets/review-display-settings.png)
+
+#### Find what changed
+
+The bar under the snapshot starts with the tools that point at the changes:
+
+* **Changes overlay**: highlight the pixels that changed.
+* **Layout shift**: when content moved, line up the two screenshots so it sits side by side. See [Layout shifts](../platform-fundamentals/how-argos-detects-visual-differences.md#layout-shifts).
+* **Previous change**, **Highlight changes** and **Next change**: go from one change to the next, or flash them all.
+
+The rest of the bar is for your verdict: comment, ignore the change, reject it or accept it.
 
 ### Read the screenshot description
 
@@ -135,17 +188,25 @@ Press `?` on a build page to see the full list of shortcuts. The ones you'll use
 | `↑` / `↓`         | Go to the previous / next snapshot            |
 | `←` / `→`         | Show only the baseline / only the changes     |
 | `⇧` `←` / `⇧` `→` | Go to the previous / next step of the journey |
+| `1`               | Go to the first test failure                  |
+| `2`               | Go to the first changed snapshot              |
+| `3` / `4`         | Go to the first added / removed snapshot      |
+| `5`               | Go to the first unchanged snapshot            |
+| `6`               | Go to the first retried failure               |
+| `7`               | Go to the first ignored snapshot              |
 | `S`               | Toggle side-by-side view                      |
+| `O` / `W`         | Show the onion skin / swipe view              |
 | `D`               | Toggle the changes overlay                    |
 | `⇧` `D`           | Toggle the layout shift view                  |
 | `H`               | Highlight the changed regions                 |
 | `J` / `K`         | Go to the previous / next change              |
 | `G`               | Expand or collapse a group of similar changes |
 | `Space`           | Toggle fit to screen                          |
+| `L`               | Toggle the ARIA snapshot                      |
 | `Y` / `N`         | Mark a change as accepted / rejected          |
 | `I`               | Ignore a flaky change                         |
 | `C`               | Toggle the comment tool                       |
-| `↵`               | Open the review popover                       |
+| `↵`               | Start the review from the overview            |
 
 ### Review on a phone
 
@@ -183,14 +244,14 @@ A few tools stay on a computer: side-by-side view, the overlay color and opacity
 
 ### Request reviewers
 
-Use the **Reviewers** section in the build sidebar to request the people you want to weigh in.
+Use the **Reviewers** section to request the people you want to weigh in. It is on the overview of the build, and in the **Review** tab of the sidebar while you go through the snapshots.
 
 1. In the **Reviewers** section, click the **+** button (**Add reviewer**).
 2. Search for and select one or more project members.
 
 You can request several reviewers, add or remove them at any time, and each reviewer's verdict is tracked **individually** — a new review never overwrites someone else's.
 
-![Requesting reviewers from the Reviewers section in the build sidebar](../../.gitbook/assets/review-request-reviewers.png)
+![Requesting reviewers from the Reviewers section in the Review tab of the sidebar](../../.gitbook/assets/review-request-reviewers.png)
 
 Each reviewer shows one of the following states:
 
@@ -213,7 +274,7 @@ Comment reviews and pending requests don't affect the outcome. To unblock a reje
 
 ### Submit a review
 
-Open the review popover from the build header and choose one of three actions:
+Select **Submit review** in the build header and choose one of three actions:
 
 * **Comment** — submit feedback without approving or rejecting.
 * **Reject** — reject the changes.
@@ -223,11 +284,11 @@ Add an optional summary in the **Add review summary…** field, written in Markd
 
 ![The review popover with the review summary field and Comment, Reject, and Approve actions](../../.gitbook/assets/review-popover.png)
 
-As you work through a build, a review-progress chip (for example, **2 / 3 reviewed**) tracks how many changes you've reviewed so far.
+As you work through a build, the **Submit review** button counts the changes you've reviewed so far, such as **2/8**. Hover it to see how many you rejected.
 
 #### Accept or reject each change
 
-While you go through a build, mark each change as accepted (`Y`) or rejected (`N`). Marked changes move to the **Accepted** and **Rejected** groups of the snapshot list, and the review-progress chip counts them. A mark only records your decision on that change: it doesn't change the build's status.
+While you go through a build, mark each change as accepted (`Y`) or rejected (`N`). Marked changes move to the **Accepted** and **Rejected** groups of the snapshot list, and the **Submit review** button counts them. A mark only records your decision on that change: it doesn't change the build's status.
 
 Your marks are saved with your review when you submit it:
 
