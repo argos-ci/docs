@@ -495,6 +495,7 @@ Each ARIA snapshot counts as an additional screenshot for billing.
 * `options.beforeScreenshot`: Run a function before taking the screenshot. When using viewports, this function will run before taking screenshots on each viewport.
 * `options.afterScreenshot`: Run a function after taking the screenshot. When using viewports, this function will run after taking screenshots on each viewport.
 * `options.tag`: Tag or array of tags to attach to the screenshot for filtering in Argos.
+* `options.locale`: Language of the page, as a BCP 47 language tag such as `"de"` or `"fr-CH"`, to [filter by language](../learn/review-workflow/tags.md#filter-by-language) in Argos. Defaults to the `lang` attribute of the `<html>` element.
 * `options.description`: Text that tells reviewers what the screenshot shows or what to check. It appears in the [build sidebar](../learn/review-workflow/review-a-build.md#read-the-screenshot-description), with line breaks kept and URLs and `#123` references linked.
 
 Playwright test tags (from `test.describe` or `test` annotations) are automatically captured in the metadata.
