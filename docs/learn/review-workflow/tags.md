@@ -1,5 +1,5 @@
 ---
-description: Categorize and filter screenshots by tag so you can focus a build review on the changes you care about.
+description: Categorize and filter screenshots by tag or by language so you can focus a build review on the changes you care about.
 ---
 
 # Tags
@@ -90,3 +90,29 @@ await argosScreenshot(page, "homepage", {
 await browser.close();
 ```
 {% endcode %}
+
+### Filter by language
+
+To review a multilingual site one language at a time, use the **Language** filter instead of a tag per language. It is in the same filter menu as tags, and the **Metadata** panel of a snapshot shows its language.
+
+The Playwright, Puppeteer, Cypress, Storybook, and Vitest SDKs read the language from the `lang` attribute of the page when they take the screenshot:
+
+```html
+<html lang="de">
+```
+
+The browser's own language, such as Playwright's `locale` setting, is not used.
+
+If your site keeps the same `lang` in every language, set the language yourself:
+
+* **Playwright, Puppeteer, and Cypress**: pass the `locale` option, a [BCP 47 language tag](https://developer.mozilla.org/en-US/docs/Glossary/BCP_47_language_tag) such as `de` or `fr-CH`.
+
+  ```ts
+  await argosScreenshot(page, "homepage", { locale: "de" });
+  ```
+* **Storybook**: set `lang` from your locale global. See [Filter modes by language](../how-to-guides/visual-coverage/storybook-story-modes.md#filter-modes-by-language).
+* **Vitest**: set `document.documentElement.lang` in your test before the screenshot. Vitest's test page is in `en` by default.
+
+{% hint style="info" %}
+**The Language filter doesn't show?** It appears when the snapshots of a build have at least two languages. Check the language in the **Metadata** panel of a snapshot. If there is none, add `lang` to your pages or update your SDK: the language is recorded from `@argos-ci/playwright` 8.1.0, `@argos-ci/puppeteer` 7.1.0, `@argos-ci/cypress` 8.1.0, `@argos-ci/storybook` 7.1.4, and `@argos-ci/vitest` 0.12.5.
+{% endhint %}

@@ -21,7 +21,7 @@ You can open a build from several places:
 * The [pull request comment](pull-request-comments.md) Argos posts on your PR.
 * The [Argos status check](summary-checks.md) on your commit or pull request.
 
-The build page shows each screenshot with its **baseline** (the reference) next to the **changes** (the new screenshot), and highlights the visual diff between them. See [How Argos detects visual differences](../platform-fundamentals/how-argos-detects-visual-differences.md) for how the diff is computed, and use [Tags](tags.md) to filter the screenshot list down to what you care about.
+The build page shows each screenshot with its **baseline** (the reference) next to the **changes** (the new screenshot), and highlights the visual diff between them. See [How Argos detects visual differences](../platform-fundamentals/how-argos-detects-visual-differences.md) for how the diff is computed, and use [Tags](tags.md) or the [Language filter](tags.md#filter-by-language) to narrow the screenshot list down to what you care about.
 
 ### Snapshot statuses
 

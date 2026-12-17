@@ -44,6 +44,7 @@ To enable autocompletion, type checking, and schema validation in editors like V
 | `viewport`          | [Viewport](screenshot-metadata.md#viewport)?                    | The viewport dimensions when the screenshot was taken.                                  |
 | `colorScheme`       | `"light" \| "dark"`                                             | The color scheme when the screenshot was taken.                                         |
 | `mediaType`         | `"screen" \| "print"`                                           | The media type when the screenshot was taken.                                           |
+| `locale`            | `string?`                                                       | The language of the page, as a BCP 47 language tag (`en`, `fr-CH`).                     |
 | `test`              | [Test](screenshot-metadata.md#test)?                            | Information about the test that generated the screenshot.                               |
 | `browser`           | [Browser](screenshot-metadata.md#browser)?                      | The browser that generated the screenshot.                                              |
 | `automationLibrary` | [Automation library](screenshot-metadata.md#automation-library) | The automation library that generated the screenshot. _(Required)_                      |

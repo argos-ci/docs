@@ -244,6 +244,39 @@ That story will now ignore light mobile mode but still apply any other inherited
 
 If every mode that applies to a story is disabled, Argos captures nothing for that story, including the screenshots taken with `argosScreenshot` in its play function. The story's test still runs. To leave out stories that don't use modes, see [Choose which stories are captured](../../../sdks-reference/storybook.md#choose-which-stories-are-captured).
 
+### Filter modes by language
+
+If your modes set a locale, you can [filter a build by language](../../review-workflow/tags.md#filter-by-language). Argos reads the language from the `lang` attribute of the `<html>` element, which Storybook sets to `en` whatever the mode. Update it from your locale global with a decorator:
+
+{% code title=".storybook/preview.ts" %}
+```ts
+// Replace your-framework with the framework you are using, e.g. react-vite, nextjs, nextjs-vite, etc.
+import type { Preview } from "@storybook/your-framework";
+
+const preview: Preview = {
+  decorators: [
+    (Story, { globals }) => {
+      document.documentElement.lang = globals.locale ?? "en";
+      return Story();
+    },
+  ],
+  parameters: {
+    argos: {
+      modes: {
+        english: { locale: "en" },
+        german: { locale: "de" },
+        "swiss french": { locale: "fr-CH" },
+      },
+    },
+  },
+};
+
+export default preview;
+```
+{% endcode %}
+
+This example uses a global named `locale`, like [`storybook-i18n`](https://www.npmjs.com/package/storybook-i18n). If yours has another name, change it in both places.
+
 ### Working with baselines
 
 Each mode name corresponds to a separate baseline in Argos. If you rename a mode, it’s treated as entirely new. If you alter the internals of a mode (like changing the viewport from “compact” to “ultra-compact”) without renaming it, Argos still compares the new screenshot against the old baselines for that mode name.
