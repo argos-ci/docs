@@ -230,31 +230,22 @@ Moving from `threshold: 0.5`, or from no threshold, to `standard` changes nothin
 
 ### Layout shifts
 
-When an element grows or a banner appears, everything below it moves. Compared pixel by pixel, the whole page then differs, although only one thing changed. Argos tells the content that moved apart from the content that changed.
+When a banner appears or an element grows, everything below it moves. Argos tells what moved apart from what changed, and the [build page](../review-workflow/review-a-build.md) lines up the two screenshots:
 
-While it compares two screenshots, iris looks for blocks that appear at another place in the new screenshot. A block counts as moved only when none of its pixels would count as changed there, so a move is never guessed.
+* **Moved content sits side by side.** A hatched blank fills the space where rows were added or removed, with its height, such as **88 px added**.
+* **Only real changes are highlighted.** Content that only moved is left out of the overlay, the change highlights and the change navigation.
+* **The result stays the same.** The score, the [fingerprint](../reliability-and-flakiness/flaky-test-detection.md#how-argos-recognizes-the-same-change) and the status still count every changed pixel, so a snapshot whose content only moved still needs review.
 
-When movement explains part of a diff, the [build page](../review-workflow/review-a-build.md) lines up the two screenshots, as the split view of a text diff lines up two files:
+![A banner added 88 px to the page: the baseline is left blank beside it, and the rest of the page lines up](../../.gitbook/assets/review-layout-shift.png)
 
-* **Moved content sits side by side.** Where one screenshot has rows the other lacks, the other is left blank for as many rows. The blank is hatched and labelled with its height, such as **88 px added** in the baseline or **88 px removed** in the changes, and everything below it is at the same height in both panes.
-* **The overlay shows only what changed.** Added and removed rows are tinted with the overlay color, light enough to read through. Content that only moved is left out of the overlay, and out of the change highlights, the previous and next change navigation and the change markers beside the screenshot.
-* **The diff itself stays the same.** The score, the [fingerprint](../reliability-and-flakiness/flaky-test-detection.md#how-argos-recognizes-the-same-change) and the snapshot's status still count every changed pixel. A snapshot whose content only moved still needs review, and ignore rules and grouping keep matching.
+Press `⇧` `D`, or turn off **Layout shift** in the toolbar, to see the original screenshots.
 
-![A banner added 88 px to the page: the baseline is left blank beside it, the rest of the page lines up, and only the banner and a button label are marked as changes](../../.gitbook/assets/review-layout-shift.png)
-
-To see the two screenshots as they were captured, turn off **Layout shift** in the toolbar, or press `⇧` `D`. The overlay still leaves out content that only moved.
-
-Some blocks are outlined in both panes, where they were in the baseline and where they are in the changes, with the direction and distance they moved, such as ↓ 48 px or ← 8 px:
-
-* **Blocks that moved sideways**, such as navigation links that slide when a label gets shorter.
-* **Every moved block, when the screenshots cannot be lined up**: two columns pushed by different amounts, a sidebar that stayed put beside a page that moved, or blocks that swapped places. The screenshots then stay as they were captured.
-
-Turning off **Layout shift** hides the outlines too.
+Blocks that moved sideways are outlined in both panes, with the direction and distance they moved, such as ← 8 px. When the screenshots can't be lined up, for example because two columns moved by different amounts, every moved block is outlined instead.
 
 Detection has limits:
 
-* **Moved and changed is a change.** A block that moved and was also re-rendered differently is not recognized as moved.
-* **New comparisons only.** Snapshots compared before layout shift detection shipped keep their full diff. Those compared before December 7, 2026 have their moved blocks outlined, not lined up.
+* **Moved and changed is a change.** A block only counts as moved when its pixels match in both screenshots.
+* **New comparisons only.** Snapshots compared before December 7, 2026 are not lined up.
 
 ### Why pixel diffing instead of AI
 
