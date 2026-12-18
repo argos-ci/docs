@@ -160,6 +160,8 @@ The shards join the same build through a nonce. On most [CI providers Argos dete
 
 The parallel `total` and `index` default to the shard's `count` and `index`, and can be overridden with `ARGOS_PARALLEL_TOTAL` and `ARGOS_PARALLEL_INDEX` if needed.
 
+Vitest gives each shard as many files. To split them by how long each one takes, so the shards finish together, set `balancing: true` on the plugin (beta). It works for any Vitest suite, browser or not. See [Balance your shards](../learn/test-balancing/balance-shards.md).
+
 ### API Overview
 
 #### `argosVitestPlugin(options)`
@@ -192,6 +194,8 @@ export default defineConfig({
 * **`uploadToArgos`**: Upload the captured files to Argos at the end of the run (default: `false`).
 * **`ignoreUploadFailures`**: When `true`, an upload error is logged and doesn't fail the run (default: `false`, a failed upload sets the exit code to `1`).
 * **`root`**: Folder where screenshots and snapshots are written (default: `"./snapshots"`).
+* **`testReport`**: Send a [test report](../learn/test-balancing/test-reports.md) from CI: how long each test took and whether it passed (default: `true`, when `uploadToArgos` or `balancing` is on). Set `false` to turn it off, or `{ name: "unit" }` to name the suite when one CI run has several Vitest suites. `ARGOS_TEST_REPORT=false` also turns it off. A failed test report never fails the run.
+* **`balancing`**: Split `--shard` runs by how long each file takes instead of by count, so the shards finish together (default: `false`). The plugin then sends test reports even without `uploadToArgos`. In beta, see [Balance your shards](../learn/test-balancing/balance-shards.md).
 
 The plugin also accepts every option supported by the [Playwright `argosScreenshot` function](playwright.md#argosscreenshothandler-name-options)—including non-serializable ones like `beforeScreenshot` and `afterScreenshot`—and all [upload parameters](https://js-sdk-reference.argos-ci.com/interfaces/UploadParameters.html). These act as defaults for every screenshot and can be overridden per call. For example, `hide: ["#clock"]` on the plugin hides the clock in every screenshot, and a per-call `hide` replaces that list instead of adding to it.
 

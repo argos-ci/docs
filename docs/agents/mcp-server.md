@@ -24,6 +24,7 @@ It integrates with popular AI assistants like Claude, enabling them to:
 - Approve or reject builds, dismiss reviews, and request reviewers
 - Read and post comments on builds and snapshot tests
 - Investigate flaky snapshot tests and ignore the changes behind them
+- Read [Test insights](../learn/test-balancing/test-insights.md): slow CI runs, the time balancing saves, and the slowest, flaky and failing Playwright and Vitest tests
 - Read and update project settings, contributors, deployments, and automation rules
 - Create, list, and revoke [project API keys](../learn/account-and-access/project-api-keys.md)
 - Manage a team's members, invites, and email domains
@@ -36,9 +37,9 @@ The server is remote and uses the **streamable HTTP** transport — there is no 
 
 Tools are generated directly from the [Argos REST API](https://argos-ci.com/docs/api-reference): every API operation that a personal API key or an OAuth token can call is exposed as an MCP tool, named after the operation's `operationId`, with the same parameters and permissions. When the API gains an endpoint, the MCP server gains the matching tool, with no client update on your side.
 
-See [MCP server tools](mcp-tools.md) for every tool, grouped by task: builds and their screenshot diffs, reviews, snapshot tests, comments, projects and API keys, team members, webhooks and automation rules, deployments, and [standalone media](../learn/media/). For each tool, it gives what it does, whether it reads or changes data, and the scope it needs.
+See [MCP server tools](mcp-tools.md) for every tool, grouped by task: builds and their screenshot diffs, reviews, snapshot tests, comments, projects and API keys, team members, webhooks and automation rules, deployments, [Test insights](mcp-tools.md#test-insights), and [standalone media](../learn/media/). For each tool, it gives what it does, whether it reads or changes data, and the scope it needs.
 
-What an agent may actually do is decided by the scopes you grant it, not by the tool list: `profile` for your profile and teams, `projects:read` for inspecting projects, builds, snapshot tests and analytics, `comments:read` for reading comments, `reviews:write` for reviews, review requests and ignoring changes, `comments:write` for comments and notification subscriptions, `projects:write` for project configuration, automation rules and project API keys, `media:read` and `media:write` for uploading and managing shared media, and `account:admin` for team administration, project API keys shared by several projects, and webhooks. A scope never grants more than your role in the team allows. A personal API key isn't restricted by scope: it can do everything your role allows.
+What an agent may actually do is decided by the scopes you grant it, not by the tool list: `profile` for your profile and teams, `projects:read` for inspecting projects, builds, snapshot tests, Test insights and analytics, `comments:read` for reading comments, `reviews:write` for reviews, review requests and ignoring changes, `comments:write` for comments and notification subscriptions, `projects:write` for project configuration, automation rules and project API keys, `media:read` and `media:write` for uploading and managing shared media, and `account:admin` for team administration, project API keys shared by several projects, and webhooks. A scope never grants more than your role in the team allows. A personal API key isn't restricted by scope: it can do everything your role allows.
 
 ## Events and webhooks
 

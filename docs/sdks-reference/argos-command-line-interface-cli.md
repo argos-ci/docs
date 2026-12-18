@@ -66,7 +66,7 @@ Do not use `argos login` in CI. CI uploads should use `ARGOS_TOKEN` or [GitHub O
 
 #### Project API keys and personal API keys
 
-Uploads and read-only commands (`build list`, `build get`, `build snapshots`, `build download`, `test list`, `test get`, `test changes`, `change list`, `project get`, `project deployments`, `project domain get`, `media list`, `media get`, `media versions`) work with a **project API key** that has the matching [permissions](../learn/account-and-access/project-api-keys.md#permissions): **Upload builds** for uploads (and **Upload deployments** for `deploy`), **Read projects** for read-only commands, and the media permissions for `media` commands. The default, **Standard**, includes them all. Anything attributed to a user requires a **personal API key**, because the action is checked against that user's permissions: submitting or dismissing a review, requesting reviewers, posting comments (on builds, tests, and media alike), ignoring a change, resolving a test, configuring a project, and administering a team.
+Uploads and read-only commands (`build list`, `build get`, `build snapshots`, `build download`, `test list`, `test get`, `test changes`, `change list`, `project get`, `project deployments`, `project domain get`, `media list`, `media get`, `media versions`, `test-insights`, `test-run list`, `test-case list`, `test-case variants`, `test-case get`, `test-case runs`) work with a **project API key** that has the matching [permissions](../learn/account-and-access/project-api-keys.md#permissions): **Upload builds** for uploads (and **Upload deployments** for `deploy`), **Read projects** for read-only commands, and the media permissions for `media` commands. The default, **Standard**, includes them all. Anything attributed to a user requires a **personal API key**, because the action is checked against that user's permissions: submitting or dismissing a review, requesting reviewers, posting comments (on builds, tests, and media alike), ignoring a change, resolving a test, configuring a project, and administering a team.
 
 Two read-only commands are the exception: `project contributor list` and `review reviewer list` return users, so they need a personal API key to resolve them against. A project API key carries no identity.
 
@@ -103,6 +103,10 @@ Run `argos <command> --help` for a command's exact arguments, flags, and default
 | `test subscribe \| unsubscribe <testId>`   | Follow or stop following a snapshot test's notifications.             |
 | `change list`                              | List the changes currently ignored in a project.                    |
 | `change ignore \| unignore <changeId>`     | Silence a flaky change, or bring it back under review.              |
+| `test-insights`                            | Fetch how long each Playwright and Vitest suite takes in CI, and the time balancing saves. |
+| `test-run list`                            | List a project's CI test runs, newest first.                        |
+| `test-case list \| variants`               | Rank the slowest, flaky and failing tests, and list their variants. |
+| `test-case get \| runs <testCaseId>`       | Fetch a test's last 90 days, and its runs.                          |
 | `review create \| list \| dismiss`         | Submit, list, and dismiss reviews on a build.                       |
 | `review reviewer list \| add \| remove`    | List, request, and cancel review requests on a build.               |
 | `comment <subcommand>`                     | List, post, and act on the comments on a build.                     |
@@ -370,6 +374,44 @@ Both commands print the snapshot test's resolution: its `status` (`unresolved`, 
 
 A merged pull request whose description says `Fixes <testId>` resolves the snapshot test without the CLI. See [Resolve a snapshot from a pull request](../learn/reliability-and-flakiness/resolve-flaky-tests.md#resolve-a-snapshot-from-a-pull-request).
 
+### Reading Test insights
+
+These commands read what the [Test insights](../learn/test-balancing/test-insights.md) page shows: how long your Playwright and Vitest suites take in CI, the time [balancing](../learn/test-balancing/balance-shards.md) saves, and the slowest, flaky and failing tests. They need `@argos-ci/cli` 7.4.0 or later.
+
+They read data, so a project API key with **Read projects** is enough. With a personal API key or an `argos login` session, pass `--project owner/project` or set `ARGOS_PROJECT`. `argos test` reads snapshot tests, so the tests your CI runs are **test cases** here.
+
+Start with `test-insights`. For each suite, it gives the runs of the last 30 days, the median run duration, the time balancing saves per run and this month, and what it would save a suite that doesn't balance:
+
+```bash
+argos test-insights --project team/project
+argos test-insights --suite playwright --time-zone Europe/Paris --json
+```
+
+`--suite` takes the name the [test reports](../learn/test-balancing/test-reports.md#name-your-suites) give a suite, such as `playwright` or `vitest`. The CLI starts the month in UTC and the page in your time zone: pass `--time-zone` to get the page's time saved this month.
+
+`test-run list` lists the runs, newest first, with their duration, shards, balancing and the time it saved. Argos keeps runs for 90 days:
+
+```bash
+argos test-run list --suite playwright --branch main --limit 20
+```
+
+`test-case list` returns one ranking of the last 30 days, the first 50 tests: `slowest-files`, `slowest-tests`, `flaky` or `failing`. `--variant` keeps one Playwright or Vitest project, such as a browser, as `test-case variants` lists them:
+
+```bash
+argos test-case list --ranking flaky --suite playwright
+argos test-case variants --suite playwright
+argos test-case list --ranking slowest-tests --variant chromium
+```
+
+Each test case carries an `id`. `test-case get` returns the test's runs, mean duration, flaky rate and failure rate over the last 90 days, then day by day. `test-case runs` lists its runs with their branch, commit and CI run, and `--result` keeps the `passed`, `failed`, `flaky` or `skipped` ones:
+
+```bash
+argos test-case runs <testCaseId> --result flaky --json
+argos test-case get <testCaseId> --json
+```
+
+That is how an agent fixes a flaky test: find it in the `flaky` ranking, read the runs that flaked, fix it, then check with `test-case get` that the flaky runs stopped. Text output writes durations as the app does (`1m 32s`), and `--json` keeps them in milliseconds.
+
 ### Downloading screenshots and baselines
 
 `build download` saves the screenshots a build captured to a directory, and `baseline download` saves the screenshots of a project's latest baseline:
@@ -612,7 +654,7 @@ Every `webhook` command needs a [personal API key](#project-api-keys-and-persona
 
 ### Paginated lists
 
-`build list`, `test list`, `change list`, `account member list`, `account invite list`, `account audit-log`, `project contributor list`, `project deployments`, `automation list`, and `webhook delivery list` follow pagination for you, up to `--limit` (100 by default). Raise it to walk a longer list:
+`build list`, `test list`, `change list`, `test-run list`, `test-case runs`, `account member list`, `account invite list`, `account audit-log`, `project contributor list`, `project deployments`, `automation list`, and `webhook delivery list` follow pagination for you, up to `--limit` (100 by default). Raise it to walk a longer list:
 
 ```bash
 argos project deployments --project team/project --limit 500 --json

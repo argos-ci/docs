@@ -8,6 +8,10 @@ When a test suite is split across several CI jobs — Playwright shards, a test 
 
 Uploads are correlated by a **nonce**, a unique identifier shared by all jobs of the same run. On most CI providers (GitHub Actions, GitLab CI, CircleCI…), Argos derives the nonce automatically from the pipeline run, so jobs of the same run join the same build without any configuration.
 
+{% hint style="info" %}
+Playwright and Vitest give each shard as many tests or files, so one shard often takes longer than the others. To split them by how long each one takes, see [Balance your shards](../../test-balancing/balance-shards.md) (beta).
+{% endhint %}
+
 ### Playwright
 
 Argos integrates with Playwright out of the box, including [Playwright test sharding](https://playwright.dev/docs/test-sharding): the reporter detects the shard configuration and joins the parallel build automatically. For more details, refer to the [Argos Playwright SDK](../../../sdks-reference/playwright.md).
