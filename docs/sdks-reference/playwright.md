@@ -166,6 +166,8 @@ Argos integrates with [Playwright test sharding](https://playwright.dev/docs/tes
 
 Argos also supports [Currents orchestration](https://currents.dev/) using [Argos parallel + finalize](../learn/how-to-guides/ci-pipelines/parallel-testing-sharding.md).
 
+Playwright gives each shard as many tests. To split them by how long each one takes, so the shards finish together, set `balancing: true` on the reporter (beta). See [Balance your shards](../learn/test-balancing/balance-shards.md).
+
 ### Where screenshots are saved
 
 * **With the Argos reporter**, `argosScreenshot` writes each screenshot to an `argos` folder inside the test's Playwright output directory (`test-results/` by default). At the end of the run, the reporter uploads them to Argos, unless `uploadToArgos` is `false`.
@@ -548,6 +550,8 @@ The reporter also has its own options:
 * `uploadToArgos`: Upload the screenshots to Argos at the end of the run. Defaults to `true`.
 * `ignoreUploadFailures`: When `true`, an upload error is logged and doesn't fail the test run. Defaults to `false`: a failed upload marks the run as failed.
 * `buildName`: Name of the Argos build, or a dynamic name to [create multiple builds](#create-multiple-argos-builds-from-a-single-suite-of-tests).
+* `testReport`: Send a [test report](../learn/test-balancing/test-reports.md) from CI, with the build: how long each test took and whether it passed. Defaults to `true`. Set `false` to turn it off, or `{ name: "e2e" }` to name the suite when one CI run has several Playwright suites. `ARGOS_TEST_REPORT=false` also turns it off. A failed test report never fails the run.
+* `balancing`: Split `--shard` runs by how long each test takes instead of by count, so the shards finish together. Requires Playwright 1.65 or later. Defaults to `false`. In beta, see [Balance your shards](../learn/test-balancing/balance-shards.md).
 
 To stop uploading failure screenshots or traces, use Playwright's options, see [Automatic artifacts](#automatic-artifacts).
 

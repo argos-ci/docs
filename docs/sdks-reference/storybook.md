@@ -433,6 +433,8 @@ workflows:
 
 With Test Runner, upload each shard with `argos upload` in [parallel mode](../learn/how-to-guides/ci-pipelines/parallel-testing-sharding.md#other-sdks).
 
+Vitest gives each shard as many story files. To split them by how long each one takes, so the shards finish together, set `balancing: true` on the plugin (beta). See [Balance your shards](../learn/test-balancing/balance-shards.md).
+
 ### Capture several browsers
 
 Screenshot names come from the story ID (and the mode), not from the browser. If one Vitest project lists several browser `instances`, they write the same files and overwrite each other, so capturing several browsers in one build is not supported.
@@ -511,6 +513,8 @@ export default defineConfig({
 * **`root`**: Directory where screenshots are written, relative to the working directory. Defaults to `./screenshots`.
 * **`buildName`**: Name of the Argos build, to [split builds](../learn/how-to-guides/ci-pipelines/monorepos-setup.md).
 * **`ignoreUploadFailures`**: Don't fail the run when the upload fails. Defaults to `false`.
+* **`testReport`**: Send a [test report](../learn/test-balancing/test-reports.md) from CI: how long each story took and whether it passed. Defaults to `{ name: "storybook" }`, a suite apart from your other Vitest suites. Set `false` to turn it off. `ARGOS_TEST_REPORT=false` also turns it off.
+* **`balancing`**: Split `--shard` runs by how long each story file takes instead of by count. Defaults to `false`. In beta, see [Balance your shards](../learn/test-balancing/balance-shards.md).
 * **`stabilize`**: Same as in Playwright, except that the automatic screenshots of your stories don't wait for `aria-busy` unless you set `stabilize: { waitForAriaBusy: true }`. See [Wait for loading](../learn/reliability-and-flakiness/flaky-tests/wait-for-loading.md#storybook).
 
 Also supports all options from the [Playwright `argosScreenshot` function](playwright.md#argosscreenshothandler-name-options) except `viewports` (use [viewports](#viewports) and [modes](../learn/how-to-guides/visual-coverage/storybook-story-modes.md) instead), and all [upload parameters](https://js-sdk-reference.argos-ci.com/interfaces/UploadParameters.html). See [Where screenshots are saved and uploaded](#where-screenshots-are-saved-and-uploaded).

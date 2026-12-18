@@ -27,6 +27,7 @@ Hobby and Pro run the same visual testing product: every way to capture, upload,
 | [Approve and reject builds](../review-workflow/review-a-build.md)                                | Yes                                | Yes                                |
 | [GitHub](../integrations/github-integration.md) and [GitLab](../integrations/gitlab-integration.md) commit statuses and pull request comments | Yes                                | Yes                                |
 | [Flaky test detection](../reliability-and-flakiness/flaky-test-detection.md)                                | Yes                                | Yes                                |
+| [Test balancing and Test insights](../test-balancing/README.md) (beta) | Free during the beta | Free during the beta |
 | [Webhooks](../integrations/webhooks.md)                                | Yes                                | Yes                                |
 | [AI agent features](../../agents/README.md): MCP server, CLI, agent skills                                | Yes                                | Yes                                |
 | [Deployments](../deployments/README.md)                                | Yes                                | Yes                                |
@@ -88,6 +89,8 @@ See [Usage & spend management](spend-management.md) for how each billing model h
 
 Every snapshot Argos stores for a build counts as one screenshot, whether it is an image or a non-image file such as Markdown, JSON or HTML. Each [ARIA snapshot](../how-to-guides/visual-coverage/adding-aria-snapshots-manually.md) (`.aria.yml` file) also counts as one screenshot.
 
+[Test reports](../test-balancing/test-reports.md) don't count: they are free during the beta.
+
 [Media uploads](../media/) draw on the same allowance rather than a separate quota: one uploaded image counts as 1 screenshot, and one uploaded video as 25 — a video costs more to store and to serve. Uploading the same file twice is free.
 
 The monthly allowance belongs to the account, your personal account or your team, and covers all of its projects together. See [How usage is counted](spend-management.md#how-usage-is-counted).
@@ -107,7 +110,7 @@ Your plan's included screenshots go to standard screenshots first. Storybook scr
 
 Argos keeps your builds, screenshots and diffs with no expiry, on every plan.
 
-Media sharing files have their own retention, which depends on your plan: see [Share links, retention and limits](../media/share-links-retention-and-limits.md#retention).
+Media sharing files have their own retention, which depends on your plan: see [Share links, retention and limits](../media/share-links-retention-and-limits.md#retention). For test reports, see [Test reports](../test-balancing/test-reports.md#data-retention).
 
 ### Open-source plan
 

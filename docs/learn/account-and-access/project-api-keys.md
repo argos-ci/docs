@@ -80,7 +80,7 @@ When you create an API key, keep **Standard**, the default, or choose **Advanced
 
 | Permission          | Shown as           | Allows the API key to                                            |
 | ------------------- | ------------------ | ---------------------------------------------------------------- |
-| `builds:write`      | Upload builds      | Create, update and finalize builds and their screenshots.        |
+| `builds:write`      | Upload builds      | Create, update and finalize builds and their screenshots, and send [test reports](../test-balancing/test-reports.md). |
 | `deployments:write` | Upload deployments | Create and finalize deployments.                                 |
 | `projects:read`     | Read projects      | Read builds, screenshot diffs, snapshots and deployments.     |
 | `media:read`        | Read media         | Read the images and videos uploaded to the projects.             |

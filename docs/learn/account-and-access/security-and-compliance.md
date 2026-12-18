@@ -32,7 +32,7 @@ Team owners see who did what in their team, from member and role changes to sign
 
 Argos keeps builds, screenshots and diffs with no expiry, on every plan.
 
-Media sharing files have their own retention, which depends on your plan: see [Share links, retention and limits](../media/share-links-retention-and-limits.md#retention). For deployments, see [Lifecycle and retention](../deployments/retention.md).
+Media sharing files have their own retention, which depends on your plan: see [Share links, retention and limits](../media/share-links-retention-and-limits.md#retention). For deployments, see [Lifecycle and retention](../deployments/retention.md). For test reports, see [Test reports](../test-balancing/test-reports.md#data-retention).
 
 ### Export your data
 

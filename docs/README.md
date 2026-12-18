@@ -51,4 +51,5 @@ Once Argos is set up, go deeper:
 * [Core concepts](learn/platform-fundamentals/README.md) – How Argos compares screenshots and picks a baseline
 * [Review workflow](learn/review-workflow/README.md) – Review builds in the dashboard and on your pull requests
 * [Stabilize screenshots](learn/reliability-and-flakiness/flaky-tests/README.md) – Keep your visual tests free of flakiness
+* [Test balancing & insights](learn/test-balancing/README.md) – Split your Playwright and Vitest shards by duration, and see where your test time goes (beta)
 * [Integrations](learn/integrations/README.md) – Connect GitHub, GitLab, and Slack
