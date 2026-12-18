@@ -17,6 +17,8 @@ Open a project and select the **Test insights** tab. The page covers the last 30
 
 Until a test report comes in, the page explains how to send one. Once reports come in, durations and charts show up when every shard of a run has reported and no test was left out.
 
+![Test insights of a project with a Playwright suite that balances its shards and a Vitest suite that doesn't: the time saved per run, the figures, what balancing Vitest would save, and the run duration charts](../../.gitbook/assets/test-insights.png)
+
 ### Time saved by balancing
 
 For each suite that balances its shards, a card at the top compares the median balanced run with the same run without balancing, such as "1m 32s less per run", and says how much less your CI waits for the suite. Under it, the number of balanced runs the figures come from and, once at least 5 runs ran before balancing started, the median of those runs. Compare it with the estimate.
@@ -56,6 +58,8 @@ An estimate isn't a measurement: CI machines don't all run at the same speed. To
 
 Under the charts, four tables rank the tests of the selected suite over the last 30 days. Filter them by **variant**, a Playwright project or a Vitest project.
 
+![The slowest tests of a project, each with its mean duration, its trend over the last 7 days and its runs](../../.gitbook/assets/test-insights-rankings.png)
+
 * **Slowest files** and **Slowest tests**: by mean duration, from the runs that passed on their first attempt. **Trend** compares the mean of the last 7 days with the 23 days before.
 * **Flaky tests**: by flaky runs, the runs that passed on a retry, with the flaky rate and the last flaky run.
 * **Failing tests**: by failed runs, the runs that failed on every attempt, with the failure rate and the last failed run.
@@ -67,6 +71,8 @@ Select a test in a table to open its page. It covers the last 90 days:
 * **Runs**, **Mean duration** (when it passes on its first attempt), **Flaky rate** and **Failure rate**.
 * A chart of its duration per day, and one of its failed and flaky runs per day.
 * Every run, with its result, its duration and attempts, its branch and its commit. Filter them by result: **Passed**, **Failed**, **Flaky** or **Skipped**. On GitHub Actions, **View CI run** opens the workflow run.
+
+![The page of a test that stopped flaking after a fix: its runs, mean duration, flaky rate and failure rate, its duration and its flaky runs per day, and its latest runs](../../.gitbook/assets/test-insights-test-history.png)
 
 ### Read Test insights from the API, MCP and CLI
 

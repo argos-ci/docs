@@ -19,6 +19,8 @@ Argos splits the work by time instead, from the reports your tests send:
 2. **Argos balances your shards.** With `balancing: true`, each shard gets the tests that make every shard [finish at about the same time](balance-shards.md). You keep `--shard` and your CI jobs as they are.
 3. **You see the gain.** [Test insights](test-insights.md) shows how long your runs take, the time balancing saves, and your slowest, flaky and failing tests.
 
+![Test insights: the time balancing saves on a Playwright suite, and what it would save on a Vitest suite](../../.gitbook/assets/test-insights.png)
+
 ### Supported test runners
 
 | Test runner              | Test reports                               | Balancing                                                          |
