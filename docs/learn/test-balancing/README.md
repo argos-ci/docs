@@ -33,4 +33,4 @@ Test balancing and Test insights work with the tests you write and run in these 
 
 * [Test reports](test-reports.md): what the reporters send from CI, how to turn it off, and how long Argos keeps it.
 * [Balance your shards](balance-shards.md): turn on balancing for Playwright, Vitest or Storybook, and what happens when Argos can't balance.
-* [Test insights](test-insights.md): your runs, the time balancing saves and how Argos estimates it, and the slowest, flaky and failing tests.
+* [Test insights](test-insights.md): your runs, the time balancing saves and how Argos estimates it, and the slowest, flaky and failing tests. Read them from the [API, MCP and CLI](test-insights.md#read-test-insights-from-the-api-mcp-and-cli) too.

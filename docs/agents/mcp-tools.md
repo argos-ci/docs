@@ -6,7 +6,7 @@ description: >-
 
 # MCP server tools
 
-The [Argos MCP server](mcp-server.md) exposes 112 tools. Each tool is an operation of the [Argos REST API](https://argos-ci.com/docs/api-reference) that a personal API key or an OAuth token can call, named after the operation's `operationId`, with the same parameters and permissions. Operations only a project API key can call, such as uploading a build, are not tools.
+The [Argos MCP server](mcp-server.md) exposes 118 tools. Each tool is an operation of the [Argos REST API](https://argos-ci.com/docs/api-reference) that a personal API key or an OAuth token can call, named after the operation's `operationId`, with the same parameters and permissions. Operations only a project API key can call, such as uploading a build, are not tools.
 
 {% hint style="info" %}
 This list is generated from the [OpenAPI specification](https://api.argos-ci.com/v2/openapi.yaml), which marks every operation exposed as a tool with `x-gitbook-mcp: true`. Select a tool to see its parameters and response in the API reference.
@@ -54,7 +54,7 @@ Each table lists:
 | [`listIgnoredChanges`](https://argos-ci.com/docs/api-reference/reference/visual-testing/snapshot-tests#get-projects-owner-project-ignored-changes)           | List a project's ignored changes              | Read        | `projects:read`  |
 | [`getTest`](https://argos-ci.com/docs/api-reference/reference/visual-testing/snapshot-tests#get-projects-owner-project-tests-testid)                         | Get a snapshot test and its flakiness metrics | Read        | `projects:read`  |
 | [`listTestChanges`](https://argos-ci.com/docs/api-reference/reference/visual-testing/snapshot-tests#get-projects-owner-project-tests-testid-changes)         | List a snapshot test's changes                | Read        | `projects:read`  |
-| [`resolveTest`](https://argos-ci.com/docs/api-reference/reference/visual-testing/snapshot-tests#post-projects-owner-project-tests-testid-resolve)            | Resolve a snapshot test                       | Write       | `reviews:write`  |
+| [`resolveTest`](https://argos-ci.com/docs/api-reference/reference/visual-testing/snapshot-tests#post-projects-owner-project-tests-testid-resolve)            | Resolve a snapshot test                       | Destructive | `reviews:write`  |
 | [`unresolveTest`](https://argos-ci.com/docs/api-reference/reference/visual-testing/snapshot-tests#post-projects-owner-project-tests-testid-unresolve)        | Unresolve a snapshot test                     | Write       | `reviews:write`  |
 
 ### Comments
@@ -199,6 +199,17 @@ Each table lists:
 | [`listProjectDeployments`](https://argos-ci.com/docs/api-reference/reference/deployments#get-projects-owner-project-deployments) | List a project's deployments      | Read  | `projects:read`  |
 | [`getProjectDomain`](https://argos-ci.com/docs/api-reference/reference/deployments#get-projects-owner-project-domain)            | Get a project's deployment domain | Read  | `projects:read`  |
 | [`updateProjectDomain`](https://argos-ci.com/docs/api-reference/reference/deployments#put-projects-owner-project-domain)         | Set a project's deployment domain | Write | `projects:write` |
+
+## Test insights
+
+| Tool                                                                                                                                        | Description                                      | Type | Scope           |
+| ------------------------------------------------------------------------------------------------------------------------------------------- | ------------------------------------------------ | ---- | --------------- |
+| [`getTestInsights`](https://argos-ci.com/docs/api-reference/reference/test-insights#get-projects-owner-project-test-insights)               | Get a project's test insights                    | Read | `projects:read` |
+| [`listTestRuns`](https://argos-ci.com/docs/api-reference/reference/test-insights#get-projects-owner-project-test-runs)                      | List a project's test runs                       | Read | `projects:read` |
+| [`listTestCases`](https://argos-ci.com/docs/api-reference/reference/test-insights#get-projects-owner-project-test-cases)                    | List a project's slowest, flaky or failing tests | Read | `projects:read` |
+| [`listTestCaseVariants`](https://argos-ci.com/docs/api-reference/reference/test-insights#get-projects-owner-project-test-case-variants)     | List the variants of a project's tests           | Read | `projects:read` |
+| [`getTestCase`](https://argos-ci.com/docs/api-reference/reference/test-insights#get-projects-owner-project-test-cases-testcaseid)           | Get a test and its history                       | Read | `projects:read` |
+| [`listTestCaseRuns`](https://argos-ci.com/docs/api-reference/reference/test-insights#get-projects-owner-project-test-cases-testcaseid-runs) | List a test's runs                               | Read | `projects:read` |
 
 ## Media
 

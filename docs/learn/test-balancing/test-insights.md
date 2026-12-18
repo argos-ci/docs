@@ -2,7 +2,7 @@
 description: >-
   See how long your Playwright and Vitest runs take in CI, the time balancing
   saves and how Argos estimates it, and the slowest, flaky and failing tests of
-  a project.
+  a project. Read the same figures from the API, MCP and CLI.
 ---
 
 # Test insights
@@ -67,3 +67,19 @@ Select a test in a table to open its page. It covers the last 90 days:
 * **Runs**, **Mean duration** (when it passes on its first attempt), **Flaky rate** and **Failure rate**.
 * A chart of its duration per day, and one of its failed and flaky runs per day.
 * Every run, with its result, its duration and attempts, its branch and its commit. Filter them by result: **Passed**, **Failed**, **Flaky** or **Skipped**. On GitHub Actions, **View CI run** opens the workflow run.
+
+### Read Test insights from the API, MCP and CLI
+
+Everything on this page is also in the [REST API](https://argos-ci.com/docs/api-reference/reference/test-insights), the [MCP server](../../agents/mcp-server.md) and the [Argos CLI](../../sdks-reference/argos-command-line-interface-cli.md#reading-test-insights), so scripts and AI agents read the same figures:
+
+| On the page                                           | API operation and MCP tool        | CLI command                                 |
+| ----------------------------------------------------- | --------------------------------- | ------------------------------------------- |
+| Time saved, figures and what balancing would save     | `getTestInsights`                 | `argos test-insights`                       |
+| Recent runs                                           | `listTestRuns`                    | `argos test-run list`                       |
+| Slowest files and tests, flaky and failing tests      | `listTestCases`                   | `argos test-case list --ranking <ranking>`  |
+| The **variant** filter                                | `listTestCaseVariants`            | `argos test-case variants`                  |
+| A test's history                                      | `getTestCase`, `listTestCaseRuns` | `argos test-case get`, `argos test-case runs` |
+
+They take a project API key with **Read projects**, a personal API key, or an OAuth token with the `projects:read` scope. Durations are in milliseconds. The page starts the month in your time zone, the API and the CLI in UTC: pass `timeZone` (`--time-zone`) to get the page's time saved this month.
+
+With them, an agent can find why CI got slower, or fix a flaky test and then check in its history that it stopped flaking.
