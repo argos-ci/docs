@@ -456,7 +456,7 @@ test("capture ARIA snapshot of homepage", async ({ page }) => {
 
 #### Billing
 
-Each ARIA snapshot counts as an additional screenshot for billing.
+An ARIA snapshot captured with `ariaSnapshot: true` is attached to its screenshot, so it is free. An ARIA snapshot captured on its own with `argosAriaSnapshot` counts as one screenshot. See [What counts as a screenshot](../learn/billing-and-subscription/pricing-plans.md#what-counts-as-a-screenshot).
 
 ### API Overview
 

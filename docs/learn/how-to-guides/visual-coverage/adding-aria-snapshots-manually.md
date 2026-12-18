@@ -11,7 +11,7 @@ This setup is mainly useful if you are using Playwright for Python or another to
 If you use Playwright with Node.js, use the official [Argos Playwright SDK](../../../sdks-reference/playwright.md), which supports ARIA snapshots directly.
 
 {% hint style="info" %}
-Each ARIA snapshot counts as an additional screenshot for billing.
+An ARIA snapshot [attached to a screenshot](#attach-an-aria-snapshot-to-a-screenshot) is free. An ARIA snapshot on its own counts as one screenshot for billing.
 {% endhint %}
 
 ### Configure uploaded files
@@ -64,7 +64,10 @@ For general metadata conventions, see [Screenshot metadata](../../../sdks-refere
 
 ### Attach an ARIA snapshot to a screenshot
 
-To associate an ARIA snapshot with a screenshot, set `transient.parentName` to the exact screenshot identifier used by Argos. This value must match the uploaded screenshot path and filename exactly, including subfolders and the file extension.
+To attach an ARIA snapshot to a screenshot:
+
+- **Name it after the screenshot**: same path and name, with `.aria.yml` in place of `.png`. The ARIA snapshot of `folder/my-snapshot.png` is `folder/my-snapshot.aria.yml`.
+- **Set `transient.parentName`** to the exact screenshot identifier used by Argos. This value must match the uploaded screenshot path and filename exactly, including subfolders and the file extension.
 
 Example file structure:
 
@@ -72,11 +75,11 @@ Example file structure:
 folder/
   my-snapshot.png
   my-snapshot.png.argos.json
-  my-aria-snapshot.aria.yml
-  my-aria-snapshot.aria.yml.argos.json
+  my-snapshot.aria.yml
+  my-snapshot.aria.yml.argos.json
 ```
 
-{% code title="my-aria-snapshot.aria.yml.argos.json" %}
+{% code title="my-snapshot.aria.yml.argos.json" %}
 ```json
 {
   "transient": {
@@ -87,3 +90,5 @@ folder/
 {% endcode %}
 
 When `parentName` exactly matches the screenshot identifier, Argos displays the ARIA snapshot as attached to that screenshot.
+
+The ARIA snapshot is free when it is attached this way to a `.png` screenshot uploaded in the same build. If its name doesn't follow the screenshot's, Argos still displays it as attached, but bills it as one screenshot.
