@@ -65,7 +65,7 @@ Plan details:
 - **Starting price**: $100 / month
 - **Screenshots included**: 35,000 / month
 - **Extra screenshots**:
-  - Standard: $0.004 per screenshot
+  - Standard: $0.003 per screenshot
   - Storybook: $0.0015 per screenshot (see [Storybook screenshots](#storybook-screenshots))
 - **Optional add-ons** (Stripe subscriptions only):
   - [GitHub SSO](../account-and-access/github-single-sign-on.md): $50 / month
@@ -87,7 +87,9 @@ See [Usage & spend management](spend-management.md) for how each billing model h
 
 ### What counts as a screenshot
 
-Every snapshot Argos stores for a build counts as one screenshot, whether it is an image or a non-image file such as Markdown, JSON or HTML. Each [ARIA snapshot](../how-to-guides/visual-coverage/adding-aria-snapshots-manually.md) (`.aria.yml` file) also counts as one screenshot.
+Every snapshot Argos stores for a build counts as one screenshot, whether it is an image or a non-image file such as Markdown, JSON or HTML.
+
+[ARIA snapshots](../../sdks-reference/playwright.md#aria-snapshots) (`.aria.yml` files) are the exception: an ARIA snapshot attached to a screenshot is free. The Playwright and Vitest SDKs attach the ARIA snapshot they capture with `ariaSnapshot: true`. To attach one you upload with the CLI, see [Attach an ARIA snapshot to a screenshot](../how-to-guides/visual-coverage/adding-aria-snapshots-manually.md#attach-an-aria-snapshot-to-a-screenshot). An ARIA snapshot on its own, such as one captured with `argosAriaSnapshot()`, counts as one screenshot.
 
 [Test reports](../test-balancing/test-reports.md) don't count: they are free during the beta.
 
