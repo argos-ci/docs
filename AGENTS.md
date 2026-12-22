@@ -6,7 +6,7 @@ This repository contains GitBook documentation, edited as markdown files synced 
 
 Before creating or editing any documentation in this repo, read both skills in `.claude/skills/` (symlinks to `.agents/skills/`):
 
-- **`write-gitbook`** — the GitBook authoring conventions you must follow:
+- **`write-docs`** — the GitBook authoring conventions you must follow:
   - GitBook content structure (pages, spaces, collections, `SUMMARY.md`, `.gitbook.yaml`)
   - Frontmatter fields and page configuration
   - GitBook-flavored markdown and custom block syntax (hints, tabs, steppers, cards, includes, etc.)
