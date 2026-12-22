@@ -1,17 +1,18 @@
 {
-  "version": 1,
   "skills": {
     "documentation-writer": {
-      "source": "github/awesome-copilot",
-      "sourceType": "github",
+      "computedHash": "b2de0a266264b7a994d9bf1b771d3b35ab3780d16ccd658ffceb2936d3df1db6",
       "skillPath": "skills/documentation-writer/SKILL.md",
-      "computedHash": "ee53d65b163cd7eb953a930c95841cfe398cc2c0bd24c06508bbaa07c432be35"
+      "source": "github/awesome-copilot",
+      "sourceType": "github"
     },
-    "write-gitbook": {
-      "source": "gitbookio/gitbook-ai",
-      "sourceType": "github",
-      "skillPath": "skills/write-gitbook/SKILL.md",
-      "computedHash": "3c1bb2fdb87391cf5b58158d197d78db313ee61cec7bdcb1c8d302bce08285ea"
+    "write-docs": {
+      "commit": "c8bd5df17f8bce5c6df69ef679469a838b6b2d49",
+      "computedHash": "d7a279d9cb822e814ef55c7cf2f111dad9ba5161048dd77491018b80b429f299",
+      "skillPath": "skills/write-docs/SKILL.md",
+      "source": "GitbookIO/gitbook-skills",
+      "sourceType": "github"
     }
-  }
+  },
+  "version": 2
 }
