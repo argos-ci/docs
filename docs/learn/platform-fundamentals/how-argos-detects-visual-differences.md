@@ -247,6 +247,17 @@ Detection has limits:
 * **Moved and changed is a change.** A block only counts as moved when its pixels match in both screenshots.
 * **New comparisons only.** Snapshots compared before December 7, 2026 are not lined up.
 
+### Changed words
+
+When words change in a text, Argos highlights them in both screenshots: in red in the baseline for those that are gone, in green in the changes for the new ones.
+
+![A product description whose last words changed, highlighted in red in the baseline and in green in the changes](../../.gitbook/assets/review-changed-words.png)
+
+It works on its own, with every SDK, and doesn't affect the score or the status.
+
+* **Read from pixels.** When Argos can't tell the words apart, it highlights the changed pixels instead.
+* **New comparisons only.** Snapshots compared before December 28, 2026 keep their pixel overlay.
+
 ### Why pixel diffing instead of AI
 
 Some tools use AI or ML models to decide whether a change is acceptable. Argos intentionally does not: AI compensates for flakiness, while Argos removes it. AI-based approaches often hide small changes without clear explanations, mask rendering inconsistencies, and blur the line between what changed and what was approved — which leads to silent regressions and declining trust in the test suite.
