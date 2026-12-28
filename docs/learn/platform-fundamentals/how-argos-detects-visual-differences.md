@@ -256,6 +256,7 @@ When words change in a text, Argos highlights them in both screenshots: in red i
 It works on its own, with every SDK, and doesn't affect the score or the status.
 
 * **Read from pixels.** When Argos can't tell the words apart, it highlights the changed pixels instead.
+* **Icons included.** An icon next to a text is highlighted the same way.
 * **New comparisons only.** Snapshots compared before December 28, 2026 keep their pixel overlay.
 
 ### Why pixel diffing instead of AI
