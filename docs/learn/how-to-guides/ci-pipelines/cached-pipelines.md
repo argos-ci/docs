@@ -120,6 +120,16 @@ Argos resolves the baseline by walking the ancestor commits of the pull request'
 
 <details>
 
+<summary>How do I repair a stale baseline?</summary>
+
+Run the full suite again on your main branch, with the same build names and without the subset option. If your cache doesn't store the screenshots, skip it for that run. A manual run (`workflow_dispatch`) on the main branch works: it has no pull request, so its build is auto-approved and becomes the baseline of that commit.
+
+To repair an older commit, check it out and set `ARGOS_COMMIT` and `ARGOS_BRANCH`. A pull request that started before the repaired commit needs a rebase to use it, or `ARGOS_REFERENCE_COMMIT`. To check the result, see [Check whether a build can be a baseline](../../platform-fundamentals/baseline-build.md#check-whether-a-build-can-be-a-baseline).
+
+</details>
+
+<details>
+
 <summary>Turborepo strips my ARGOS_* variables inside tasks</summary>
 
 Turborepo runs tasks in [strict environment mode](https://turborepo.com/docs/reference/configuration#envmode) by default: undeclared variables never reach the task. This only matters when uploading from **inside** tasks (the subset + finalize pattern) — pass the variables through without hashing them:

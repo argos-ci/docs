@@ -27,7 +27,7 @@ Each image comparison runs in three stages:
 
 1. **Size alignment**: When the two images have different sizes, Argos places both at the top-left corner of a canvas as wide as the wider image and as tall as the taller one. The area only one of them covers shows up as changed. Images are never scaled.
 2. **Detection**: iris measures how much the color of each pixel changed, and leaves out pixels that only differ by [anti-aliasing](#anti-aliasing). In the same pass, it runs every [detector](#detectors) of the screenshot's [diff settings](#diff-settings). A detector fires when enough pixels changed by enough.
-3. **Final diff output**: When at least one detector fires, the snapshot has changed, and the detector that found the most changed pixels produces the diff mask and the score. When none fires, the snapshot is unchanged.
+3. **Final diff output**: When at least one detector fires, the snapshot has changed, and the detector that found the most changed pixels produces the diff mask and the score, from 0 (unchanged) to 1. When none fires, the snapshot is unchanged.
 
 By default, Argos compares with the [`standard` preset](#presets). Its two detectors catch both a small, sharp change and a faint color shift across a large area, while ignoring isolated noise.
 

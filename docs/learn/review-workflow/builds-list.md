@@ -49,6 +49,14 @@ No. Builds are immutable records and cannot be deleted.
 
 <details>
 
+<summary>What happens when I run the same commit twice?</summary>
+
+Argos creates a second build, with its own number. The latest build of each name decides the commit's status, and it is the one Argos uses as a [baseline](../platform-fundamentals/baseline-build.md) if it's eligible.
+
+</details>
+
+<details>
+
 <summary>Why did a build name disappear from the filter?</summary>
 
 The build name list only includes names used in builds created within the last month. If a build name has no recent activity, it no longer appears.

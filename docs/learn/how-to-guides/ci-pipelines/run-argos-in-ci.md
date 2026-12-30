@@ -159,10 +159,12 @@ steps:
     displayName: Run visual tests
     env:
       ARGOS_TOKEN: $(ARGOS_TOKEN)
+      CI: "true"
 ```
 {% endcode %}
 
 * **`ARGOS_TOKEN`**: add it to the pipeline's **Variables** with **Keep this value secret**. Azure doesn't expose secret variables to scripts, so the `env` key maps it.
+* **`CI`**: Azure doesn't set it, and the [quickstarts](../../../quickstart/README.md) upload to Argos only when it is set.
 * **`ARGOS_BRANCH`**: Azure checks out a detached `HEAD`, which has no branch name. The script passes the pull request's source branch, or the pushed branch.
 * **`ARGOS_PR_BASE_BRANCH`**: the pull request's target branch. Argos looks for the [baseline](../../platform-fundamentals/baseline-build.md) from the point where your branch forked from it, instead of from the project's default baseline branch.
 * **`ARGOS_PR_NUMBER`**: the ID of the pull request. Argos records it on the build.
@@ -177,6 +179,8 @@ To split the tests across [parallel jobs](parallel-testing-sharding.md), also se
 ### Any other CI
 
 On a CI provider that isn't in the table above, such as Jenkins or Bitbucket Pipelines, Argos reads the commit and the branch from the Git checkout. Many CI systems check out a detached `HEAD`, which has no branch name, so set `ARGOS_BRANCH` from your CI's branch variable, as the [Azure Pipelines](#azure-pipelines) example does. Outside a Git checkout, set both `ARGOS_BRANCH` and `ARGOS_COMMIT`; without them, the upload fails with "Argos requires a branch and a commit to be set".
+
+The [quickstarts](../../../quickstart/README.md) upload to Argos only when the `CI` environment variable is set. If your runner doesn't set it, set `CI=true`: otherwise nothing is uploaded, and no error tells you so.
 
 | Environment variable                                                  | Description                                                                                                                 |
 | --------------------------------------------------------------------- | --------------------------------------------------------------------------------------------------------------------------- |
@@ -193,7 +197,13 @@ On a CI provider that isn't in the table above, such as Jenkins or Bitbucket Pip
 
 Options passed to the SDK or the CLI take precedence over these variables, and both take precedence over the values detected from your CI provider. These variables also override detection on the providers listed above.
 
+Argos has no configuration file: you configure a run with these variables and the options of the SDK or the CLI. Everything else is in the project settings.
+
 To find the baseline, Argos walks the commit history. When your project is connected to GitLab, or to GitHub with [full access](../../integrations/github-integration.md#choose-your-access-level), this happens server-side. Otherwise the SDK fetches what it needs from the `origin` remote, so the default shallow checkout works and you don't need `fetch-depth: 0`. Only a checkout that can't fetch from `origin` needs enough local history, or a baseline pinned with `ARGOS_REFERENCE_COMMIT`. See the [CLI reference](../../../sdks-reference/argos-command-line-interface-cli.md#override-git-detection).
+
+### Visual changes don't fail the job
+
+Your CI job ends once the screenshots are uploaded, before Argos compares them. It passes even if Argos then finds changes, and only fails if a test or the upload fails. The result of the comparison is a commit status on [GitHub](../../integrations/github-integration.md#commit-status-states) or [GitLab](../../integrations/gitlab-integration.md#commit-statuses): make it a required check to block merging. To read it from a script, see [JSON output and exit codes](../../../sdks-reference/argos-command-line-interface-cli.md#json-output-and-exit-codes).
 
 ### Troubleshooting
 

@@ -319,12 +319,14 @@ Your in-progress comments are saved locally, so you won't lose a thought if you 
 
 ### When new commits are pushed
 
-Each push to your branch or pull request creates a new build. Argos carries your approvals over from earlier builds of the same branch or pull request (with the same build name), so you don't review the same change twice. A change counts as already approved when its diff has the same [fingerprint](../reliability-and-flakiness/flaky-test-detection.md#how-argos-recognizes-the-same-change) as a change you approved, or when the screenshot file is identical. Argos reads your latest review on those earlier builds, and a dismissed review never carries over.
+Each push to your branch or pull request creates a new build. Argos carries your approvals over from earlier builds of the same branch or pull request (with the same build name), so you don't review the same change twice. A change counts as already approved when its diff has the same [fingerprint](../reliability-and-flakiness/flaky-test-detection.md#how-argos-recognizes-the-same-change) as a change you approved, or when the screenshot file is identical. Argos reads your latest review on those earlier builds, and a dismissed review never carries over. Rebasing or force-pushing doesn't change that.
 
 * **Every change was already approved.** When the new build finishes, Argos approves it on behalf of each previous approver whose approvals cover all of its changes. These reviews are marked as automatic: a badge on the reviewer's avatar explains that the changes were already approved on an earlier build. They count toward the [build status](#how-reviews-decide-the-build-status) like any approval, and don't email the build's subscribers.
 * **Only some changes match.** When you open the build, a **Previous approvals detected** dialog offers to **Reapply previous approvals**. It marks the matching changes as approved and takes you to the first change left to review. Submit your review once you've gone through the rest.
 
 Approvals never carry over to builds that run in a [merge queue](../integrations/github-integration.md#merge-queue-support).
+
+A second build with the same name on the same commit works the same way: your approvals carry over, and its status replaces the first build's on the commit. If it's a [subset build](../how-to-guides/ci-pipelines/subset-builds.md), its status only covers the screenshots it uploaded, so the check can pass while a change in the first build still waits for a review.
 
 ### Comment on exactly what changed
 

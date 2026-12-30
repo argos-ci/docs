@@ -28,6 +28,10 @@ await argosScreenshot(..., {
 });
 ```
 
+Argos adds the width to the name of each screenshot: `home` captured with the viewports above gives `home vw-320`, `home vw-800` and `home vw-1024`. Each one has its own baseline and is reviewed on its own, and buttons above the screenshot switch between the viewports of the same page.
+
+Only the width is in the name, so don't use two viewports of the same width, such as `ipad-2` and `ipad-mini`: their screenshots would share a name.
+
 ### Available presets
 
 | Preset            | Width (px) | Height (px) |

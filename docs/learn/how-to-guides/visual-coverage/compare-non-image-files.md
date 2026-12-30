@@ -88,6 +88,14 @@ Image snapshots can be PNG, JPEG, WebP, AVIF or GIF (`image/png`, `image/jpeg`, 
 
 Video snapshots are not supported: an upload that includes a video file fails with an "Unsupported content type" error. To share a screen recording on a pull request without diffing it, use [media sharing](../../media/README.md).
 
+PDF files are not supported either: convert each page to a PNG and upload the images.
+
+### Review the changes
+
+Argos shows the source of the file as a line diff, in two columns in **Side by side** and in one in **Changes**. JSON, YAML, XML, HTML, CSS, JavaScript and Markdown are syntax highlighted. HTML and Markdown are not rendered.
+
+You can [comment on a line or a range of lines](../../review-workflow/review-a-build.md#comment-on-exactly-what-changed).
+
 ### Framework support
 
 Besides the CLI, the [Vitest SDK](../../../sdks-reference/vitest.md#capturing-snapshots) uploads non-image snapshots with `argosSnapshot`, from browser or Node tests. [Contact us](https://argos-ci.com/contact) if you are interested in using this feature from another test framework.
