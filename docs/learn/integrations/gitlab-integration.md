@@ -34,7 +34,7 @@ You can also use a [Project Access Token](https://docs.gitlab.com/ee/user/projec
 1. From the dashboard, select your team or your personal account from the scope selector.
 2. Select the **Settings** tab and go to the **Integrations** section.
 3. Scroll to the **GitLab** section.
-4. Enter the generated token and select **Save**.
+4. Enter the generated token and select **Save**. On a team, only owners can set the token.
 
 ![Configure GitLab in Argos](<../../.gitbook/assets/gitlab configuration argos 6715b7d493508d93af13bd1d4cb58563.png>)
 {% endstep %}
@@ -72,7 +72,7 @@ The integration reports statuses; your pipeline uploads the screenshots. For a `
 
 ### Commit statuses
 
-Argos names its commit status as on GitHub (`argos`, or `argos/<build-name>`; see [commit status names](github-integration.md#commit-status-names)). The status moves through these GitLab states as the build progresses:
+Argos names its commit statuses as on GitHub (`argos`, or `argos/<build-name>`; see [commit status names](github-integration.md#commit-status-names)). When a commit has several builds, it adds an `argos/summary` status: see [Summary checks](../review-workflow/summary-checks.md). The status moves through these GitLab states as the build progresses:
 
 | Build                                                        | GitLab state |
 | ------------------------------------------------------------ | ------------ |
@@ -87,6 +87,8 @@ Argos names its commit status as on GitHub (`argos`, or `argos/<build-name>`; se
 | Aborted, out of screenshots or over the spend limit          | `canceled`   |
 
 GitLab adds the status to the commit's pipeline as an external job. Whether a `failed` status blocks merging is your choice: turn on **Pipelines must succeed** in your GitLab project's **Settings → Merge requests → Merge checks** to prevent merging while the pipeline has failed. Argos posts the same statuses either way.
+
+Argos posts the status on the commit the pipeline runs on (`CI_COMMIT_SHA`). In a merged results pipeline, that is the merge commit GitLab creates, so **Pipelines must succeed** takes the Argos status into account.
 
 #### Report changes awaiting review as running
 
@@ -106,3 +108,5 @@ To link a GitLab repository to a project that already exists in Argos, go to **P
 ### GitLab Self-Managed
 
 GitLab Self-Managed deployments are supported on the Argos Enterprise plan. These setups often require tailored configuration alongside SAML SSO and other enterprise features. To discuss enabling GitLab Self-Managed, [contact sales](https://argos-ci.com/contact).
+
+Argos calls the API of your GitLab instance over HTTPS, so its servers must be able to reach it.

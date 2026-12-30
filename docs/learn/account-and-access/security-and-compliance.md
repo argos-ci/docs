@@ -24,6 +24,14 @@ Argos is GDPR compliant. It is operated by Smooth Code SAS, a company establishe
 - **International transfers**: When personal data goes to a subprocessor outside the European Economic Area, in a country without an EU adequacy decision, the transfer relies on the European Commission's Standard Contractual Clauses, or on the EU-U.S. Data Privacy Framework for a certified US subprocessor.
 - **Subprocessors**: The current list is published in the [trust center](https://app.eu.vanta.com/argos/trust/8z3w834xz9a4snga4obms/subprocessors) and summarized in the [privacy policy](https://argos-ci.com/privacy). Argos tells customers before a new subprocessor starts processing their data, as set out in the DPA.
 
+Don't upload health or other special categories of personal data, payment card data or government identifiers, unless agreed in writing with Argos: see the [privacy policy](https://argos-ci.com/privacy).
+
+### Who owns your data
+
+You keep all rights to what you upload, screenshots included. Argos doesn't use it to train AI models without your consent. See sections 9 and 11 of the [Terms of service](https://argos-ci.com/terms).
+
+Argos stores what your CI uploads: screenshots, their metadata, and Playwright traces if you record them. From your Git provider, it reads commits, branches and pull requests, not the content of your files.
+
 ### Audit log
 
 Team owners see who did what in their team, from member and role changes to sign-in settings, API keys, billing and project settings, with how each person signed in and whether they went through the CLI, MCP or a coding agent. Read it in **Team Settings → Audit log**, through the REST API or through MCP. See [Audit log](audit-log.md).

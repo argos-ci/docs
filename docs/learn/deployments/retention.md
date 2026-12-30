@@ -27,6 +27,8 @@ So from a reviewer's point of view, a new deploy on the same branch effectively 
 
 Individual deployments can't be deleted, the same way [builds are immutable records](../review-workflow/builds-list.md#faq). There's no bulk-delete and nothing you need to clear out: deployments don't age, and they don't count toward your [screenshot quota](../billing-and-subscription/pricing-plans.md) (that quota applies to visual testing, not deployments).
 
+Hosting deployments is included in [every plan](../billing-and-subscription/pricing-plans.md#what-each-plan-includes), Hobby too, at no extra charge. Each file of a deployment can be up to **100 MB**. There is no limit on the number of files, the total size or the number of deployments.
+
 If you ever need to remove every deployment for a project, delete the project from **Settings → General**. This removes the project entirely, including its builds and deployments, and can't be undone.
 
 ### Choosing a deploy cadence

@@ -7,7 +7,7 @@ description: >-
 
 # Argos pricing plans
 
-Argos offers plans for individuals, teams, and enterprises — from the free Hobby plan to fully custom Enterprise options. For current details, see the [pricing page](https://argos-ci.com/pricing).
+Argos offers plans for individuals, teams, and enterprises — from the free Hobby plan to fully custom Enterprise options. For current details, see the [pricing page](https://argos-ci.com/pricing). Price changes are announced in the [changelog](https://argos-ci.com/changelog).
 
 ### What each plan includes
 
@@ -19,7 +19,8 @@ Hobby and Pro run the same visual testing product: every way to capture, upload,
 | Belongs to                                | Your personal account                         | A team                                |
 | Screenshots included                                | 5,000 / month                                | 35,000 / month                                |
 | Beyond the included screenshots                                | Uploads pause until the next billing period   | Billed per screenshot, except on [GitHub Marketplace](#pro-plans-on-github-marketplace) |
-| Members                                | Only you                                | Invite members, with [roles](../account-and-access/team-members-and-roles.md) |
+| Members                                | Only you                                | Unlimited, no per-member fee, with [roles](../account-and-access/team-members-and-roles.md) |
+| Projects                                | No limit                                | No limit                                |
 | Public and private repositories                                | Yes                                | Yes                                |
 | [Projects without a Git repository](../account-and-access/account-management.md#creating-a-project)                                | Yes                                | Yes                                |
 | [CI and monitoring build modes](../platform-fundamentals/build-modes.md)                                | Yes                                | Yes                                |
@@ -29,7 +30,7 @@ Hobby and Pro run the same visual testing product: every way to capture, upload,
 | [Flaky test detection](../reliability-and-flakiness/flaky-test-detection.md)                                | Yes                                | Yes                                |
 | [Test balancing and Test insights](../test-balancing/README.md) (beta) | Free during the beta | Free during the beta |
 | [Webhooks](../integrations/webhooks.md)                                | Yes                                | Yes                                |
-| [AI agent features](../../agents/README.md): MCP server, CLI, agent skills                                | Yes                                | Yes                                |
+| [REST API](https://argos-ci.com/docs/api-reference), [CLI](../../sdks-reference/argos-command-line-interface-cli.md), [MCP server and agent skills](../../agents/README.md)                                | Yes                                | Yes                                |
 | [Deployments](../deployments/README.md)                                | Yes                                | Yes                                |
 | [Deployment access protection](../deployments/access-protection.md)                                | Public, Standard protection                   | Adds All deployments                                |
 | [Custom domains](../deployments/urls-and-domains.md#custom-domain) for deployments                                | No                                | Yes                                |
@@ -54,7 +55,7 @@ The Hobby plan is free and belongs to your personal account. You can use it for 
 Designed for teams, with usage-based pricing. Pro includes everything in Hobby, and adds:
 
 - **No hard screenshot limit.** Screenshots beyond the included volume are billed at the per-screenshot rate, so uploads keep going instead of pausing. You can cap the extra cost with [spend management](spend-management.md#manage-your-spend).
-- **Team collaboration.** Invite members to your team, so several people review and approve builds.
+- **Team collaboration.** Invite as many members as you want at no extra cost, so several people review and approve builds.
 - **Chat notifications and automations.** Connect [Slack](../integrations/slack-integration.md), [Microsoft Teams](../integrations/microsoft-teams-integration.md) or [Discord](../integrations/discord-integration.md), and post build events to channels with [automations](../automations/README.md).
 - **Custom domains for deployments.** Serve production [deployments](../deployments/README.md) from a [domain you own](../deployments/urls-and-domains.md#custom-domain). During the Pro trial, custom domains unlock once you add a payment method.
 - **Access protection for all deployments.** The [All deployments](../deployments/access-protection.md#all-deployments) mode requires sign-in on the production domain too.
@@ -91,6 +92,8 @@ See [Usage & spend management](spend-management.md) for how each billing model h
 Every snapshot Argos stores for a build counts as one screenshot, whether it is an image or a non-image file such as Markdown, JSON or HTML.
 
 [ARIA snapshots](../../sdks-reference/playwright.md#aria-snapshots) (`.aria.yml` files) are the exception: an ARIA snapshot attached to a screenshot is free. The Playwright and Vitest SDKs attach the ARIA snapshot they capture with `ariaSnapshot: true`. To attach one you upload with the CLI, see [Attach an ARIA snapshot to a screenshot](../how-to-guides/visual-coverage/adding-aria-snapshots-manually.md#attach-an-aria-snapshot-to-a-screenshot). An ARIA snapshot on its own, such as one captured with `argosAriaSnapshot()`, counts as one screenshot.
+
+[Playwright traces](../../sdks-reference/playwright.md#automatic-artifacts) are free. The screenshot Playwright takes of a failed test counts as one, for each failed attempt.
 
 [Test reports](../test-balancing/test-reports.md) don't count: they are free during the beta.
 

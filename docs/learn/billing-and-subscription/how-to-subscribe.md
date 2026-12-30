@@ -78,9 +78,17 @@ To pay through your GitHub invoice instead of a card, start the subscription fro
 GitHub does not allow **invoiced GitHub accounts** to purchase paid plans on the Marketplace. If you see the error "Unfortunately, invoiced customers cannot purchase paid plans on the GitHub Marketplace", [subscribe through Stripe](#subscribe-through-stripe) instead.
 {% endhint %}
 
-### Subscribe a team whose trial has expired
+### When the trial ends
 
-If a team's trial has expired or its subscription was canceled, a banner at the top of the team pages offers a **Subscribe** button, which opens Stripe Checkout. A team that has never extended its trial also gets an **Extend trial** button there.
+If the team has no payment method when its trial ends:
+
+- **Uploads stop.** Argos rejects new builds and media, and the CI upload fails with "Build rejected: subscribe to a Pro plan to use Team features."
+- **Pull requests wait.** New commits get no Argos status, so a required Argos check keeps them from merging.
+- **Nothing is deleted.** Members can still open and review existing builds, and the baselines are there when uploads resume.
+
+To resume uploads, select **Subscribe** in the banner at the top of the team pages, which opens Stripe Checkout. The banner shows the same button after a subscription is canceled. A team that has never extended its trial also gets an **Extend trial** button there, for owners and billing members: it adds 14 days, once.
+
+To continue on the free Hobby plan instead, an owner can [transfer the projects](#transfer-your-projects) to a personal account.
 
 ### Manage your subscription
 

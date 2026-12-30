@@ -13,6 +13,8 @@ description: Who can open an Argos media share link, how long an uploaded file i
 | `team`     | Anyone signed in to Argos with access to the owning project. **Pro plans only.** |
 | `public`   | Anyone holding the URL. No sign-in.                                             |
 
+Whoever can open the page can read its comments. Posting one takes an Argos account with a role that can [review builds](../review-workflow/review-a-build.md#who-can-review) on the project, so on a personal account only its owner can comment.
+
 A share URL carries an unguessable token rather than the media's id, so a link cannot be found by guessing and does not reveal how much a project has uploaded. The token survives re-uploads: new versions never change the URL. Share pages are `noindex`, so they don't turn up in search results.
 
 #### The default follows your project
@@ -37,7 +39,7 @@ A `team` link does not unfurl, on purpose. That metadata is read by a crawler ca
 
 That is a consequence of what the feature is for. GitHub renders an embedded image by fetching it **server-side**, through a proxy that carries no Argos session — so a file that required authentication could not appear in a pull request at all. Argos protects the bytes with an unguessable content-addressed URL rather than with a session, exactly as it already serves build screenshots.
 
-Treat a media file as "anyone with the link", and the share page as the part that respects your project's access. If a file must never be reachable by an outsider who obtains its URL, don't upload it.
+Treat a media file as "anyone with the link", and the share page as the part that respects your project's access. If a file must never be reachable by an outsider who obtains its URL, don't upload it. Don't upload health or other special categories of personal data, payment card data or government identifiers, unless agreed in writing with Argos: see the [privacy policy](https://argos-ci.com/privacy).
 {% endhint %}
 
 ### Retention
@@ -78,6 +80,8 @@ Argos verifies the bytes, not the extension: finalizing reads the file's first 6
 | Pro   | 500 MB              |
 
 The limit is checked when the upload is registered, and enforced again by storage itself before the bytes land — so an oversized upload fails fast instead of transferring and then being rejected. A long screen recording is the usual thing that trips it; trim it before uploading.
+
+An image can have at most 100 million pixels, on every plan.
 
 ### What Argos does to your file
 

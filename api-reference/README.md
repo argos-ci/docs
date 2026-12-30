@@ -11,6 +11,8 @@ The Argos API is organized around [REST](https://en.wikipedia.org/wiki/REST). It
 
 Most of the time you'll interact with Argos through one of the [SDKs](https://argos-ci.com/docs/reference/playwright) or the [CLI](https://argos-ci.com/docs/reference/argos-command-line-interface-cli), which call this API for you. You can also call it directly to build your own integrations.
 
+New API features are announced in the [changelog](https://argos-ci.com/changelog), and deprecated fields are marked as such in the reference.
+
 ## Base URL
 
 All requests are made to the following base URL:

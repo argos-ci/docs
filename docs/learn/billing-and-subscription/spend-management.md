@@ -13,11 +13,25 @@ Argos bills on screenshot usage, so keeping an eye on it is how you keep costs u
 Argos counts every screenshot registered in a build during the billing period. A few rules worth knowing:
 
 - **Usage is counted per account.** The screenshots of every project on your personal account or team add up against one allowance, whether the projects are public or private.
-- **Unchanged screenshots count.** Every screenshot in a build counts toward your quota, whether or not it differs from the baseline — comparing is the work Argos does on each one.
+- **Unchanged screenshots count.** Every screenshot in a build counts toward your quota, whether or not it differs from the baseline — comparing is the work Argos does on each one. Running the same commit again creates a new build, which counts again, even when the files are identical.
 - **Failed builds count.** Screenshots count once their upload completes, including builds whose test suite failed or that errored during comparison. A build that never finishes uploading isn't billed, but the screenshots it uploaded count toward your plan's limit and your spend amount until the billing period ends.
 - **Omitted screenshots don't count.** In a [subset build](../how-to-guides/ci-pipelines/subset-builds.md), only the screenshots you upload are counted, not the baseline screenshots you leave out.
 
 See [What counts as a screenshot](pricing-plans.md#what-counts-as-a-screenshot) for ARIA snapshots, media uploads and the Storybook rate.
+
+### Upload fewer screenshots
+
+- **Test the pull requests that need it.** Always run the full suite on your main branch, which keeps the baselines current. On a pull request that can't change the interface, don't run it, or create a [skipped build](../how-to-guides/ci-pipelines/skipping-a-build.md) if the Argos check is required.
+- **Upload only the affected tests** of a pull request, with a [subset build](../how-to-guides/ci-pipelines/subset-builds.md).
+- **Cancel outdated runs.** Argos can't cancel a build, but a CI run canceled before its upload ends isn't billed. On GitHub Actions, cancel the previous run of a pull request when you push again:
+
+  ```yaml
+  concurrency:
+    group: visual-tests-${{ github.event.pull_request.number || github.run_id }}
+    cancel-in-progress: true
+  ```
+
+  Outside a pull request, each run has its own group, so the builds of your main branch always finish. On GitLab CI, use [`interruptible`](https://docs.gitlab.com/ci/yaml/#interruptible).
 
 ### Monitor your usage
 

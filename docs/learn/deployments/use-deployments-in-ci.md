@@ -11,7 +11,7 @@ This page walks through a GitHub Actions setup for Storybook. The same pattern w
 ### Prerequisites
 
 * A static build step that produces a directory (for Storybook: `npm run build-storybook` → `storybook-static/`).
-* An `ARGOS_TOKEN` available as a CI secret. You can also use [OIDC or tokenless authentication](../integrations/github-actions-authentication.md) to avoid managing a secret. With tokenless authentication, Argos doesn't report [GitHub deployments](../integrations/github-integration.md#github-deployments).
+* An `ARGOS_TOKEN` available as a CI secret. You can also use [OIDC or tokenless authentication](../integrations/github-actions-authentication.md) to avoid managing a secret. Tokenless authentication only creates previews, so the push to `main` below needs OIDC or `ARGOS_TOKEN`, and Argos doesn't report its deployments as [GitHub deployments](../integrations/github-integration.md#github-deployments).
 
 ### GitHub Actions example
 
@@ -88,6 +88,21 @@ The `deploy` and `upload` commands are independent: you can run both in the same
 Argos posts a single pull request comment that lists both the deployment URLs and the visual build results.
 
 <figure><img src="../../.gitbook/assets/pr comment d8856fb76179f0d92711fd7855d77906.png" alt=""><figcaption><p><em>GitHub pull request comment showing both the deployment  and the Argos visual build.</em></p></figcaption></figure>
+
+### Deploy several Storybooks from a monorepo
+
+A deployment has no name: a second deployment of the same branch in the same project replaces the first one on the [branch URL](urls-and-domains.md#branch-url) and the production domain. To keep several Storybooks side by side, create one Argos project for each, and choose it with `--project`:
+
+```yaml
+- run: npx --no-install argos deploy ./packages/ui/storybook-static --project acme/ui
+  env:
+    ARGOS_TOKEN: ${{ secrets.ARGOS_TOKEN }}
+- run: npx --no-install argos deploy ./apps/web/storybook-static --project acme/web
+  env:
+    ARGOS_TOKEN: ${{ secrets.ARGOS_TOKEN }}
+```
+
+Use a [project API key linked to these projects](../account-and-access/project-api-keys.md#use-an-api-key-linked-to-several-projects). OIDC fails when several projects are connected to the same repository. Tokenless authentication works, for previews only.
 
 ### Status checks
 

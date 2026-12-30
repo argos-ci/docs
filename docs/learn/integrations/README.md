@@ -13,7 +13,7 @@ Argos integrates with your Git provider to post build statuses on pull requests,
 
 * [GitHub integration](github-integration.md) – Install the Argos GitHub App for statuses, comments, and merge queue support
 * [GitLab integration](gitlab-integration.md) – Connect GitLab to get statuses on merge requests
-* [Other Git providers](other-git-providers.md) – Bitbucket and Azure DevOps status, and how to use Argos without a native integration
+* [Other Git providers](other-git-providers.md) – Bitbucket and Azure DevOps have no native integration: how to use Argos without commit statuses or pull request comments
 
 ### CI authentication
 

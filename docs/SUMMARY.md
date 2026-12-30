@@ -139,6 +139,7 @@
 ***
 
 * [Website](https://argos-ci.com/homepage)
+* [Changelog](https://argos-ci.com/changelog)
 * [Discord](https://argos-ci.com/discord)
 * [GitHub](https://github.com/argos-ci)
 * [Contact support](https://argos-ci.com/contact)

@@ -36,6 +36,8 @@ For setup and login instructions, see [SAML Single Sign-On](saml-single-sign-on.
 
 You can create a project in two ways from the **New Project** page, on every plan — import an existing Git repository, or start with just a name and connect a repository later.
 
+The project belongs to the account selected in the scope selector. In a team, only [owners](team-members-and-roles.md#owner-role) can create projects.
+
 {% tabs %}
 {% tab title="Import a Git repository" %}
 Choose **Import a Git repository** and select a Git provider (GitHub or GitLab) to import a repository. Argos links the project to that repository, which enables [pull request comments](../review-workflow/pull-request-comments.md) and status checks.
@@ -63,6 +65,8 @@ To link a repository to a project you created without Git:
 3. Select a Git provider and choose the repository to connect.
 
 You can disconnect or change the repository from the same section at any time.
+
+After you disconnect it, uploads with a project API key still work, but OIDC and tokenless uploads fail, and Argos stops posting commit statuses and pull request comments. Those already posted stay as they are, so remove Argos from your required checks. A project that follows the repository's [visibility](#project-visibility) becomes private.
 
 ### Project visibility
 
@@ -125,7 +129,7 @@ Team settings and members can be managed from the team’s settings page.
 
 Your first team automatically starts with a **14-day free trial of Argos Pro**.
 
-The trial includes unlimited users and **35,000 free screenshots**.
+The trial includes unlimited users and **35,000 free screenshots**. Past that, the paid plan starts right away if the team has a payment method. Otherwise, uploads are rejected until it subscribes. See [When the trial ends](../billing-and-subscription/how-to-subscribe.md#when-the-trial-ends).
 
 #### Team avatar
 
