@@ -140,6 +140,8 @@ export default defineConfig({
           browser: {
             enabled: true,
             headless: true,
+            // Size of the browser for stories that don't select a viewport.
+            viewport: { width: 1200, height: 900 },
             provider: playwright({
               // Reduce text rendering differences between machines.
               launchOptions: {
@@ -225,7 +227,7 @@ jobs:
 ```
 {% endcode %}
 
-`ARGOS_TOKEN` is a [project API key](../../learn/account-and-access/project-api-keys.md): create one in your project's **Settings → Authentication**, and copy it right away, as Argos only shows it once. On GitHub Actions, you can also use [OIDC or tokenless authentication](../../learn/integrations/github-actions-authentication.md) to avoid managing a secret.
+`ARGOS_TOKEN` is a [project API key](../../learn/account-and-access/project-api-keys.md): create one in your project's **Settings → Authentication**, and copy it right away, as Argos only shows it once. On GitHub Actions, you can also use [OIDC or tokenless authentication](../../learn/integrations/github-actions-authentication.md) to avoid managing a secret. Tokenless authentication can't deploy to production, so the push to `main` above needs OIDC or `ARGOS_TOKEN`.
 
 For other CI providers, see [Run Argos in CI](../../learn/how-to-guides/ci-pipelines/run-argos-in-ci.md) for the tests and [Use deployments in CI](../../learn/deployments/use-deployments-in-ci.md) for the deployment.
 {% endstep %}
@@ -253,7 +255,7 @@ You don't update any file. Review the build in Argos and [approve the changes](.
 
 <summary>Why do screenshots differ between my machine and CI?</summary>
 
-Fonts, text rendering, and browser versions depend on the operating system, so the same page renders slightly differently on macOS and on a Linux CI runner. The Argos plugin uploads to Argos only from CI (`uploadToArgos: !!process.env.CI`), so Argos only compares screenshots captured on CI, and the `launchOptions` flags make text render the same way on every machine. See [Stabilize text rendering](../../learn/reliability-and-flakiness/flaky-tests/stabilize-text-rendering.md) and [Browser glitches](../../learn/reliability-and-flakiness/flaky-tests/browser-glitches.md).
+Fonts, text rendering, and browser versions depend on the operating system, so the same page renders slightly differently on macOS and on a Linux CI runner. The Argos plugin uploads to Argos only from CI (`uploadToArgos: !!process.env.CI`), so Argos only compares screenshots captured on CI, and the `launchOptions` flags reduce text rendering differences between machines. See [Stabilize text rendering](../../learn/reliability-and-flakiness/flaky-tests/stabilize-text-rendering.md) and [Browser glitches](../../learn/reliability-and-flakiness/flaky-tests/browser-glitches.md).
 
 </details>
 

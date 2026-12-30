@@ -19,14 +19,14 @@ Argos selects the baseline by finding the closest build in your Git history that
 **Criteria on the candidate build itself:**
 
 * **It is complete.** Argos has finished processing it.
-* **Its tests passed.** None of the tests that produced the screenshots failed. Argos learns this from the test results that the [Playwright reporter](../../sdks-reference/playwright.md#retries-and-baseline-eligibility) and the Cypress [`registerArgosTask`](../../sdks-reference/cypress.md#registerargostaskon-config-options) send with the screenshots. A build uploaded without test results, with the CLI for example, counts as passed.
+* **Its tests passed.** None of the tests that produced the screenshots failed. Argos learns this from the test results that the [Playwright reporter](../../sdks-reference/playwright.md#retries-and-baseline-eligibility) and the Cypress [`registerArgosTask`](../../sdks-reference/cypress.md#registerargostaskon-config-options) send with the screenshots. A build uploaded without test results, with the CLI or the Vitest and Storybook SDKs for example, counts as passed.
 * **It is not a** [**subset**](../how-to-guides/ci-pipelines/subset-builds.md)**.** It uploaded the full set of snapshots.
 * **It has no active rejection.** A build whose changes were rejected (and the rejection not [dismissed](../review-workflow/review-a-build.md)) can never serve as a baseline, whatever its type.
 
 **Criteria relative to the new build:**
 
 * **Same build name and mode.** Only builds with the same [build name](../how-to-guides/ci-pipelines/monorepos-setup.md) and [build mode](build-modes.md) are considered.
-* **Commit ancestry.** The candidate's commit must be the **merge base** or one of its ancestors. The merge base is the closest common commit between your branch and the baseline branch. In practice, this means the baseline reflects the code your branch actually started from.
+* **Commit ancestry.** The candidate's commit must be the **merge base** or one of its ancestors. The merge base is the closest common commit between your branch and the baseline branch: the code your branch started from. On GitHub Actions `pull_request` events, Argos takes the tip of the base branch as the merge base, because GitHub tests your branch merged into it.
 
 #### When the baseline must be approved
 
@@ -44,6 +44,14 @@ Among the builds that meet the criteria on the candidate build itself and share 
 {% hint style="info" %}
 When you push directly to a baseline branch that isn't auto-approved, as in a trunk-based workflow where each push is reviewed in Argos, the merge base is the pushed commit itself. Argos then compares the push with the closest approved build in its history, not with the previous push. Approve a build to make it the baseline for the next pushes; until you do, they keep comparing with the last approved one.
 {% endhint %}
+
+#### Squash and rebase merges
+
+A squash or rebase merge creates a new commit, so the pull request's own builds aren't in the history of your base branch. Run your suite on the base branch, or in the [merge queue](../integrations/github-integration.md#merge-queue-support).
+
+#### Changes already merged show up in your pull request
+
+Argos used an older build, because the commit it should compare with on the base branch has no eligible build yet: its CI is still running, failed or was skipped. Get a complete build that passes on the base branch, then run the pull request again.
 
 ### Check whether a build can be a baseline
 
@@ -77,7 +85,7 @@ By default, the repository's default branch is used as the baseline branch. You 
 
 ### Auto-approved branches
 
-Builds on **auto-approved branches** are approved automatically, so they can serve as baselines without a manual review. Branches are matched by pattern (e.g., `main`, `master`, or `develop`).
+Builds on **auto-approved branches** are approved automatically, so they can serve as baselines without a manual review. The pattern is a glob, such as `main`, `{main,production}` or `release/**`. To match every branch, use `**`: `*` stops at a slash, so it leaves out `feature/login`.
 
 Only builds that aren't tied to a pull request are auto-approved. A pull request build is never auto-approved, even when its branch matches the pattern.
 

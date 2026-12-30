@@ -31,11 +31,11 @@ Take two pull requests:
 1. **#101 Add the order summary**, from `feat/summary` into `main`.
 2. **#102 Refactor the order summary card**, from `feat/summary-card` into `feat/summary`.
 
-#102 is stacked on #101. Its [baseline branch](../platform-fundamentals/baseline-build.md#the-baseline-branch) is `feat/summary`, so Argos compares it with the build of #101 on the commit `feat/summary-card` starts from. If the refactor changes nothing visible, the build of #102 reports no changes. Compared with `main`, it would show every change of #101 again.
+#102 is stacked on #101. Its [baseline branch](../platform-fundamentals/baseline-build.md#the-baseline-branch) is `feat/summary`, so Argos compares it with the build of #101 on the [merge base](../platform-fundamentals/baseline-build.md#how-argos-selects-the-baseline). If the refactor changes nothing visible, the build of #102 reports no changes. Compared with `main`, it would show every change of #101 again.
 
 A build is usually a baseline only once it's [approved](../platform-fundamentals/baseline-build.md#when-the-baseline-must-be-approved). For a stacked pull request, Argos uses the build of the pull request below even before anyone approves it: that pull request is still in review, and its build is the state yours starts from. A rejected build is never used.
 
-Rebase your pull request on the one below to compare with its latest changes. Once the pull request below is merged and yours targets your baseline branch again, its next build compares with that branch as usual.
+On GitHub Actions `pull_request` events, each push to your pull request compares with the latest commit of the one below. Elsewhere, rebase yours on the one below to compare with its latest changes. Once the pull request below is merged and yours targets your baseline branch again, its next build compares with that branch as usual.
 
 ### Move through the stack
 

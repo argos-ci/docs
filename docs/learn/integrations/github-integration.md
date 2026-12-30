@@ -37,10 +37,10 @@ On GitHub Actions `pull_request` events, `GITHUB_SHA` points to an ephemeral mer
 Special cases:
 
 * On `pull_request_target` events, `GITHUB_SHA` points to the base branch, so Argos uses the pull request head commit as the build commit instead.
-* Outside a pull request (a push to a branch), the status is posted on the commit the screenshots were captured from.
+* Outside a pull request (a push to a branch, or a manual `workflow_dispatch` run), the status is posted on the commit the screenshots were captured from.
 * In a [merge queue](#merge-queue-support), the status is posted on the merge group's commit, where the queue reads it, and Argos doesn't comment on the pull request.
 
-To override detection, in a custom pipeline for example, set the `ARGOS_COMMIT` (a full SHA: 40 characters, or 64 in a SHA-256 repository) and `ARGOS_BRANCH` environment variables.
+To override detection, in a custom pipeline for example, set the `ARGOS_COMMIT` (a full SHA: 40 characters, or 64 in a SHA-256 repository) and `ARGOS_BRANCH` environment variables. To attach the build to a pull request, set `ARGOS_PR_NUMBER`. See [every variable](../how-to-guides/ci-pipelines/run-argos-in-ci.md#any-other-ci), including the ones for the pull request's head commit and base branch.
 
 ### Commit status states
 
@@ -57,8 +57,11 @@ Each Argos status moves through these GitHub states as the build progresses:
 | Changes rejected                                                       | `failure`    | "… rejected"                                 |
 | Changes detected on an auto-approved build                             | `success`    | "…, automatically approved"                  |
 | [Skipped](../how-to-guides/ci-pipelines/skipping-a-build.md)           | `success`    | "Build skipped"                              |
+| Aborted, out of screenshots or over the spend limit                    | `error`      | "Build aborted: …"                           |
 
-Once the comparison is done, the description starts with the screenshot counts, such as "2 changed, 1 added".
+Once the comparison is done, the description starts with the screenshot counts, such as "2 changed, 1 added". It can also count removed and ignored screenshots, and "failures": the screenshots your test framework took of failed tests, which don't change the result. See [Snapshot statuses](../review-workflow/review-a-build.md#snapshot-statuses).
+
+Reviewing a build updates its status in place, without running your CI again.
 
 A build on an [auto-approved branch](../platform-fundamentals/baseline-build.md#auto-approved-branches) outside a pull request is approved automatically, so its status passes even when it has changes.
 
@@ -178,6 +181,8 @@ Argos provides a dedicated GitHub App that connects directly to your repositorie
 
 ![Repository access settings for the Argos GitHub App](<../../.gitbook/assets/repository access 9f17c9ae0a701fcacc914b10dea40a5e.jpg>)
 
+To remove the app, see [Uninstall the GitHub App](../account-and-access/account-management.md#uninstall-the-github-app).
+
 #### Who can connect a repository
 
 You don't need to be an owner of the GitHub organization to connect a repository that the Argos GitHub App already covers. Each step takes a different role:
@@ -194,13 +199,19 @@ With [GitHub without content access](#github-integration-without-content-permiss
 
 ### Required GitHub App permissions
 
-Argos needs the following permissions to operate:
+Argos has two GitHub Apps, one for each [access level](#choose-your-access-level). They request these permissions, and no others:
 
-* **Contents**: used to find a common commit ancestor between branches
-* **Statuses**: used to add statuses to commits
-* **Pull requests**: used to add comments in pull requests
-* **Deployments** (read and write): used to report [deployments](#github-deployments) to GitHub
-* **Actions**: used to re-run an individual GitHub Actions workflow run when a check is retried from Argos, and to look up workflow runs for [tokenless authentication](github-actions-authentication.md#tokenless-authentication)
+| Permission                         | Full access    | Without content access | Used to                                                                                                                       |
+| ---------------------------------- | -------------- | ---------------------- | ----------------------------------------------------------------------------------------------------------------------------- |
+| Contents                           | Read-only      | No access              | Find the common commit between branches, and read commit titles and authors                                                   |
+| Commit statuses                    | Read and write | Read and write         | Post [commit statuses](#commit-status-names)                                                                                  |
+| Pull requests                      | Read and write | Read and write         | Read pull requests and post [comments](../review-workflow/pull-request-comments.md)                                            |
+| Deployments                        | Read and write | Read and write         | Report [deployments](#github-deployments)                                                                                      |
+| Actions                            | Read-only      | No access              | Look up workflow runs, for [tokenless authentication](github-actions-authentication.md#tokenless-authentication) and re-runs of parallel jobs |
+| Checks                             | No access      | Read and write         | Read commit titles and authors, since this app can't read your repository's content                                            |
+| Metadata                           | Read-only      | Read-only              | List your repositories. GitHub requires it for every app                                                                       |
+| Members (organization)             | Read-only      | Read-only              | Sync your team with [GitHub single sign-on](../account-and-access/github-single-sign-on.md)                                    |
+| Email addresses (account)          | Read-only      | No access              | Read your verified email addresses when you sign in with GitHub                                                                |
 
 We take your security and privacy seriously. If you have any concerns or questions, please [contact us](https://argos-ci.com/contact).
 
@@ -263,7 +274,7 @@ steps:
 
 ### GitHub integration without content permission
 
-If you prefer to use Argos without granting full content access to your repositories, you can integrate via a more restricted setup.
+If you prefer to use Argos without granting full content access to your repositories, you can integrate via a more restricted setup. It is available on teams only. On a personal account, you can [use a project without a connected repository](../account-and-access/account-management.md#creating-a-project) instead: Argos then posts no commit statuses or pull request comments.
 
 This setup does not support [tokenless authentication](github-actions-authentication.md#tokenless-limitations) from GitHub Actions: authenticate with [OIDC](github-actions-authentication.md#oidc) or a project API key instead.
 

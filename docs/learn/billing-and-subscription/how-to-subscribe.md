@@ -60,7 +60,7 @@ The [project API keys](../account-and-access/project-api-keys.md) linked only to
 
 ### Add a payment method
 
-During the trial, the team's **Settings → Billing** page shows how many days are left. Select **Add a payment method** to open the Stripe portal and enter your card — without it, the team loses access to team features when the trial ends.
+During the trial, the team's **Settings → Billing** page shows how many days are left. Select **Add a payment method** to open the Stripe portal and enter your card. Without it, [uploads stop when the trial ends](#when-the-trial-ends).
 
 ![The Plan card of a team on the Pro trial](../../.gitbook/assets/team-pro-trial-plan-card.png)
 {% endstep %}
@@ -78,15 +78,28 @@ To pay through your GitHub invoice instead of a card, start the subscription fro
 GitHub does not allow **invoiced GitHub accounts** to purchase paid plans on the Marketplace. If you see the error "Unfortunately, invoiced customers cannot purchase paid plans on the GitHub Marketplace", [subscribe through Stripe](#subscribe-through-stripe) instead.
 {% endhint %}
 
-### Subscribe a team whose trial has expired
+### When the trial ends
 
-If a team's trial has expired or its subscription was canceled, a banner at the top of the team pages offers a **Subscribe** button, which opens Stripe Checkout. A team that has never extended its trial also gets an **Extend trial** button there.
+If the team has a payment method, the paid plan starts and uploads continue. If it has none when the trial ends, or when it goes past the 35,000 included screenshots:
+
+- **Uploads stop.** Argos rejects new builds and media, and the CI upload fails with "Build rejected: subscribe to a Pro plan to use Team features."
+- **Pull requests wait.** New commits get no Argos status, so a required Argos check keeps them from merging.
+- **Nothing is deleted.** Members can still open and review existing builds, and the baselines are there when uploads resume.
+
+To resume uploads, select **Subscribe** in the banner at the top of the team pages, which opens Stripe Checkout. Owners and billing members can also select **Extend trial** there, once per team, to get 14 more days. After a canceled subscription, the banner shows **Subscribe** too.
+
+To continue on the free Hobby plan instead, an owner can [transfer the projects](#transfer-your-projects) to a personal account.
 
 ### Manage your subscription
 
-To view invoices, update your payment method, or cancel your plan, go to the team's **Settings → Billing** and select **Manage subscription**.
+Team [owners and billing members](../account-and-access/team-members-and-roles.md#billing-role) manage the subscription from the team's settings:
 
-You are redirected to your payment provider — the Stripe customer portal, or GitHub Marketplace if you subscribed there.
+- **Payment method and billing details**: in **Settings → Billing**, select **Payment and billing details** to open the Stripe customer portal. You can change the card, the billing name, email and address, and the tax ID there.
+- **Invoices**: open **Settings → Invoices** to view and download them.
+- **Receipts**: Stripe emails a receipt after each payment, to the billing email. That is the email entered at checkout, or the one of the person who started the trial. To send receipts to your finance team, change it under **Payment and billing details**.
+- **Cancel**: use the **Cancel subscription** card at the bottom of **Settings → Billing**.
+
+If you subscribed through GitHub Marketplace, select **Manage on GitHub** in **Settings → Billing** instead: GitHub handles the payment, the invoices and the cancellation.
 
 ### Next steps
 

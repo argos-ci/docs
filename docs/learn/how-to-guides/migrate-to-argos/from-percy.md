@@ -181,7 +181,7 @@ Drop `percy exec --` and run your tests directly. Replace the `PERCY_TOKEN` secr
 {% step %}
 ### Delete Percy configuration
 
-Remove `.percy.yml` / `percy.config.js` and the `PERCY_TOKEN` secret. See the notes below for where its options map in Argos.
+Remove `.percy.yml` / `percy.config.js` and the `PERCY_TOKEN` secret. Argos has no configuration file: you configure it with options and environment variables. See the notes below for where its options map in Argos.
 {% endstep %}
 {% endstepper %}
 

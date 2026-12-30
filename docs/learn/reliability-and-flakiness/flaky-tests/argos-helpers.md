@@ -8,6 +8,8 @@ description: >-
 
 Every Argos SDK recognizes `data-visual-test` attributes on your elements, giving you control over how dynamic content appears in screenshots. Use them for anything you can't stabilize at the source — dates, avatars, ads, or third-party widgets.
 
+Helpers apply when the screenshot is taken: you can't draw an area to ignore in the review. For images you upload with the CLI, mask them before the upload.
+
 ### Helpers
 
 * `data-visual-test="transparent"`: Makes the element invisible with `opacity: 0` and transparent text, and switches its font to monospace. Unlike `removed`, the element keeps a place in the layout.
@@ -16,6 +18,8 @@ Every Argos SDK recognizes `data-visual-test` attributes on your elements, givin
 * `data-visual-test-no-radius`: Strips the border radius from the element. See [Browser glitches](browser-glitches.md).
 * `data-visual-test-wait-bg-img`: Waits for the element's (and its descendants') CSS background images to load before capturing. See [Wait for background images](wait-for-background-images.md).
 * `data-image-type="gif"`: Flags an image as a GIF so it's paused even when its URL has no `.gif` extension. See [Pause animated GIFs](pause-gifs.md).
+
+`transparent`, `removed` and `blackout` cover the element and everything inside it: you can't show a child of a hidden element again.
 
 For example, to hide a clock from the captured screenshot:
 

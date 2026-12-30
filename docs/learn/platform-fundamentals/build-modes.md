@@ -71,6 +71,8 @@ Monitoring mode is **opt-in**. It is designed to track visual changes outside th
 
 In this mode, your tests capture screenshots on a chosen branch (e.g., `main` or a release branch). Argos compares them **only against the latest approved build**: Git history is ignored, and the approval status alone defines the baseline.
 
+`ARGOS_REFERENCE_BRANCH` and `ARGOS_REFERENCE_COMMIT` have no effect in this mode. To return to an older baseline, reject the newer builds or dismiss their approvals.
+
 #### Workflow
 
 {% stepper %}

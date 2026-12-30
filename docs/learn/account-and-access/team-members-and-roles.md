@@ -38,6 +38,7 @@ The Owner role is the highest level of authority within a team, with full access
 
 * Oversee and manage all team resources and projects.
 * Modify team settings, including billing.
+* Create and transfer projects.
 * Grant or revoke access to team projects and assign project roles.
 * Access and modify all projects, including their settings.
 
@@ -46,6 +47,8 @@ The Owner role is the highest level of authority within a team, with full access
 Owners have unrestricted access to all team functionality, can modify all settings, and change other members' roles. They inherently act as project administrators for every project in the team.
 
 Teams can have more than one owner — for continuity, we recommend at least two. Role changes, including assigning and revoking roles, are exclusive to owners.
+
+In **Settings → API keys**, owners also see the personal API keys and the authorized applications that members use to reach the team, and can revoke their access to it.
 
 #### Billing role
 
@@ -77,7 +80,7 @@ Members are the most common role in the team. They have access to all projects b
 
 **Access and permissions**
 
-Members have full autonomy to review projects and edit project settings. They can't edit team settings or invite new users to the team — only owners can.
+Members have full autonomy to review projects and edit project settings. They can't create or transfer projects, edit team settings or invite new users to the team — only owners can.
 
 #### Contributor role
 

@@ -147,6 +147,22 @@ Only screenshots captured and uploaded in the subset build are registered. Each 
 
 <details>
 
+<summary>Can I approve a subset build?</summary>
+
+Yes. Approving it passes its commit status, and your approvals [carry over](../../review-workflow/review-a-build.md#when-new-commits-are-pushed) to the next builds of the pull request. The build still never becomes a baseline: the baseline moves forward when the full suite runs on your main branch.
+
+</details>
+
+<details>
+
+<summary>How do I know whether a build is a subset?</summary>
+
+Its [baseline eligibility](../../platform-fundamentals/baseline-build.md#check-whether-a-build-can-be-a-baseline) says so in the app, and the screenshots it left out are listed under **Skipped** instead of **Removed**. The API doesn't return it.
+
+</details>
+
+<details>
+
 <summary>Why can’t a subset build be a baseline?</summary>
 
 Baselines must represent the full test suite. Subset builds are incomplete by design and would cause missing screenshots in comparisons.

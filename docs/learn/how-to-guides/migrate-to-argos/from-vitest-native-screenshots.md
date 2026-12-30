@@ -192,7 +192,7 @@ Yes. `argosScreenshot` is a separate command and doesn't change `toMatchScreensh
 
 <summary>Do I still need Docker to keep screenshots consistent?</summary>
 
-No. Argos compares each screenshot with a baseline captured on CI, so you don't need to render locally in the same environment as CI to match committed images. Keep the text-rendering `launchOptions` above: they make glyphs render the same way on every machine. See [Stabilize text rendering](../../reliability-and-flakiness/flaky-tests/stabilize-text-rendering.md).
+No. Argos compares each screenshot with a baseline captured on CI, so you don't need to render locally in the same environment as CI to match committed images. Keep the text-rendering `launchOptions` above: they reduce text rendering differences between machines. See [Stabilize text rendering](../../reliability-and-flakiness/flaky-tests/stabilize-text-rendering.md).
 
 </details>
 

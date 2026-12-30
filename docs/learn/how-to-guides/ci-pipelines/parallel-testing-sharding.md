@@ -18,6 +18,8 @@ Argos integrates with Playwright out of the box, including [Playwright test shar
 
 If you use an advanced orchestration system like the excellent one from [Currents](https://currents.dev/), use [finalize mode](#finalize-mode) instead: the number of shards isn't known upfront.
 
+If your matrix splits the suite without `--shard`, for example with one job per browser, set the `ARGOS_PARALLEL` variables [below](#other-sdks) in each job. The reporter reads them too.
+
 ### Other SDKs
 
 For environments beyond Playwright, parallel mode is configured through environment variables:

@@ -120,6 +120,16 @@ Fonts, text rendering, and browser versions depend on the operating system, so t
 
 </details>
 
+<details>
+
+<summary>Can I test a native mobile app?</summary>
+
+Yes. Save PNG screenshots to a folder from Detox, Maestro, XCUITest or Espresso, then run `argos upload ./screenshots`. With Appium, take them with the [WebdriverIO SDK](../sdks-reference/webdriverio.md).
+
+Argos doesn't run the simulator or the device, and it can't stabilize a native screen: use the same device and OS version on every run, and fix the time and battery level shown in the status bar.
+
+</details>
+
 ### Next steps
 
 * [Stabilize screenshots](../learn/reliability-and-flakiness/flaky-tests/README.md) – Prevent flaky diffs before they reach your pull requests

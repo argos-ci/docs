@@ -12,6 +12,8 @@ Every surface uses the same three-step flow described in [How it works](./#how-i
 argos media upload before.png after.png
 ```
 
+This requires `@argos-ci/cli` 6.8.0 or later.
+
 Pass as many files as you like. Each one is validated up front — an unsupported type, an unreadable path or a name collision fails the batch before anything is transferred — then uploaded in turn and printed with its own share URL and Markdown embed. Add `--json` when you parse the output.
 
 | Flag                        | What it does                                                                                                                          |

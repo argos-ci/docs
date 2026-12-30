@@ -22,6 +22,8 @@ Launch Chromium with two flags that remove the most variable parts of text rende
 * `--disable-lcd-text` — forces **grayscale antialiasing** instead of subpixel rendering, removing the red/blue edge fringing.
 * `--font-render-hinting=none` — disables font hinting, so glyphs are no longer snapped to each platform's pixel grid. Chromium only reads this flag in headless mode (the headless shell Playwright uses by default); it has no effect on a headed browser.
 
+Keep both flags even though the SDK sets `stabilize.fontAntialiasing`: that option only adds the `-webkit-font-smoothing: antialiased` CSS property to the page, which has no effect on Linux.
+
 {% tabs %}
 {% tab title="Playwright" %}
 Add the launch options to the `use` block of your Playwright configuration:

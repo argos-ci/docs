@@ -25,7 +25,7 @@ Every build is complete, on pull requests and on main. A suite executes at most 
 
 ### 1. Write snapshots to a directory inside the package
 
-Capture snapshots to a directory owned by the task's package — Argos SDKs default to `./screenshots`. Don't upload from inside the test task (skip the SDK reporter / `uploadToArgos` option): the upload moves to a later step, outside the cache boundary.
+Capture snapshots to a directory owned by the task's package. Argos SDKs write to `./screenshots` by default. With Playwright, remove the Argos reporter: with it, screenshots [go to `test-results/`](../../../sdks-reference/playwright.md#where-screenshots-are-saved). Don't upload from inside the test task (with Vitest and Storybook, leave `uploadToArgos` off): the upload moves to a later step, outside the cache boundary.
 
 ### 2. Declare the directory as a cached task output
 
@@ -115,6 +115,16 @@ This costs a re-run of the Argos-enabled suites on every main commit, and upload
 <summary>How do PR builds compare against the right screenshots when suites are cached?</summary>
 
 Argos resolves the baseline by walking the ancestor commits of the pull request's merge base until it finds an eligible build. As long as main builds are complete — automatic with the outputs-caching pattern, forced in the subset + finalize pattern — the nearest ancestor build contains an up-to-date version of every screenshot.
+
+</details>
+
+<details>
+
+<summary>How do I repair a stale baseline?</summary>
+
+Run the full suite again on your main branch, with the same build names and without the subset option. If your cache doesn't store the screenshots, skip it for that run. A manual run (`workflow_dispatch`) on the main branch works: it has no pull request, so its build is auto-approved and becomes the baseline of that commit.
+
+To repair an older commit, check it out and set `ARGOS_COMMIT` and `ARGOS_BRANCH`. On GitHub Actions `pull_request` events, pull requests use it from their next push. Elsewhere, a pull request that started before the repaired commit needs a rebase, or `ARGOS_REFERENCE_COMMIT`. To check the result, see [Check whether a build can be a baseline](../../platform-fundamentals/baseline-build.md#check-whether-a-build-can-be-a-baseline).
 
 </details>
 

@@ -1,14 +1,14 @@
 ---
-description: Capture the same page at multiple breakpoints in one test with Argos using Playwright, Cypress, or Puppeteer.
+description: Capture the same page at multiple breakpoints in one test with Argos using Playwright, Vitest, Cypress, or Puppeteer.
 ---
 
 # Responsive viewports
 
-Argos lets you capture the same page at multiple breakpoints with a single test. Configure viewports once and get consistent responsive coverage across Playwright, Cypress and Puppeteer.
+Argos lets you capture the same page at multiple breakpoints with a single test. Configure viewports once and get consistent responsive coverage across Playwright, Vitest, Cypress and Puppeteer.
 
 ### Prerequisites
 
-This feature works with [Playwright](../../../sdks-reference/playwright.md), [Cypress](../../../sdks-reference/cypress.md) and [Puppeteer](../../../sdks-reference/puppeteer.md).
+This feature works with [Playwright](../../../sdks-reference/playwright.md), [Vitest](../../../sdks-reference/vitest.md), [Cypress](../../../sdks-reference/cypress.md) and [Puppeteer](../../../sdks-reference/puppeteer.md).
 
 {% hint style="info" %}
 If you use Storybook, see the dedicated guide on [Storybook modes](storybook-story-modes.md).
@@ -27,6 +27,10 @@ await argosScreenshot(..., {
   ],
 });
 ```
+
+Argos adds the width to the name of each screenshot: `home` captured with the viewports above gives `home vw-320`, `home vw-800` and `home vw-1024`. Each one has its own baseline and is reviewed on its own, and buttons above the screenshot switch between the viewports of the same page.
+
+Only the width is in the name, so don't use two viewports of the same width, such as `ipad-2` and `ipad-mini`: their screenshots would share a name.
 
 ### Available presets
 

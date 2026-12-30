@@ -11,7 +11,7 @@ If Vercel, Netlify, Cloudflare or another host serves your previews, Argos links
 Argos then shows the deployment:
 
 * **On the build page**, with its URL.
-* **On each screenshot.** The screenshot's URL opens on the deployment: Argos keeps the path and query of the page your test captured and replaces the origin. A screenshot of `http://localhost:3000/settings?tab=billing` links to `https://my-app-git-feature-login.vercel.app/settings?tab=billing`.
+* **On each screenshot.** The screenshot's URL opens on the deployment: Argos keeps the path and query of the page your test captured and replaces the origin. A screenshot of `http://localhost:3000/settings?tab=billing` links to `https://my-app-git-feature-login.vercel.app/settings?tab=billing`. A Storybook screenshot opens on its story, `/?path=/story/<id>`.
 * **In the pull request comment**, next to your builds.
 * **On the project card** of the projects list, when it's the latest production deployment.
 * **In the Deployments tab** of your project.

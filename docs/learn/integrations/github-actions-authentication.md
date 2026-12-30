@@ -120,7 +120,7 @@ The verification rests on a simple invariant: only the actual workflow run on Gi
 
 * **Forked pull requests.** GitHub blocks OIDC and secrets on workflows triggered from forks. Tokenless authentication still works because it relies on the GitHub API rather than on a secret or OIDC token injected into the runner.
 * **Public repositories without configured secrets.** New contributors can open a PR and have visual tests run end-to-end without a maintainer needing to provision an API key.
-* **Quick setup.** Once tokenless is enabled on the project, uploads from GitHub Actions work without adding anything to the workflow.
+* **Quick setup.** Once tokenless is enabled on the project, uploads from `pull_request` and `push` workflows work without adding anything to them.
 
 To use tokenless, [enable it on the project](#enable-oidc-or-tokenless-on-your-project), leave `ARGOS_TOKEN` unset, and do not grant `id-token: write`. To pair it with OIDC in the same workflow, enable both on the project and grant `id-token: write`: internal PRs use OIDC and fork PRs fall back to tokenless.
 
@@ -168,6 +168,7 @@ OIDC has no such option: with several projects linked to the repository, the OID
 * **GitHub Actions only.** Tokenless authentication relies on the GitHub workflow run lookup. It does not work outside GitHub Actions — for other CI providers, use `ARGOS_TOKEN`.
 * **The Argos GitHub App must be installed on the repository.** Argos looks up the run with the app's access, for public and private repositories alike.
 * **Not available with GitHub without content access.** Tokenless authentication does not work for repositories connected through [GitHub without content access](github-integration.md#github-integration-without-content-permission). That app has no Actions permission, so Argos cannot look up the workflow run. Use [OIDC](#oidc) or `ARGOS_TOKEN` instead.
+* **The run must be on the commit and branch you test.** Argos refuses the upload on `repository_dispatch`, `deployment_status` and `workflow_run` events, and on `merge_group` with `GITHUB_TOKEN`. Use `ARGOS_TOKEN` there. [OIDC](#oidc) also works on `deployment_status` and `merge_group`.
 * **The workflow run must be visible to GitHub.** If the SDK runs in a context where GitHub does not report the run (for example, a self-hosted action that runs outside the standard workflow runner), tokenless cannot verify it.
 * **No GitHub deployments.** Argos doesn't report deployments authenticated with tokenless authentication as [GitHub deployments](github-integration.md#github-deployments). Use [OIDC](#oidc) or `ARGOS_TOKEN` to get them.
 * **No detected deployments.** Argos doesn't [detect the deployment](../deployments/report-external-deployments.md#let-argos-detect-the-deployment) a tokenless build ran against. Use [OIDC](#oidc) or `ARGOS_TOKEN`, or report the deployment.
@@ -186,21 +187,21 @@ To see which method the SDK used, run the upload with `DEBUG=@argos-ci/core`: th
 
 **`Tokenless authentication is disabled for this project. Set the ARGOS_TOKEN environment variable to authenticate.`** Tokenless authentication is off on the project, which is the default for new projects. Turn on **Enable tokenless authentication** in **Project Settings → Authentication**, or authenticate with OIDC or `ARGOS_TOKEN`.
 
-**`No Argos project is linked to this GitHub repository.`** (OIDC) or **`No project found. Tokenless authentication requires an Argos project to be linked to your GitHub repository.`** (tokenless) No Argos project is connected to the repository that ran the workflow. Connect the repository in your project settings, or set `ARGOS_TOKEN`.
+**`No Argos project is linked to this GitHub repository.`** (OIDC) or **`No project found. Tokenless authentication requires an Argos project to be linked to your GitHub repository.`** (tokenless) No Argos project is connected to the repository that ran the workflow. Connect the repository in your project settings, or set `ARGOS_TOKEN`. Uninstalling the Argos GitHub App also disconnects the repository: see [Uninstall the GitHub App](../account-and-access/account-management.md#uninstall-the-github-app).
 
-**`The Argos GitHub App is no longer installed on this repository. Reinstall the app or use a project API key.`** Tokenless authentication looks up the workflow run through the Argos GitHub App. [Install the app](github-integration.md#install-the-argos-github-app) on the repository again, or set `ARGOS_TOKEN`.
+**`The Argos GitHub App is no longer installed on this repository. Reinstall the app or use a project API key.`** Tokenless authentication looks up the workflow run through the Argos GitHub App. [Install the app](github-integration.md#install-the-argos-github-app) on the repository again and check that the repository is still connected to the project, or set `ARGOS_TOKEN`.
 
 **`Tokenless authentication is not supported for repositories connected through GitHub without content access, because Argos cannot look up their workflow runs. Authenticate with GitHub Actions OIDC or set the ARGOS_TOKEN environment variable. Learn more: https://argos-ci.com/docs/learn/integrations/github-actions-authentication#tokenless-limitations`** The repository is connected through GitHub without content access, which has no Actions permission, so Argos cannot verify the workflow run. Turn on **Enable GitHub Actions OIDC** in **Project Settings → Authentication** and grant `id-token: write` to the job, or set `ARGOS_TOKEN`.
 
 **`GitHub run not found`** or **`GitHub job is not in progress`**. Argos could not find the workflow run the SDK reported in progress on GitHub. Upload while the workflow is still running, from the repository linked to the Argos project.
 
-**`GitHub Actions workflow run does not match commit.`**, **`GitHub Actions workflow run does not match branch.`**, **`GitHub Actions OIDC token does not match repository.`**, or **`GitHub Actions OIDC token does not match commit.`** The repository, commit, or branch the SDK reported differs from the workflow run or the OIDC token, for example because `ARGOS_COMMIT` or `ARGOS_BRANCH` overrides them. Remove the override, or authenticate with `ARGOS_TOKEN`.
+**`GitHub Actions workflow run does not match commit.`**, **`GitHub Actions workflow run does not match branch.`**, **`GitHub Actions OIDC token does not match repository.`**, or **`GitHub Actions OIDC token does not match commit.`** The repository, commit, or branch the SDK reported differs from the workflow run or the OIDC token, for example because `ARGOS_COMMIT` or `ARGOS_BRANCH` overrides them. Remove the override, or authenticate with `ARGOS_TOKEN`. With tokenless authentication, it also happens without an override on [some events](#tokenless-limitations).
 
 **`Multiple projects found for GitHub repository`** (tokenless) or **`Multiple Argos projects are linked to this GitHub repository.`** (OIDC) More than one Argos project is connected to the repository, so Argos cannot pick one automatically. With tokenless, specify the project slug: see [Specify a project when several share a repository](#specify-a-project-when-several-share-a-repository). With OIDC, switch to tokenless with a project slug, or to `ARGOS_TOKEN`.
 
 **`Too many failed tokenless authentication attempts for this GitHub installation.`** Argos limits how many tokenless lookups can fail for a GitHub App installation in a short time. Retry later, or set `ARGOS_TOKEN`.
 
-**Merge queue builds aren't linked to their pull request.** On `merge_group` events, the SDK fetches the pull request from the GitHub API, which needs `GITHUB_TOKEN` in the job environment, whatever the authentication method. See [Merge Queue support](github-integration.md#merge-queue-support).
+**Merge queue builds aren't linked to their pull request.** On `merge_group` events, the SDK fetches the pull request from the GitHub API, which needs `GITHUB_TOKEN` in the job environment. Authenticate with `ARGOS_TOKEN` or [OIDC](#oidc) there: [tokenless authentication](#tokenless-limitations) doesn't work with it. See [Merge Queue support](github-integration.md#merge-queue-support).
 
 ## Further reading
 

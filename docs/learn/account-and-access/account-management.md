@@ -36,6 +36,8 @@ For setup and login instructions, see [SAML Single Sign-On](saml-single-sign-on.
 
 You can create a project in two ways from the **New Project** page, on every plan — import an existing Git repository, or start with just a name and connect a repository later.
 
+The project belongs to the account selected in the scope selector. In a team, only [owners](team-members-and-roles.md#owner-role) can create projects.
+
 {% tabs %}
 {% tab title="Import a Git repository" %}
 Choose **Import a Git repository** and select a Git provider (GitHub or GitLab) to import a repository. Argos links the project to that repository, which enables [pull request comments](../review-workflow/pull-request-comments.md) and status checks.
@@ -64,12 +66,16 @@ To link a repository to a project you created without Git:
 
 You can disconnect or change the repository from the same section at any time.
 
+After you disconnect it, uploads with a project API key still work, but [OIDC and tokenless uploads](../integrations/github-actions-authentication.md) fail. Argos also stops posting commit statuses and pull request comments, so remove it from your required checks, or new commits keep waiting for a status. Statuses and comments already posted stay as they are. A project that follows the repository's [visibility](#project-visibility) becomes private.
+
 ### Project visibility
 
-A project's visibility decides who can view its builds and screenshots:
+A project's visibility decides who can view its builds in Argos:
 
 * **Public**: anyone can view its builds, signed in or not. Only people with access to the project can review them.
 * **Private**: only people with access to the project can view its builds. On a personal account, that is only you. On a team, see [Team members & roles](team-members-and-roles.md).
+
+Visibility controls the pages of Argos, not the image files. A screenshot's file has its own URL on the Argos CDN, which can't be guessed, and anyone who has it can open the image without signing in. That is what lets GitHub show a screenshot in a pull request.
 
 Private projects are available on every plan, Hobby included.
 
@@ -87,7 +93,7 @@ The visibility also sets the default visibility of [media](../media/share-links-
 
 ### Delete a project
 
-Only project admins can delete a project. To keep it under another account instead, [transfer it](../billing-and-subscription/how-to-subscribe.md#transfer-your-projects).
+Only project admins can delete a project. To keep it under another account instead, an owner can [transfer it](../billing-and-subscription/how-to-subscribe.md#transfer-your-projects).
 
 1. Open the project's **Settings**, in the **General** section.
 2. On the **Delete Project** card, select **Delete**.
@@ -102,7 +108,7 @@ You uninstall the Argos GitHub App from GitHub, not from Argos:
 * **Personal account:** in GitHub's **Settings → Applications → Installed GitHub Apps**, select **Configure** next to Argos, then **Uninstall**.
 * **Organization:** in the organization's **Settings → GitHub Apps** (under "Third-party Access"), select **Configure** next to Argos, then **Uninstall**.
 
-When GitHub notifies Argos, Argos disconnects each repository it can no longer access from its Argos projects. Their builds no longer get commit statuses or pull request comments, and uploads that use [OIDC or tokenless authentication](../integrations/github-actions-authentication.md) fail. Uploads with a project API key are still accepted.
+When GitHub notifies Argos, Argos disconnects each repository it can no longer access from its Argos projects, with the same effects as [disconnecting it yourself](#connect-a-repository-later).
 
 Removing a repository from the app's **Repository access** has the same effect on that repository. To undo it, [install the app](../integrations/github-integration.md#install-the-argos-github-app) again and reconnect the repository from the project's settings.
 
@@ -123,7 +129,7 @@ Team settings and members can be managed from the team’s settings page.
 
 Your first team automatically starts with a **14-day free trial of Argos Pro**.
 
-The trial includes unlimited users and **35,000 free screenshots**.
+The trial includes unlimited users and **35,000 free screenshots**. Past that, the paid plan starts right away if the team has a payment method. Otherwise, uploads are rejected until it subscribes. See [When the trial ends](../billing-and-subscription/how-to-subscribe.md#when-the-trial-ends).
 
 #### Team avatar
 
@@ -180,7 +186,7 @@ To leave a team:
 
 Only team [owners](team-members-and-roles.md#owner-role) can delete a team. Deleting a team also deletes its projects, so you don't need to remove them first. To keep a project, [transfer it](../billing-and-subscription/how-to-subscribe.md#transfer-your-projects) to another account before you delete the team.
 
-1. If the team has an active subscription, cancel it first in **Settings → Billing → Manage subscription**. The **Delete** button stays disabled until you do.
+1. If the team has an active subscription, [cancel it](../billing-and-subscription/how-to-subscribe.md#manage-your-subscription) first in **Settings → Billing**. The **Delete** button stays disabled until you do.
 2. Open the team's **Settings** tab, in the **General** section.
 3. On the **Delete Team** card, select **Delete**.
 4. Type the team slug, then `delete my team`, and select **Delete**.

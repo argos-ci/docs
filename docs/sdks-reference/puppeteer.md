@@ -53,7 +53,7 @@ describe("Integration test with visual testing", () => {
 });
 ```
 
-Screenshots are stored in `screenshots/argos` folder, relative to current directory.
+Screenshots are stored in the `screenshots/argos` folder, relative to the current directory. You can't configure this folder. To write a screenshot elsewhere, pass a path that ends in `.png` as its name, in a folder that exists, then upload that folder with `argos upload`.
 {% endstep %}
 {% endstepper %}
 
@@ -82,7 +82,8 @@ Screenshots are stored in `screenshots/argos` folder, relative to current direct
 * `options.stabilize.hideScrollbars`: Hide scrollbars before taking the screenshot. Defaults to `true`.
 * `options.stabilize.loadImageSrcset`: Force the loading of images with `srcset` attributes when the viewport changes. Defaults to `true`.
 * `options.stabilize.pauseGifs`: Pause animated GIFs on their first frame so they don't capture a random frame on each run. Defaults to `true`. Flag GIFs served from extension-less URLs with `data-image-type="gif"` so they're detected too.
-* `options.stabilize.roundImageSize`: Round image sizes to the nearest integer. Defaults to `true`.
+* `options.stabilize.pauseSvgAnimations`: Pause SVG animations that repeat forever (`repeatCount="indefinite"` or `repeatDur="indefinite"`), such as spinners, on their first frame. Defaults to `true`.
+* `options.stabilize.roundImageSize`: Round the size of `<img>` elements to the nearest integer. Defaults to `true`.
 * `options.stabilize.stabilizeSticky`: Stabilize sticky and fixed elements by switching to `position: absolute`. Defaults to `true`.
 * `options.stabilize.waitForAriaBusy`: Wait for the `aria-busy` attribute to be removed from the document. Defaults to `true`.
 * `options.stabilize.waitForFonts`: Wait for fonts to be loaded. Defaults to `true`.
@@ -91,6 +92,15 @@ Screenshots are stored in `screenshots/argos` folder, relative to current direct
 * `options.tag`: Tag or array of tags to attach to the screenshot for filtering in Argos.
 * `options.locale`: Language of the page, as a BCP 47 language tag such as `"de"` or `"fr-CH"`, to [filter by language](../learn/review-workflow/tags.md#filter-by-language) in Argos. Defaults to the `lang` attribute of the `<html>` element.
 * `options.description`: Text that tells reviewers what the screenshot shows or what to check. It appears in the [build sidebar](../learn/review-workflow/review-a-build.md#read-the-screenshot-description), with line breaks kept and URLs and `#123` references linked.
+
+The Puppeteer SDK doesn't stop CSS animations and transitions. Turn them off with `argosCSS`:
+
+```js
+await argosScreenshot(page, "homepage", {
+  argosCSS:
+    "*, *::before, *::after { animation: none !important; transition: none !important; }",
+});
+```
 
 **Example: Describing a screenshot for reviewers:**
 
@@ -101,6 +111,8 @@ await argosScreenshot(page, "checkout-declined", {
 ```
 
 Unlike [Puppeteer's `screenshot` method](https://pptr.dev/api/puppeteer.page.screenshot), `argosScreenshot` sets the `fullPage` option to `true` by default. Override it if you prefer partial screenshots of your pages.
+
+An element screenshot is the size of the element's box. If the element scrolls, the content hidden by its scroll isn't captured. `fullPage` doesn't change that: it only covers the height of the page. To capture everything, expand the element with `argosCSS`, for example `.panel { max-height: none !important; overflow: visible !important; }`.
 
 ### Helper Attributes for Visual Testing
 

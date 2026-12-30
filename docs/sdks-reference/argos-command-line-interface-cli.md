@@ -151,7 +151,7 @@ By default it uploads `**/*.{png,jpg,jpeg}`; narrow or widen that with `--files`
 - `--parallel`, `--parallel-total`, `--parallel-index` and `--parallel-nonce` drive [parallel testing](../learn/how-to-guides/ci-pipelines/parallel-testing-sharding.md).
 - `--subset` marks a [subset build](../learn/how-to-guides/ci-pipelines/subset-builds.md).
 - `--build-name` runs [multiple builds on a single commit](../learn/how-to-guides/ci-pipelines/monorepos-setup.md).
-- `--reference-branch` and `--reference-commit` pin the [baseline](../learn/platform-fundamentals/baseline-build.md) instead of letting Argos resolve it.
+- `--reference-branch` and `--reference-commit` pin the [baseline](../learn/platform-fundamentals/baseline-build.md) instead of letting Argos resolve it, in CI mode only.
 - `--diff` (or `ARGOS_DIFF`) sets the [diff settings](../learn/platform-fundamentals/how-argos-detects-visual-differences.md#diff-settings) of every screenshot that doesn't set its own, as a preset name such as `--diff sensitive` or custom detectors as JSON, such as `ARGOS_DIFF='{"detectors":[{"colorThreshold":0.1,"minDiffArea":"10px"}]}'`. An invalid value fails before the upload starts. It wins over the project's **Diff sensitivity** setting, and replaces `--threshold` and `ARGOS_THRESHOLD`.
 
 Most of these also read an `ARGOS_*` environment variable, which is usually how you set them in CI.
@@ -179,6 +179,8 @@ See [Visual testing with any test framework](../quickstart/any-test-framework.md
 ```bash
 argos finalize
 ```
+
+A build that isn't parallel doesn't need it: `upload` closes the build itself.
 
 The shards are matched by their nonce, read from `--parallel-nonce` or `ARGOS_PARALLEL_NONCE`. In most CI environments the nonce is detected automatically, so no flag is needed as long as `finalize` runs in the same pipeline as the uploads.
 
@@ -218,6 +220,8 @@ Use `-f` or `--files` to upload text-based artifacts such as JSON, YAML, XML, HT
 
 Each snapshot uploaded to Argos is limited to **50 MB**. This applies to every artifact type — a screenshot, a [non-image snapshot](#compare-non-image-files), or a [Playwright trace](playwright.md). Files larger than 50 MB are skipped and won't appear in your build.
 
+There is no limit on the width or the height of a screenshot. Above about 130 million pixels, such as 1280 pixels wide by 100,000 tall, Argos reports the screenshot as changed without showing what changed.
+
 A build is also limited to **5,000 screenshots**. Beyond that, the upload is rejected with an error — use [parallel mode](../learn/how-to-guides/ci-pipelines/parallel-testing-sharding.md) to split a larger test suite across several uploads.
 
 #### Retries and failed uploads
@@ -228,7 +232,7 @@ The CLI retries both its requests to the Argos API and the files it uploads, whe
 - **Files**, such as screenshots, Playwright traces, and the files of a [deployment](#deploying-a-static-build), go straight to storage, 10 at a time. Each attempt has 30 seconds. A file is retried on its own, up to 3 times, after about 1 to 2 seconds, then 2 to 4, then 4 to 8, when its attempt times out, fails on the network (`TypeError: fetch failed`), or gets a `5xx` response from storage, such as `503 SlowDown`, or the `400 RequestTimeout` that storage sends when a file stops arriving. The delays are random within those ranges, so files that fail together don't all retry at the same moment.
 
 {% hint style="info" %}
-`@argos-ci/cli` X.Y.Z and above retry files, and so does every SDK that resolves `@argos-ci/core` X.Y.Z and above. Earlier versions don't: a single failed file fails the upload.
+The CLI and the SDKs upload with `@argos-ci/core`, which retries files since version 7.0.1. With an earlier version, a single failed file fails the upload.
 {% endhint %}
 
 A file isn't retried when another attempt can't succeed: storage rejects it with another `4xx` response, such as `403 AccessDenied: Request has expired`, or the CLI can't read it from disk. Once a file fails for good, after its last retry or at once, the CLI stops the uploads still in progress and fails with that file's error.
@@ -512,7 +516,7 @@ argos project contributor remove <userId> --project team/project
 
 Levels are `admin`, `reviewer`, and `viewer`. Revoking your own access never requires administrator rights — a contributor can always walk away from a project.
 
-`project transfer` moves a project to another account, optionally renaming it on the way. You must administer both the project and the account receiving it:
+`project transfer` moves a project to another account, optionally renaming it on the way. You must be an owner of both accounts, the one it leaves and the one receiving it:
 
 ```bash
 argos project transfer --project team/project --to other-team --name web
@@ -563,10 +567,6 @@ The other commands follow a rule once it exists:
 | `targets` | List what actions can reach, with the ids their payloads take: channels, webhooks, members and outside addresses. |
 | `test --event <event> --actions-file <path>` | Send actions once, as a test, about the project's latest event of the kind. `--actions` takes them inline. |
 | `resend-confirmation <email>` | Send the confirmation email again to an outside address that hasn't confirmed. |
-
-{% hint style="info" %}
-`pause`, `resume`, `delete`, `runs`, `targets`, `test` and `resend-confirmation` ship with the next release of the CLI. Until then, `argos automation deactivate <ruleId>` pauses a rule.
-{% endhint %}
 
 Run `argos automation <command> --help` for each command's arguments and flags.
 
@@ -678,9 +678,10 @@ Pipe the output to a tool such as `jq` to read a field:
 argos build get 72652 --project team/project --json | jq -r '.status'
 ```
 
-Every command exits with `0` when it succeeds and `1` when anything fails: an invalid flag or argument, missing or rejected credentials, an API error, or a network error. Error messages go to standard error, so standard output only holds the result. Two cases are worth knowing in a script:
+Every command exits with `0` when it succeeds and `1` when anything fails: an invalid flag or argument, missing or rejected credentials, an API error, or a network error. Error messages go to standard error, so standard output only holds the result. Three cases are worth knowing in a script:
 
 - While Argos is still processing a build, `build snapshots --json` exits with `1` and "Build #\<number> is still processing". Without `--json`, it prints the same message and exits with `0`. Wait until `build get` no longer reports a `pending` or `progress` `status`, then try again.
+- `upload` exits with `0` once the screenshots are uploaded, even if Argos then finds changes: the comparison runs afterwards. To block a merge on visual changes, require the [Argos status check](../learn/integrations/github-integration.md#commit-status-states). In a script, poll `build get --json` until its `status` is no longer `pending` or `progress`.
 - `upload --ignore-upload-failures` exits with `0` even when the upload fails. See [Retries and failed uploads](#retries-and-failed-uploads).
 
 ### Managing your session

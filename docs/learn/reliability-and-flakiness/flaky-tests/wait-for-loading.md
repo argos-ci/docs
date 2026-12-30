@@ -72,3 +72,5 @@ With the Playwright and Storybook SDKs, a page that doesn't settle in time fails
 Failed to stabilize screenshot, found the following issues:
 - Some elements still have `aria-busy='true'`
 ```
+
+If the error says that the page, context or browser has been closed instead, the test ended during the capture. Check that every `argosScreenshot()` is awaited, then raise the Playwright test timeout.

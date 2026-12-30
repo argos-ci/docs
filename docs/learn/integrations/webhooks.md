@@ -521,7 +521,7 @@ See the [API reference](https://argos-ci.com/docs/api-reference/reference/integr
 
 ### Receive events in an MCP client
 
-The [Argos MCP server](../../agents/mcp-server.md) supports the draft [MCP Events extension](https://github.com/modelcontextprotocol/modelcontextprotocol/pull/3415) (`io.modelcontextprotocol/events`). An MCP client that supports it calls `events/list` to discover the four events, and `events/poll` to read them, with the arguments `{ "owner": "acme", "project": "web" }`. Only poll delivery is available: `events/poll` reads the events feed, with the same `projects:read` scope as the other read tools.
+The [Argos MCP server](../../agents/mcp-server.md) supports the draft [MCP Events extension](https://github.com/modelcontextprotocol/modelcontextprotocol/pull/3415) (`io.modelcontextprotocol/events`). An MCP client that supports it calls `events/list` to discover the events, and `events/poll` to read them, with the arguments `{ "owner": "acme", "project": "web" }`. Only poll delivery is available: `events/poll` reads the events feed, with the same `projects:read` scope as the other read tools.
 
 Any MCP client can also read the feed with the `listProjectEvents` tool.
 

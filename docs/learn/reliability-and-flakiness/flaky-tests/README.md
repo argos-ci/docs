@@ -34,13 +34,14 @@ Most stabilization is automatic. The Argos SDK stabilizes every screenshot by de
 * **Freeze animated GIFs.** GIFs are paused on their first frame by default so they don't capture a random frame on each run. → [Pause animated GIFs](pause-gifs.md)
 * **Stop animations before capturing.** The Playwright SDK takes screenshots with CSS animations and transitions stopped, and pauses SVG animations that loop forever. → [Playwright SDK reference](../../../sdks-reference/playwright.md)
 * **Turn off JavaScript animations and random data in Storybook.** Check `isArgos()` in a decorator to skip them when Argos captures a story. → [Detect an Argos capture](../../../sdks-reference/storybook.md#detect-an-argos-capture)
+* **Serve the same data on every run.** Before you load the page, mock the requests whose response varies, with Playwright's `page.route()`, Cypress's `cy.intercept()` or MSW. These only see requests made by the browser: for data your server fetches, seed a fixed dataset.
 * **Make dates and times deterministic.** Hide or freeze any value that changes between runs. → [Stabilize date & time](stabilize-date-and-time.md)
 * **Reduce text rendering differences.** Disable subpixel text and font hinting so glyphs vary less between machines. → [Stabilize text rendering](stabilize-text-rendering.md)
 * **Run the same environment everywhere, and tame rendering quirks.** Use the same OS and browser locally and on CI, and smooth over properties like `border-radius`. → [Browser glitches](browser-glitches.md)
-* **Mask or hide unavoidable dynamic content.** Use `data-visual-test` attributes for anything you can't stabilize at the source. → [Argos helpers](argos-helpers.md)
+* **Mask or hide unavoidable dynamic content.** Use `data-visual-test` attributes for anything you can't stabilize at the source, such as a playing `<video>`, an animated `<canvas>` or a WebGL scene, which Argos doesn't pause. → [Argos helpers](argos-helpers.md)
 
 {% hint style="success" %}
-**New to visual testing?** Start with [Stabilize text rendering](stabilize-text-rendering.md) and [Wait for loading](wait-for-loading.md). Together they prevent the large majority of flaky screenshots.
+**New to visual testing?** Start with [Stabilize text rendering](stabilize-text-rendering.md) and [Wait for loading](wait-for-loading.md). Together they address the most common causes of flaky screenshots.
 {% endhint %}
 
 ### Emphasis on accessibility

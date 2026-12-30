@@ -151,7 +151,7 @@ The deploy command uses the same authentication as the rest of the Argos CLI. Se
 ARGOS_TOKEN=<your-project-api-key>
 ```
 
-`ARGOS_TOKEN` is a [project API key](../account-and-access/project-api-keys.md): create one in your project's **Settings → Authentication**, and copy it right away, as Argos only shows it once. On GitHub Actions, you can also use [OIDC or tokenless authentication](../integrations/github-actions-authentication.md) to avoid managing a secret. With tokenless authentication, Argos doesn't report [GitHub deployments](../integrations/github-integration.md#github-deployments).
+`ARGOS_TOKEN` is a [project API key](../account-and-access/project-api-keys.md): create one in your project's **Settings → Authentication**, and copy it right away, as Argos only shows it once. On GitHub Actions, you can also use [OIDC or tokenless authentication](../integrations/github-actions-authentication.md) to avoid managing a secret. Tokenless authentication only creates previews, and Argos doesn't report them as [GitHub deployments](../integrations/github-integration.md#github-deployments).
 
 ### Turn off hosting
 

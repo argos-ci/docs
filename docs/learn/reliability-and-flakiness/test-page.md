@@ -115,4 +115,6 @@ argos test get <testId> --json
 argos test changes <testId> --json
 ```
 
+They return flakiness, stability and consistency from 0 to 1: a score of 71 in the app is `0.71`.
+
 See [Inspecting builds and tests](../../sdks-reference/argos-command-line-interface-cli.md#inspecting-builds-and-tests) in the CLI reference for what each command returns, and [Reviewing and commenting](../../sdks-reference/argos-command-line-interface-cli.md#reviewing-and-commenting) for `test comment`. The same data is available over the [REST API](https://argos-ci.com/docs/api-reference) and the [MCP server](../../agents/mcp-server.md).
