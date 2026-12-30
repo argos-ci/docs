@@ -228,7 +228,7 @@ The CLI retries both its requests to the Argos API and the files it uploads, whe
 - **Files**, such as screenshots, Playwright traces, and the files of a [deployment](#deploying-a-static-build), go straight to storage, 10 at a time. Each attempt has 30 seconds. A file is retried on its own, up to 3 times, after about 1 to 2 seconds, then 2 to 4, then 4 to 8, when its attempt times out, fails on the network (`TypeError: fetch failed`), or gets a `5xx` response from storage, such as `503 SlowDown`, or the `400 RequestTimeout` that storage sends when a file stops arriving. The delays are random within those ranges, so files that fail together don't all retry at the same moment.
 
 {% hint style="info" %}
-`@argos-ci/cli` X.Y.Z and above retry files, and so does every SDK that resolves `@argos-ci/core` X.Y.Z and above. Earlier versions don't: a single failed file fails the upload.
+The CLI and the SDKs upload with `@argos-ci/core`, which retries files since version 7.0.1. With an earlier version, a single failed file fails the upload.
 {% endhint %}
 
 A file isn't retried when another attempt can't succeed: storage rejects it with another `4xx` response, such as `403 AccessDenied: Request has expired`, or the CLI can't read it from disk. Once a file fails for good, after its last retry or at once, the CLI stops the uploads still in progress and fails with that file's error.
@@ -512,7 +512,7 @@ argos project contributor remove <userId> --project team/project
 
 Levels are `admin`, `reviewer`, and `viewer`. Revoking your own access never requires administrator rights — a contributor can always walk away from a project.
 
-`project transfer` moves a project to another account, optionally renaming it on the way. You must administer both the project and the account receiving it:
+`project transfer` moves a project to another account, optionally renaming it on the way. You must be an owner of both accounts, the one it leaves and the one receiving it:
 
 ```bash
 argos project transfer --project team/project --to other-team --name web
@@ -563,10 +563,6 @@ The other commands follow a rule once it exists:
 | `targets` | List what actions can reach, with the ids their payloads take: channels, webhooks, members and outside addresses. |
 | `test --event <event> --actions-file <path>` | Send actions once, as a test, about the project's latest event of the kind. `--actions` takes them inline. |
 | `resend-confirmation <email>` | Send the confirmation email again to an outside address that hasn't confirmed. |
-
-{% hint style="info" %}
-`pause`, `resume`, `delete`, `runs`, `targets`, `test` and `resend-confirmation` ship with the next release of the CLI. Until then, `argos automation deactivate <ruleId>` pauses a rule.
-{% endhint %}
 
 Run `argos automation <command> --help` for each command's arguments and flags.
 

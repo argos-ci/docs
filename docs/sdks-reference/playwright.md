@@ -397,7 +397,7 @@ export default defineConfig({
 
 ### Test annotations
 
-Argos supports [annotations](https://playwright.dev/docs/test-annotations) added to your tests, providing additional context and information. All annotations are displayed in Argos Build UI, except those where type starts with \_ symbol.
+Argos supports [annotations](https://playwright.dev/docs/test-annotations) added to your tests, providing additional context and information. All annotations are displayed on the build page.
 
 #### Example Usage
 

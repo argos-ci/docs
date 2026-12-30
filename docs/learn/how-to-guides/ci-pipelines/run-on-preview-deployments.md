@@ -55,7 +55,9 @@ jobs:
         run: npx playwright test
         env:
           # URL of the preview deployment used by your test as the base URL.
-          BASE_URL: ${{ github.event.client_payload.deployment.url }}
+          BASE_URL: ${{ github.event.client_payload.url }}
+          # Required: tokenless authentication doesn't work on this event.
+          ARGOS_TOKEN: ${{ secrets.ARGOS_TOKEN }}
           # Provided by GitHub used by Argos to link builds to branches and pull requests
           # Optional, if not provided Argos will not link builds to PRs
           GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
@@ -77,8 +79,6 @@ on:
 
 permissions:
   contents: read
-  # Required to access pull request metadata for Argos with GITHUB_TOKEN
-  pull-requests: read
 
 jobs:
   run-e2es:
@@ -109,28 +109,26 @@ jobs:
           BASE_URL: ${{ github.event.deployment_status.environment_url }}
           # Set only for production deployments to keep baselines stable (usually `main`).
           ARGOS_BRANCH: ${{ github.event.deployment_status.environment == 'Production' && 'main' || '' }}
-          # Provided by GitHub used by Argos to link builds to branches and pull requests
-          # Optional, if not provided Argos will not link builds to PRs
-          GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+          # Required: tokenless authentication doesn't work on this event.
+          ARGOS_TOKEN: ${{ secrets.ARGOS_TOKEN }}
 ```
 {% endcode %}
+
+On this event, the SDK doesn't look up the pull request. The Argos commit status still shows on it, because Argos posts it on the deployed commit, but Argos posts no pull request comment. To get the comment, use the `repository_dispatch` workflow above, or set `ARGOS_PR_NUMBER`.
 
 {% hint style="info" %}
 Argos deployments report to the `<project>/preview` and `<project>/production` GitHub environments. To test only previews, also check `github.event.deployment.environment`: see [Run a workflow when a preview is live](../../deployments/use-deployments-in-ci.md#run-a-workflow-when-a-preview-is-live).
 {% endhint %}
 
+### Authenticate the uploads
+
+Both workflows need `ARGOS_TOKEN`, a [project API key](../../account-and-access/project-api-keys.md) stored as a GitHub secret. Without it, the SDK uses [tokenless authentication](../../integrations/github-actions-authentication.md#tokenless-authentication), and Argos refuses the upload: the commit or the branch of the workflow run isn't the one you test, so the error is "GitHub Actions workflow run does not match commit" or "does not match branch".
+
+In the `deployment_status` workflow, [OIDC](../../integrations/github-actions-authentication.md#oidc) works too: grant the job `id-token: write` and turn on OIDC for your project.
+
 ### Link the preview deployment
 
 Your tests run against the preview, so Argos detects the deployment and links it to the build. See [Let Argos detect the deployment](../../deployments/report-external-deployments.md#let-argos-detect-the-deployment).
-
-Argos skips builds that use [tokenless authentication](../../integrations/github-actions-authentication.md#tokenless-authentication). Without `ARGOS_TOKEN` or the `id-token: write` permission, as in the workflows above, the SDK uses tokenless authentication. Set `ARGOS_TOKEN` to a [project API key](../../account-and-access/project-api-keys.md) in the step that runs your tests:
-
-```yaml
-        env:
-          ARGOS_TOKEN: ${{ secrets.ARGOS_TOKEN }}
-```
-
-In the `deployment_status` workflow, [OIDC](../../integrations/github-actions-authentication.md#oidc) works too: grant the job `id-token: write` and turn on OIDC for your project.
 
 ### Disable the Vercel Toolbar
 

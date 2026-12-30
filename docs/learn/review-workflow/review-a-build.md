@@ -306,7 +306,7 @@ Approval is per build: a build is approved or rejected as a whole, never screens
 
 Approving a build doesn't change the comparisons of builds that already ran. For the next builds, it depends on the [build mode](../platform-fundamentals/build-modes.md):
 
-* **In CI mode**, a pull request is compared with a build of the commit it started from, usually an [auto-approved build](../platform-fundamentals/baseline-build.md#auto-approved-builds) of your baseline branch. Approving a pull request build doesn't change the baseline of other pull requests: the baseline moves forward when the merged code runs on your baseline branch.
+* **In CI mode**, a pull request is compared with a build of the commit it started from, or, on GitHub Actions `pull_request` events, of the base branch commit it was merged into for the run. It's usually an [auto-approved build](../platform-fundamentals/baseline-build.md#auto-approved-builds) of your baseline branch. Approving a pull request build doesn't change the baseline of other pull requests: the baseline moves forward when the merged code runs on your baseline branch.
 * **In Monitoring mode**, the latest approved build is the baseline, so approving a build makes it the baseline of the next builds with the same name.
 
 #### Draft reviews
@@ -364,7 +364,7 @@ Review notifications arrive as a single digest rather than one message per actio
 
 Each screenshot pane has a **⋮** actions menu — on both the **baseline** and the **changes** — that makes it easy to reference a screenshot in a pull request or share it with a teammate:
 
-* **Copy link** — copy a direct link to the screenshot.
+* **Copy link** — copy the URL of the image file. Anyone with it can open the image without signing in, even on a private project. To share the build, copy the URL of the page instead: see [Project visibility](../account-and-access/account-management.md#project-visibility).
 * **Copy embed as Markdown** — copy the screenshot as a Markdown image embed, ready to paste into a PR description or comment.
 * **Download** — download the screenshot. For a changed screenshot you can also download the **diff mask** and the **composed changes** (the diff overlaid on the screenshot, without content that only moved).
 

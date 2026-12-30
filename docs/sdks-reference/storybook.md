@@ -87,7 +87,7 @@ When no viewport matches, the story is captured at the test browser’s default 
 
 ### Fit to Content vs Page
 
-By default, Argos screenshots are cropped to fit the rendered component (`fitToContent: true`). You can capture the entire page instead by setting `argos.parameters.fitToContent` to `false`.
+By default, Argos screenshots are cropped to fit the rendered component (`fitToContent: true`). You can capture the entire page instead by setting `parameters.argos.fitToContent` to `false`.
 
 #### Per Story
 
@@ -437,30 +437,44 @@ Vitest gives each shard as many story files. To split them by how long each one 
 
 ### Capture several browsers
 
-Screenshot names come from the story ID (and the mode), not from the browser. If one Vitest project lists several browser `instances`, they write the same files and overwrite each other, so capturing several browsers in one build is not supported.
-
-Run Vitest once per browser instead, and give each run its own `buildName` and `root`. Each browser then gets its own Argos build and baseline, and no run uploads another one's files:
+List the browsers in the `instances` of your Storybook project. Vitest runs every story in each of them, and the plugin uploads all the screenshots to a single Argos build:
 
 {% code title="vitest.config.ts" %}
 ```ts
-// BROWSER=firefox npx vitest run --project=storybook
-const browserName = (process.env.BROWSER ?? "chromium") as
-  | "chromium"
-  | "firefox"
-  | "webkit";
-
 // In the Storybook project:
-argosVitestPlugin({
-  uploadToArgos: !!process.env.CI,
-  buildName: `storybook-${browserName}`,
-  root: `./screenshots/${browserName}`,
-}),
-// and in its browser settings:
-// instances: [{ browser: browserName }],
+browser: {
+  enabled: true,
+  headless: true,
+  provider: playwright(),
+  instances: [
+    {
+      browser: "chromium",
+      // These flags only exist in Chromium.
+      provider: playwright({
+        launchOptions: {
+          args: ["--disable-lcd-text", "--font-render-hinting=none"],
+        },
+      }),
+    },
+    { browser: "firefox" },
+    { browser: "webkit" },
+  ],
+},
 ```
 {% endcode %}
 
-See [Monorepos setup](../learn/how-to-guides/ci-pipelines/monorepos-setup.md) for how build names split builds.
+Install the browsers on your CI too: `npx playwright install --with-deps chromium firefox webkit`.
+
+Chromium screenshots keep their names, so adding a browser doesn't change their baselines. The names of the others end with the browser:
+
+* `button--primary` in Chromium, `button--primary browser-[firefox]` in Firefox.
+* `button--primary mode-[dark] browser-[firefox]` for a story captured in a [mode](../learn/how-to-guides/visual-coverage/storybook-story-modes.md).
+
+Each browser has its own baselines, and each screenshot counts in your usage. Test Runner screenshots follow the same names.
+
+{% hint style="warning" %}
+This requires `@argos-ci/storybook` 6.5.0 or later. In earlier versions, the browsers write the same files and overwrite each other.
+{% endhint %}
 
 ### Troubleshooting
 

@@ -200,7 +200,7 @@ To see which method the SDK used, run the upload with `DEBUG=@argos-ci/core`: th
 
 **`Too many failed tokenless authentication attempts for this GitHub installation.`** Argos limits how many tokenless lookups can fail for a GitHub App installation in a short time. Retry later, or set `ARGOS_TOKEN`.
 
-**Merge queue builds aren't linked to their pull request.** On `merge_group` events, the SDK fetches the pull request from the GitHub API, which needs `GITHUB_TOKEN` in the job environment, whatever the authentication method. See [Merge Queue support](github-integration.md#merge-queue-support).
+**Merge queue builds aren't linked to their pull request.** On `merge_group` events, the SDK fetches the pull request from the GitHub API, which needs `GITHUB_TOKEN` in the job environment. Authenticate with `ARGOS_TOKEN` or [OIDC](#oidc) there: with tokenless authentication, Argos refuses the upload, because the SDK then reports the pull request's commit and the run is on the merge group's commit. See [Merge Queue support](github-integration.md#merge-queue-support).
 
 ## Further reading
 

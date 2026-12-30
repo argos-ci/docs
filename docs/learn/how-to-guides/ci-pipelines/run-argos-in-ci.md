@@ -31,7 +31,7 @@ Argos recognizes these CI providers from their environment variables, with no co
 | CI provider    | Detected with        | Commit                           | Branch                   | Pull request             |
 | -------------- | -------------------- | -------------------------------- | ------------------------ | ------------------------ |
 | GitHub Actions | `GITHUB_ACTIONS`     | From the workflow event          | From the workflow event  | From the workflow event  |
-| GitLab CI      | `GITLAB_CI`          | `CI_COMMIT_SHA`                  | `CI_COMMIT_REF_NAME`     | —                        |
+| GitLab CI      | `GITLAB_CI`          | `CI_COMMIT_SHA`                  | `CI_COMMIT_REF_NAME`     | `CI_MERGE_REQUEST_IID`, in merge request pipelines |
 | CircleCI       | `CIRCLECI`           | `CIRCLE_SHA1`                    | `CIRCLE_BRANCH`          | `CIRCLE_PULL_REQUEST`    |
 | Buildkite      | `BUILDKITE`          | `BUILDKITE_COMMIT`, or the checkout | `BUILDKITE_BRANCH`    | `BUILDKITE_PULL_REQUEST` |
 | Travis CI      | `TRAVIS`             | `TRAVIS_COMMIT`                  | `TRAVIS_BRANCH`          | `TRAVIS_PULL_REQUEST`    |
@@ -193,7 +193,7 @@ On a CI provider that isn't in the table above, such as Jenkins or Bitbucket Pip
 
 Options passed to the SDK or the CLI take precedence over these variables, and both take precedence over the values detected from your CI provider. These variables also override detection on the providers listed above.
 
-To find the baseline, Argos walks the commit history. When your project is connected to GitLab, or to GitHub with [full access](../../integrations/github-integration.md#choose-your-access-level), this happens server-side. Otherwise Argos reads it from the `origin` remote, or from the local history, so make sure your checkout has enough history, or pin the baseline with `ARGOS_REFERENCE_COMMIT`. See the [CLI reference](../../../sdks-reference/argos-command-line-interface-cli.md#override-git-detection).
+To find the baseline, Argos walks the commit history. When your project is connected to GitLab, or to GitHub with [full access](../../integrations/github-integration.md#choose-your-access-level), this happens server-side. Otherwise the SDK fetches what it needs from the `origin` remote, so the default shallow checkout works and you don't need `fetch-depth: 0`. Only a checkout that can't fetch from `origin` needs enough local history, or a baseline pinned with `ARGOS_REFERENCE_COMMIT`. See the [CLI reference](../../../sdks-reference/argos-command-line-interface-cli.md#override-git-detection).
 
 ### Troubleshooting
 

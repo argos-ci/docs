@@ -70,6 +70,7 @@ Plan details:
 - **Optional add-ons** (Stripe subscriptions only):
   - [GitHub SSO](../account-and-access/github-single-sign-on.md): $50 / month
   - [SAML SSO](../account-and-access/saml-single-sign-on.md), with [SCIM provisioning](../account-and-access/scim-provisioning.md): $200 / month
+  - Static IP, for GitHub organizations with an [IP allow list](https://docs.github.com/en/organizations/keeping-your-organization-secure/managing-security-settings-for-your-organization/managing-allowed-ip-addresses-for-your-organization): $200 / month. Argos then reaches GitHub from fixed IP addresses, listed in **Settings → Integrations**, that you add to the list.
 - **Media sharing**: team-scoped or public share pages, 1-year retention, 500 MB per file
 
 A Pro plan belongs to a team, not to a personal account. You can subscribe with a credit card through [Stripe](how-to-subscribe.md), or through GitHub Marketplace to pay via your GitHub invoice.
@@ -110,7 +111,9 @@ Your plan's included screenshots go to standard screenshots first. Storybook scr
 
 ### Data retention
 
-Argos keeps your builds, screenshots and diffs with no expiry, on every plan.
+Argos keeps your builds, screenshots and diffs with no expiry, on every plan. Once a subscription ends, they stay as long as the team exists.
+
+The exception is an account nobody uses: Argos deletes a team or personal account that isn't on a paid plan after 2 years without a sign-in or a build, with its projects and builds. Argos emails its owners 30 days before, and signing in keeps it.
 
 Media sharing files have their own retention, which depends on your plan: see [Share links, retention and limits](../media/share-links-retention-and-limits.md#retention). For test reports, see [Test reports](../test-balancing/test-reports.md#data-retention).
 

@@ -30,7 +30,9 @@ Team owners see who did what in their team, from member and role changes to sign
 
 ### Data retention
 
-Argos keeps builds, screenshots and diffs with no expiry, on every plan.
+Argos keeps builds, screenshots and diffs with no expiry, on every plan. Once a subscription ends, they stay as long as the team exists.
+
+The exception is an account nobody uses: Argos deletes a team or personal account that isn't on a paid plan after 2 years without a sign-in or a build, with its projects and builds. Argos emails its owners 30 days before, and signing in keeps it.
 
 Media sharing files have their own retention, which depends on your plan: see [Share links, retention and limits](../media/share-links-retention-and-limits.md#retention). For deployments, see [Lifecycle and retention](../deployments/retention.md). For test reports, see [Test reports](../test-balancing/test-reports.md#data-retention).
 

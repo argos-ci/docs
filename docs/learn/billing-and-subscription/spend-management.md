@@ -14,7 +14,7 @@ Argos counts every screenshot registered in a build during the billing period. A
 
 - **Usage is counted per account.** The screenshots of every project on your personal account or team add up against one allowance, whether the projects are public or private.
 - **Unchanged screenshots count.** Every screenshot in a build counts toward your quota, whether or not it differs from the baseline — comparing is the work Argos does on each one.
-- **Failed builds count.** Screenshots count once their upload completes, including builds whose test suite failed or that errored during comparison. A build that never finishes uploading contributes nothing.
+- **Failed builds count.** Screenshots count once their upload completes, including builds whose test suite failed or that errored during comparison. A build that never finishes uploading isn't billed, but the screenshots it uploaded count toward your plan's limit and your spend amount until the billing period ends.
 - **Omitted screenshots don't count.** In a [subset build](../how-to-guides/ci-pipelines/subset-builds.md), only the screenshots you upload are counted, not the baseline screenshots you leave out.
 
 See [What counts as a screenshot](pricing-plans.md#what-counts-as-a-screenshot) for ARIA snapshots, media uploads and the Storybook rate.

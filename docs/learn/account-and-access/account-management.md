@@ -71,6 +71,8 @@ A project's visibility decides who can view its builds and screenshots:
 * **Public**: anyone can view its builds, signed in or not. Only people with access to the project can review them.
 * **Private**: only people with access to the project can view its builds. On a personal account, that is only you. On a team, see [Team members & roles](team-members-and-roles.md).
 
+Visibility controls the pages of Argos, not the image files. A screenshot's file has its own URL on the Argos CDN, which can't be guessed, and anyone who has it can open the image without signing in. That is what lets GitHub show a screenshot in a pull request.
+
 Private projects are available on every plan, Hobby included.
 
 To change the visibility, open the project's **Settings**, go to the **Access management** section, and pick an option on the **Project visibility** card:
@@ -180,7 +182,7 @@ To leave a team:
 
 Only team [owners](team-members-and-roles.md#owner-role) can delete a team. Deleting a team also deletes its projects, so you don't need to remove them first. To keep a project, [transfer it](../billing-and-subscription/how-to-subscribe.md#transfer-your-projects) to another account before you delete the team.
 
-1. If the team has an active subscription, cancel it first in **Settings → Billing → Manage subscription**. The **Delete** button stays disabled until you do.
+1. If the team has an active subscription, [cancel it](../billing-and-subscription/how-to-subscribe.md#manage-your-subscription) first in **Settings → Billing**. The **Delete** button stays disabled until you do.
 2. Open the team's **Settings** tab, in the **General** section.
 3. On the **Delete Team** card, select **Delete**.
 4. Type the team slug, then `delete my team`, and select **Delete**.

@@ -84,9 +84,14 @@ If a team's trial has expired or its subscription was canceled, a banner at the 
 
 ### Manage your subscription
 
-To view invoices, update your payment method, or cancel your plan, go to the team's **Settings → Billing** and select **Manage subscription**.
+Team [owners and billing members](../account-and-access/team-members-and-roles.md#billing-role) manage the subscription from the team's settings:
 
-You are redirected to your payment provider — the Stripe customer portal, or GitHub Marketplace if you subscribed there.
+- **Payment method and billing details**: in **Settings → Billing**, select **Payment and billing details** to open the Stripe customer portal. You can change the card, the billing name, email and address, and the tax ID there.
+- **Invoices**: open **Settings → Invoices** to view and download them.
+- **Receipts**: Stripe emails a receipt after each payment, to the billing email. That is the email entered at checkout, or the one of the person who started the trial. To send receipts to your finance team, change it under **Payment and billing details**.
+- **Cancel**: use the **Cancel subscription** card at the bottom of **Settings → Billing**.
+
+If you subscribed through GitHub Marketplace, select **Manage on GitHub** in **Settings → Billing** instead: GitHub handles the payment, the invoices and the cancellation.
 
 ### Next steps
 

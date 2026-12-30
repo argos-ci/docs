@@ -84,6 +84,7 @@ Argos names its commit status as on GitHub (`argos`, or `argos/<build-name>`; se
 | Changes rejected                                             | `failed`     |
 | Changes detected on an auto-approved build                   | `success`    |
 | [Skipped](../how-to-guides/ci-pipelines/skipping-a-build.md) | `success`    |
+| Aborted, out of screenshots or over the spend limit          | `canceled`   |
 
 GitLab adds the status to the commit's pipeline as an external job. Whether a `failed` status blocks merging is your choice: turn on **Pipelines must succeed** in your GitLab project's **Settings → Merge requests → Merge checks** to prevent merging while the pipeline has failed. Argos posts the same statuses either way.
 

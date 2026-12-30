@@ -26,7 +26,7 @@ Argos selects the baseline by finding the closest build in your Git history that
 **Criteria relative to the new build:**
 
 * **Same build name and mode.** Only builds with the same [build name](../how-to-guides/ci-pipelines/monorepos-setup.md) and [build mode](build-modes.md) are considered.
-* **Commit ancestry.** The candidate's commit must be the **merge base** or one of its ancestors. The merge base is the closest common commit between your branch and the baseline branch. In practice, this means the baseline reflects the code your branch actually started from.
+* **Commit ancestry.** The candidate's commit must be the **merge base** or one of its ancestors. The merge base is the closest common commit between your branch and the baseline branch: the code your branch started from. On GitHub Actions `pull_request` events, GitHub tests your branch merged into the tip of the base branch, so Argos uses that tip as the merge base.
 
 #### When the baseline must be approved
 

@@ -12,7 +12,7 @@ Playwright's built-in `toHaveScreenshot()` already compares screenshots. Argos k
 
 * **No baselines in your repository.** `toHaveScreenshot()` stores reference PNGs in `*-snapshots/` folders that you commit, with a separate image per platform. Argos picks the baseline from your Git history, so there are no images to commit or keep in sync.
 * **Review on the pull request.** A `toHaveScreenshot()` mismatch fails the test until you re-run with `--update-snapshots` and commit new images. Argos turns visual changes into a pull request check that your team [approves or rejects](../learn/review-workflow/review-a-build.md).
-* **Fewer flaky diffs.** `argosScreenshot` waits for fonts, images, and `aria-busy` loaders before capturing, and Argos [flags unstable tests](../learn/reliability-and-flakiness/flaky-test-detection.md) with a flaky badge and a stability score.
+* **Fewer flaky diffs.** `argosScreenshot` waits for fonts, images, and `aria-busy` loaders before capturing, and Argos [flags unstable tests](../learn/reliability-and-flakiness/flaky-test-detection.md) with a flakiness score.
 
 Already using `toHaveScreenshot()`? Follow [Migrate from Playwright toHaveScreenshot to Argos](../learn/how-to-guides/migrate-to-argos/from-playwright-native-screenshots.md), or read the [Argos vs Playwright screenshots](https://argos-ci.com/compare/playwright) comparison.
 
@@ -136,7 +136,7 @@ test("screenshot homepage", async ({ page }) => {
 ```
 {% endcode %}
 
-Screenshots are written to the `./screenshots` directory by default. Add `./screenshots` to your `.gitignore` file to avoid committing them.
+With the Argos reporter, screenshots are written to an `argos` folder in the output directory of each test, under `test-results/` by default. They stay there when `uploadToArgos` is `false`, so you can check them locally. Keep `test-results/` in your `.gitignore` file to avoid committing them. See [Where screenshots are saved](../sdks-reference/playwright.md#where-screenshots-are-saved).
 
 Tip: Check out our guides to [screenshot multiple pages](../learn/how-to-guides/visual-coverage/capture-screenshots-from-urls.md), [capture multiple viewports](../learn/how-to-guides/visual-coverage/responsive-viewports.md), or [capture user journeys](../learn/how-to-guides/visual-coverage/capture-user-journeys.md).
 {% endstep %}
@@ -198,7 +198,7 @@ You don't update any file. Review the build in Argos and [approve the changes](.
 
 <summary>Why do screenshots differ between my machine and CI?</summary>
 
-Fonts, text rendering, and browser versions depend on the operating system, so the same page renders slightly differently on macOS and on a Linux CI runner. The Argos reporter uploads to Argos only from CI (`uploadToArgos: !!process.env.CI`), so Argos only compares screenshots captured on CI, and the `launchOptions` flags make text render the same way on every machine. See [Stabilize text rendering](../learn/reliability-and-flakiness/flaky-tests/stabilize-text-rendering.md) and [Browser glitches](../learn/reliability-and-flakiness/flaky-tests/browser-glitches.md).
+Fonts, text rendering, and browser versions depend on the operating system, so the same page renders slightly differently on macOS and on a Linux CI runner. The Argos reporter uploads to Argos only from CI (`uploadToArgos: !!process.env.CI`), so Argos only compares screenshots captured on CI, and the `launchOptions` flags reduce text rendering differences between machines. See [Stabilize text rendering](../learn/reliability-and-flakiness/flaky-tests/stabilize-text-rendering.md) and [Browser glitches](../learn/reliability-and-flakiness/flaky-tests/browser-glitches.md).
 
 </details>
 

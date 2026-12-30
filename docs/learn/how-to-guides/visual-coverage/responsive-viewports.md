@@ -1,14 +1,14 @@
 ---
-description: Capture the same page at multiple breakpoints in one test with Argos using Playwright, Cypress, or Puppeteer.
+description: Capture the same page at multiple breakpoints in one test with Argos using Playwright, Vitest, Cypress, or Puppeteer.
 ---
 
 # Responsive viewports
 
-Argos lets you capture the same page at multiple breakpoints with a single test. Configure viewports once and get consistent responsive coverage across Playwright, Cypress and Puppeteer.
+Argos lets you capture the same page at multiple breakpoints with a single test. Configure viewports once and get consistent responsive coverage across Playwright, Vitest, Cypress and Puppeteer.
 
 ### Prerequisites
 
-This feature works with [Playwright](../../../sdks-reference/playwright.md), [Cypress](../../../sdks-reference/cypress.md) and [Puppeteer](../../../sdks-reference/puppeteer.md).
+This feature works with [Playwright](../../../sdks-reference/playwright.md), [Vitest](../../../sdks-reference/vitest.md), [Cypress](../../../sdks-reference/cypress.md) and [Puppeteer](../../../sdks-reference/puppeteer.md).
 
 {% hint style="info" %}
 If you use Storybook, see the dedicated guide on [Storybook modes](storybook-story-modes.md).
