@@ -60,7 +60,7 @@ The [project API keys](../account-and-access/project-api-keys.md) linked only to
 
 ### Add a payment method
 
-During the trial, the team's **Settings → Billing** page shows how many days are left. Select **Add a payment method** to open the Stripe portal and enter your card — without it, the team loses access to team features when the trial ends.
+During the trial, the team's **Settings → Billing** page shows how many days are left. Select **Add a payment method** to open the Stripe portal and enter your card. Without it, [uploads stop when the trial ends](#when-the-trial-ends).
 
 ![The Plan card of a team on the Pro trial](../../.gitbook/assets/team-pro-trial-plan-card.png)
 {% endstep %}
@@ -80,13 +80,13 @@ GitHub does not allow **invoiced GitHub accounts** to purchase paid plans on the
 
 ### When the trial ends
 
-If the team has no payment method when its trial ends:
+If the team has a payment method, the paid plan starts and uploads continue. If it has none when the trial ends, or when it goes past the 35,000 included screenshots:
 
 - **Uploads stop.** Argos rejects new builds and media, and the CI upload fails with "Build rejected: subscribe to a Pro plan to use Team features."
 - **Pull requests wait.** New commits get no Argos status, so a required Argos check keeps them from merging.
 - **Nothing is deleted.** Members can still open and review existing builds, and the baselines are there when uploads resume.
 
-To resume uploads, select **Subscribe** in the banner at the top of the team pages, which opens Stripe Checkout. The banner shows the same button after a subscription is canceled. A team that has never extended its trial also gets an **Extend trial** button there, for owners and billing members: it adds 14 days, once.
+To resume uploads, select **Subscribe** in the banner at the top of the team pages, which opens Stripe Checkout. Owners and billing members can also select **Extend trial** there, once per team, to get 14 more days. After a canceled subscription, the banner shows **Subscribe** too.
 
 To continue on the free Hobby plan instead, an owner can [transfer the projects](#transfer-your-projects) to a personal account.
 

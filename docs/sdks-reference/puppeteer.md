@@ -112,7 +112,7 @@ await argosScreenshot(page, "checkout-declined", {
 
 Unlike [Puppeteer's `screenshot` method](https://pptr.dev/api/puppeteer.page.screenshot), `argosScreenshot` sets the `fullPage` option to `true` by default. Override it if you prefer partial screenshots of your pages.
 
-With an element, the screenshot is the size of the element's box: content you have to scroll to inside it isn't captured, nor is it with `fullPage`, which only covers the height of the page. To capture it all, expand the element with `argosCSS`, for example `.panel { max-height: none !important; overflow: visible !important; }`.
+An element screenshot is the size of the element's box. If the element scrolls, the content hidden by its scroll isn't captured. `fullPage` doesn't change that: it only covers the height of the page. To capture everything, expand the element with `argosCSS`, for example `.panel { max-height: none !important; overflow: visible !important; }`.
 
 ### Helper Attributes for Visual Testing
 

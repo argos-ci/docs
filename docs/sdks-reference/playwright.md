@@ -401,14 +401,6 @@ export default defineConfig({
 
 Argos supports [annotations](https://playwright.dev/docs/test-annotations) added to your tests, providing additional context and information. All annotations are displayed on the build page.
 
-To annotate every test, push the annotation in a `beforeEach`, so that it's there when `argosScreenshot` runs:
-
-```ts
-test.beforeEach(() => {
-  test.info().annotations.push({ type: "team", description: "checkout" });
-});
-```
-
 #### Example Usage
 
 ```ts
@@ -427,6 +419,18 @@ test(
     // ...
   },
 );
+```
+
+#### Annotate every test of a file
+
+Push the annotation in a `beforeEach`, which runs before `argosScreenshot`:
+
+```ts
+import { test } from "@playwright/test";
+
+test.beforeEach(() => {
+  test.info().annotations.push({ type: "team", description: "checkout" });
+});
 ```
 
 ### ARIA Snapshots
@@ -525,7 +529,7 @@ await argosScreenshot(page, "checkout-declined", {
 
 Unlike [Playwright's `screenshot` method](https://playwright.dev/docs/api/class-page#page-screenshot), set `fullPage` option to `true` by default. Feel free to override this option if you prefer partial screenshots of your pages.
 
-With an element, the screenshot is the size of the element's box: content you have to scroll to inside it isn't captured, nor is it with `fullPage`, which only covers the height of the page. To capture it all, expand the element with `argosCSS`, for example `.panel { max-height: none !important; overflow: visible !important; }`.
+An element screenshot is the size of the element's box. If the element scrolls, the content hidden by its scroll isn't captured. `fullPage` doesn't change that: it only covers the height of the page. To capture everything, expand the element with `argosCSS`, for example `.panel { max-height: none !important; overflow: visible !important; }`.
 
 #### argosAriaSnapshot(handler, name\[, options])
 

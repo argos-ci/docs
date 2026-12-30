@@ -250,6 +250,7 @@ const dirname = path.dirname(fileURLToPath(import.meta.url));
 const browser = () => ({
   enabled: true,
   headless: true,
+  viewport: { width: 1200, height: 900 },
   provider: playwright({
     launchOptions: {
       args: ["--disable-lcd-text", "--font-render-hinting=none"],
@@ -398,7 +399,7 @@ The plugin uploads them to Argos at the end of the run only when `uploadToArgos`
 * Nothing is uploaded in watch mode.
 * The upload includes every screenshot in the directory. The plugin doesn't empty it between runs, so files left by an earlier run are uploaded too.
 * A failed upload fails the run (exit code 1). Set `ignoreUploadFailures: true` to keep the run passing when the upload fails.
-* Failed tests don't stop the upload, and Argos doesn't learn about them, so the build can still become a [baseline](../learn/platform-fundamentals/baseline-build.md#how-argos-selects-the-baseline). To prevent it, set `uploadToArgos: false` and run `argos upload ./screenshots` in a step that only runs when the tests pass.
+* Failed tests don't stop the upload, and they don't keep the build from becoming a [baseline](../learn/platform-fundamentals/baseline-build.md#how-argos-selects-the-baseline): Argos doesn't use the [test report](../learn/test-balancing/test-reports.md) for that. To prevent it, set `uploadToArgos: false` and run `argos upload ./screenshots` in a step that only runs when the tests pass.
 
 With Test Runner, `argosScreenshot` also writes to `./screenshots`, and you upload the directory with `argos upload ./screenshots`. See the [Test Runner quickstart](../quickstart/storybook-quickstart/storybook-test-runner-quickstart.md).
 
@@ -438,14 +439,19 @@ Vitest gives each shard as many story files. To split them by how long each one 
 
 ### Capture several browsers
 
+{% hint style="warning" %}
+Capturing several browsers requires `@argos-ci/storybook` 6.5.0 or later. In earlier versions, the browsers write the same files and overwrite each other.
+{% endhint %}
+
 List the browsers in the `instances` of your Storybook project. Vitest runs every story in each of them, and the plugin uploads all the screenshots to a single Argos build:
 
 {% code title="vitest.config.ts" %}
 ```ts
-// In the Storybook project:
+// In the "test" settings of the Storybook project:
 browser: {
   enabled: true,
   headless: true,
+  viewport: { width: 1200, height: 900 },
   provider: playwright(),
   instances: [
     {
@@ -472,10 +478,6 @@ Chromium screenshots keep their names, so adding a browser doesn't change their 
 * `button--primary mode-[dark] browser-[firefox]` for a story captured in a [mode](../learn/how-to-guides/visual-coverage/storybook-story-modes.md).
 
 Each browser has its own baselines, and each screenshot counts in your usage. Test Runner screenshots follow the same names.
-
-{% hint style="warning" %}
-This requires `@argos-ci/storybook` 6.5.0 or later. In earlier versions, the browsers write the same files and overwrite each other.
-{% endhint %}
 
 ### Troubleshooting
 

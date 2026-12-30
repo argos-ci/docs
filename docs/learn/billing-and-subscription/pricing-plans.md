@@ -114,9 +114,7 @@ Your plan's included screenshots go to standard screenshots first. Storybook scr
 
 ### Data retention
 
-Argos keeps your builds, screenshots and diffs with no expiry, on every plan. Once a subscription ends, they stay as long as the team exists.
-
-The exception is an account nobody uses: Argos deletes a team or personal account that isn't on a paid plan after 2 years without a sign-in or a build, with its projects and builds. Argos emails its owners 30 days before, and signing in keeps it.
+Argos keeps your builds, screenshots and diffs with no expiry, on every plan, even after a subscription ends. The only exception is an account without a paid plan that nobody uses for 2 years: see [Data retention](../account-and-access/security-and-compliance.md#data-retention).
 
 Media sharing files have their own retention, which depends on your plan: see [Share links, retention and limits](../media/share-links-retention-and-limits.md#retention). For test reports, see [Test reports](../test-balancing/test-reports.md#data-retention).
 

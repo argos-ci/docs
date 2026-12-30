@@ -18,7 +18,7 @@ Pull request comments are available on GitHub. On GitLab, Argos reports results 
 
 ### When Argos comments
 
-Argos comments when the build is linked to a pull request. On GitHub Actions, builds from `pull_request` and `pull_request_target` events are. Builds from `push` and `workflow_dispatch` events aren't, so they only get a commit status: set `ARGOS_PR_NUMBER` to link one to its pull request. Builds that run in a [merge queue](../integrations/github-integration.md#merge-queue-support) never get a comment.
+Argos comments when the build is linked to a pull request. On GitHub Actions, builds from `pull_request` and `pull_request_target` events are. Builds from `push`, `workflow_dispatch` and `deployment_status` events aren't, so they only get a commit status: set `ARGOS_PR_NUMBER` to link one to its pull request. Builds that run in a [merge queue](../integrations/github-integration.md#merge-queue-support) never get a comment.
 
 ### What the comment shows
 

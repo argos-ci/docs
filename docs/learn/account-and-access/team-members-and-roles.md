@@ -80,7 +80,7 @@ Members are the most common role in the team. They have access to all projects b
 
 **Access and permissions**
 
-Members have full autonomy to review projects and edit project settings. They can't create projects, edit team settings or invite new users to the team — only owners can.
+Members have full autonomy to review projects and edit project settings. They can't create or transfer projects, edit team settings or invite new users to the team — only owners can.
 
 #### Contributor role
 

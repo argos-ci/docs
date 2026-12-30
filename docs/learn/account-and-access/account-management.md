@@ -66,11 +66,11 @@ To link a repository to a project you created without Git:
 
 You can disconnect or change the repository from the same section at any time.
 
-After you disconnect it, uploads with a project API key still work, but OIDC and tokenless uploads fail, and Argos stops posting commit statuses and pull request comments. Those already posted stay as they are, so remove Argos from your required checks. A project that follows the repository's [visibility](#project-visibility) becomes private.
+After you disconnect it, uploads with a project API key still work, but [OIDC and tokenless uploads](../integrations/github-actions-authentication.md) fail. Argos also stops posting commit statuses and pull request comments, so remove it from your required checks, or new commits keep waiting for a status. Statuses and comments already posted stay as they are. A project that follows the repository's [visibility](#project-visibility) becomes private.
 
 ### Project visibility
 
-A project's visibility decides who can view its builds and screenshots:
+A project's visibility decides who can view its builds in Argos:
 
 * **Public**: anyone can view its builds, signed in or not. Only people with access to the project can review them.
 * **Private**: only people with access to the project can view its builds. On a personal account, that is only you. On a team, see [Team members & roles](team-members-and-roles.md).
@@ -93,7 +93,7 @@ The visibility also sets the default visibility of [media](../media/share-links-
 
 ### Delete a project
 
-Only project admins can delete a project. To keep it under another account instead, [transfer it](../billing-and-subscription/how-to-subscribe.md#transfer-your-projects).
+Only project admins can delete a project. To keep it under another account instead, an owner can [transfer it](../billing-and-subscription/how-to-subscribe.md#transfer-your-projects).
 
 1. Open the project's **Settings**, in the **General** section.
 2. On the **Delete Project** card, select **Delete**.
@@ -108,7 +108,7 @@ You uninstall the Argos GitHub App from GitHub, not from Argos:
 * **Personal account:** in GitHub's **Settings → Applications → Installed GitHub Apps**, select **Configure** next to Argos, then **Uninstall**.
 * **Organization:** in the organization's **Settings → GitHub Apps** (under "Third-party Access"), select **Configure** next to Argos, then **Uninstall**.
 
-When GitHub notifies Argos, Argos disconnects each repository it can no longer access from its Argos projects. Their builds no longer get commit statuses or pull request comments, and uploads that use [OIDC or tokenless authentication](../integrations/github-actions-authentication.md) fail. Uploads with a project API key are still accepted.
+When GitHub notifies Argos, Argos disconnects each repository it can no longer access from its Argos projects, with the same effects as [disconnecting it yourself](#connect-a-repository-later).
 
 Removing a repository from the app's **Repository access** has the same effect on that repository. To undo it, [install the app](../integrations/github-integration.md#install-the-argos-github-app) again and reconnect the repository from the project's settings.
 

@@ -12,6 +12,8 @@ To run Argos in CI, run your tests as usual with the `ARGOS_TOKEN` environment v
 
 `ARGOS_TOKEN` is a [project API key](../../account-and-access/project-api-keys.md); store it as a secret in your CI. The examples below run Playwright tests: replace `npx playwright test` with your own test command, and follow the [quickstart](../../../quickstart/README.md) for your framework to set up the SDK.
 
+Argos has no configuration file: you configure a run with [environment variables](#any-other-ci) and the options of the SDK or the CLI. Everything else is in the project settings.
+
 {% hint style="info" %}
 Commit statuses and pull request comments come from the Argos [GitHub](../../integrations/github-integration.md) or [GitLab](../../integrations/gitlab-integration.md) integration, whichever CI runs your tests. Without one of them, review builds in the Argos dashboard. See [Other Git providers](../../integrations/other-git-providers.md).
 {% endhint %}
@@ -197,9 +199,9 @@ The [quickstarts](../../../quickstart/README.md) upload to Argos only when the `
 
 Options passed to the SDK or the CLI take precedence over these variables, and both take precedence over the values detected from your CI provider. These variables also override detection on the providers listed above.
 
-Argos has no configuration file: you configure a run with these variables and the options of the SDK or the CLI. Everything else is in the project settings.
+### Git history and shallow checkouts
 
-To find the baseline, Argos walks the commit history. When your project is connected to GitLab, or to GitHub with [full access](../../integrations/github-integration.md#choose-your-access-level), this happens server-side. Otherwise the SDK fetches what it needs from the `origin` remote, so the default shallow checkout works and you don't need `fetch-depth: 0`. Only a checkout that can't fetch from `origin` needs enough local history, or a baseline pinned with `ARGOS_REFERENCE_COMMIT`. See the [CLI reference](../../../sdks-reference/argos-command-line-interface-cli.md#override-git-detection).
+To find the baseline, Argos reads the commit history from GitLab, or from GitHub with [full access](../../integrations/github-integration.md#choose-your-access-level). Otherwise the SDK fetches it from the `origin` remote. Either way, the default shallow checkout works: Argos doesn't need `fetch-depth: 0`, although Vitest's [`--changed`](../../../sdks-reference/storybook.md#capture-only-changed-stories) does. For a checkout that can't fetch from `origin`, see the [CLI reference](../../../sdks-reference/argos-command-line-interface-cli.md#override-git-detection).
 
 ### Visual changes don't fail the job
 

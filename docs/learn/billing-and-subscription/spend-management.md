@@ -21,9 +21,9 @@ See [What counts as a screenshot](pricing-plans.md#what-counts-as-a-screenshot) 
 
 ### Upload fewer screenshots
 
-- **Test the pull requests that need it.** Always run the full suite on your main branch, which keeps the baselines current. On a pull request that can't change the interface, don't run it, or create a [skipped build](../how-to-guides/ci-pipelines/skipping-a-build.md) if the Argos check is required.
+- **Skip pull requests that can't change the interface.** Don't run the suite on them, or create a [skipped build](../how-to-guides/ci-pipelines/skipping-a-build.md) if the Argos check is required. Always run the full suite on your main branch, which keeps the baselines current.
 - **Upload only the affected tests** of a pull request, with a [subset build](../how-to-guides/ci-pipelines/subset-builds.md).
-- **Cancel outdated runs.** Argos can't cancel a build, but a CI run canceled before its upload ends isn't billed. On GitHub Actions, cancel the previous run of a pull request when you push again:
+- **Cancel outdated runs.** Argos can't cancel a build, but a run canceled before its upload ends isn't billed. On GitHub Actions, add this at the top level of the workflow to cancel a pull request's previous run when you push again:
 
   ```yaml
   concurrency:
@@ -48,6 +48,7 @@ When you approach your plan's included screenshots, Argos alerts you. What happe
 
 - **Hobby plan**: Uploads are paused until the next billing period. To keep uploading, upgrade to the [Pro plan](pricing-plans.md) — you can transfer your project to a newly created team.
 - **Pro plan (Stripe, usage-based)**: Extra screenshots are billed at the [per-screenshot rate](pricing-plans.md). Uploads continue uninterrupted — use [spend management](#manage-your-spend) to cap the extra cost.
+- **Pro trial**: The paid plan starts right away if the team has a payment method. Otherwise, uploads are rejected until it subscribes. See [When the trial ends](how-to-subscribe.md#when-the-trial-ends).
 - **Pro plan (GitHub Marketplace, fixed size)**: Uploads are paused until the next billing period. To keep uploading, [upgrade your plan](https://github.com/marketplace/argos-ci) to a larger size (S, M, L, XL).
 
 ### Manage your spend

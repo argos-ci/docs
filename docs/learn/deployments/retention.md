@@ -4,13 +4,13 @@ description: How long Argos deployments last, why they can't be overwritten, and
 
 # Lifecycle and retention
 
-Deployments are permanent, immutable records. Once a deployment is ready, it keeps working at its own URL and Argos never expires it, replaces it in place, or removes it automatically. This page explains what that means for how you deploy and how often.
+Deployments are permanent, immutable records. Once a deployment is ready, it keeps working at its own URL for as long as its project exists: Argos never expires it or replaces it in place. This page explains what that means for how you deploy and how often.
 
 ### How long deployments last
 
 A deployment has no expiration. It stays reachable at its immutable [deployment URL](urls-and-domains.md#deployment-url) for as long as the project exists—whether it was created minutes ago or months ago.
 
-There is no retention window to configure and nothing that ages deployments out. The only way a deployment stops existing is if you delete the whole project (see [Deleting deployments](#deleting-deployments)).
+There is no retention window to configure and nothing that ages deployments out. A deployment stops existing only when its project does: when you [delete it](#deleting-deployments), or when Argos deletes an [account unused for 2 years](../account-and-access/security-and-compliance.md#data-retention).
 
 ### Overwriting a deployment
 
@@ -27,9 +27,11 @@ So from a reviewer's point of view, a new deploy on the same branch effectively 
 
 Individual deployments can't be deleted, the same way [builds are immutable records](../review-workflow/builds-list.md#faq). There's no bulk-delete and nothing you need to clear out: deployments don't age, and they don't count toward your [screenshot quota](../billing-and-subscription/pricing-plans.md) (that quota applies to visual testing, not deployments).
 
-Hosting deployments is included in [every plan](../billing-and-subscription/pricing-plans.md#what-each-plan-includes), Hobby too, at no extra charge. Each file of a deployment can be up to **100 MB**. There is no limit on the number of files, the total size or the number of deployments.
-
 If you ever need to remove every deployment for a project, delete the project from **Settings → General**. This removes the project entirely, including its builds and deployments, and can't be undone.
+
+### Cost and limits
+
+Hosting deployments is included in [every plan](../billing-and-subscription/pricing-plans.md#what-each-plan-includes), Hobby too, at no extra charge. Each file of a deployment can be up to **100 MB**. There is no limit on the number of files, the total size or the number of deployments.
 
 ### Choosing a deploy cadence
 

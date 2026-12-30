@@ -26,7 +26,7 @@ Argos selects the baseline by finding the closest build in your Git history that
 **Criteria relative to the new build:**
 
 * **Same build name and mode.** Only builds with the same [build name](../how-to-guides/ci-pipelines/monorepos-setup.md) and [build mode](build-modes.md) are considered.
-* **Commit ancestry.** The candidate's commit must be the **merge base** or one of its ancestors. The merge base is the closest common commit between your branch and the baseline branch: the code your branch started from. On GitHub Actions `pull_request` events, GitHub tests your branch merged into the tip of the base branch, so Argos uses that tip as the merge base. A squash or rebase merge creates a new commit, so the pull request's own builds aren't in the history of your base branch: run your suite on the base branch, or in the [merge queue](../integrations/github-integration.md#merge-queue-support).
+* **Commit ancestry.** The candidate's commit must be the **merge base** or one of its ancestors. The merge base is the closest common commit between your branch and the baseline branch: the code your branch started from. On GitHub Actions `pull_request` events, Argos takes the tip of the base branch as the merge base, because GitHub tests your branch merged into it.
 
 #### When the baseline must be approved
 
@@ -45,9 +45,13 @@ Among the builds that meet the criteria on the candidate build itself and share 
 When you push directly to a baseline branch that isn't auto-approved, as in a trunk-based workflow where each push is reviewed in Argos, the merge base is the pushed commit itself. Argos then compares the push with the closest approved build in its history, not with the previous push. Approve a build to make it the baseline for the next pushes; until you do, they keep comparing with the last approved one.
 {% endhint %}
 
-{% hint style="info" %}
-**Changes already merged show up in your pull request?** The commit your pull request is compared from has no eligible build yet: its CI is still running, failed or was skipped, so Argos used an older build. Let the build of the base branch finish, then run the pull request again.
-{% endhint %}
+#### Squash and rebase merges
+
+A squash or rebase merge creates a new commit, so the pull request's own builds aren't in the history of your base branch. Run your suite on the base branch, or in the [merge queue](../integrations/github-integration.md#merge-queue-support).
+
+#### Changes already merged show up in your pull request
+
+Argos used an older build, because the commit it should compare with on the base branch has no eligible build yet: its CI is still running, failed or was skipped. Get a complete build that passes on the base branch, then run the pull request again.
 
 ### Check whether a build can be a baseline
 

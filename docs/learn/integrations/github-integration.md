@@ -40,7 +40,7 @@ Special cases:
 * Outside a pull request (a push to a branch, or a manual `workflow_dispatch` run), the status is posted on the commit the screenshots were captured from.
 * In a [merge queue](#merge-queue-support), the status is posted on the merge group's commit, where the queue reads it, and Argos doesn't comment on the pull request.
 
-To override detection, in a custom pipeline for example, set the `ARGOS_COMMIT` (a full SHA: 40 characters, or 64 in a SHA-256 repository) and `ARGOS_BRANCH` environment variables. To attach the build to a pull request, also set `ARGOS_PR_NUMBER`, `ARGOS_PR_HEAD_COMMIT` and `ARGOS_PR_BASE_BRANCH`.
+To override detection, in a custom pipeline for example, set the `ARGOS_COMMIT` (a full SHA: 40 characters, or 64 in a SHA-256 repository) and `ARGOS_BRANCH` environment variables. To attach the build to a pull request, set `ARGOS_PR_NUMBER`. See [every variable](../how-to-guides/ci-pipelines/run-argos-in-ci.md#any-other-ci), including the ones for the pull request's head commit and base branch.
 
 ### Commit status states
 
