@@ -83,7 +83,7 @@ Argos captures a story at the viewport selected by its `viewport` global, whethe
 * `{ value: "compact", isRotated: true }`: Storybook’s global format, where `isRotated` swaps the width and height.
 * `800`: a number is used as the width.
 
-When no viewport matches, the story is captured at the test browser’s default size.
+When no viewport matches, the story is captured at the default size: `browser.viewport` in your Vitest configuration, or 1280x720 with Test Runner.
 
 ### Fit to Content vs Page
 
@@ -127,7 +127,7 @@ export default preview;
 
 * **`fitToContent`**: Adjusts the screenshot to the content size (default: `true`).
 * **`fitToContent.padding`**: Sets padding around the content in pixels (default: `16`).
-* **`fitToContent.zoom`**: Specifies the zoom level (default: `2`).
+* **`fitToContent.zoom`**: CSS zoom applied to the story before the capture, so small components stay readable (default: `2`). With the defaults, a 100x40 component gives a 264x144 image: its size and the padding on each side, times 2.
 
 ### Diff settings
 
@@ -398,6 +398,7 @@ The plugin uploads them to Argos at the end of the run only when `uploadToArgos`
 * Nothing is uploaded in watch mode.
 * The upload includes every screenshot in the directory. The plugin doesn't empty it between runs, so files left by an earlier run are uploaded too.
 * A failed upload fails the run (exit code 1). Set `ignoreUploadFailures: true` to keep the run passing when the upload fails.
+* Failed tests don't stop the upload, and Argos doesn't learn about them, so the build can still become a [baseline](../learn/platform-fundamentals/baseline-build.md#how-argos-selects-the-baseline). To prevent it, set `uploadToArgos: false` and run `argos upload ./screenshots` in a step that only runs when the tests pass.
 
 With Test Runner, `argosScreenshot` also writes to `./screenshots`, and you upload the directory with `argos upload ./screenshots`. See the [Test Runner quickstart](../quickstart/storybook-quickstart/storybook-test-runner-quickstart.md).
 

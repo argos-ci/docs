@@ -13,7 +13,7 @@ Please refer to our [Quickstart guide](../quickstart/playwright-quickstart.md) t
 
 ### Compatibility
 
-* **Playwright**: `@argos-ci/playwright` declares no peer dependency on Playwright; it runs with the `@playwright/test` installed in your project.
+* **Playwright**: `@argos-ci/playwright` declares no peer dependency on Playwright; it runs with the `@playwright/test` installed in your project. Argos tests it with the latest version of Playwright.
 * **Node.js** 22 or later.
 
 ### Setup Visual Testing
@@ -125,11 +125,13 @@ export default defineConfig({
 
 Besides your `argosScreenshot` screenshots, the reporter uploads what Playwright records for each attempt of a test, retries included, according to its [`screenshot`](https://playwright.dev/docs/api/class-testoptions#test-options-screenshot) and [`trace`](https://playwright.dev/docs/api/class-testoptions#test-options-trace) options:
 
-| Artifact           | Uploaded                                           | Turn it off         |
-| ------------------ | -------------------------------------------------- | ------------------- |
-| Failure screenshot | For every failed attempt                           | `screenshot: "off"` |
-| Trace              | With the snapshots of the attempt that recorded it | `trace: "off"`      |
-| Video              | Never                                              | —                   |
+| Artifact           | Uploaded                                           | Counts as      | Turn it off         |
+| ------------------ | -------------------------------------------------- | -------------- | ------------------- |
+| Failure screenshot | For every failed attempt                           | One screenshot | `screenshot: "off"` |
+| Trace              | With the snapshots of the attempt that recorded it | Free           | `trace: "off"`      |
+| Video              | Never                                              | —              | —                   |
+
+See [What counts as a screenshot](../learn/billing-and-subscription/pricing-plans.md#what-counts-as-a-screenshot).
 
 * **Failure screenshots** are named after the test's title path, followed by ` #N` from the second attempt and by ` (failed)`: `chromium checkout.spec.ts pays (failed)`, then `chromium checkout.spec.ts pays #2 (failed)`. Argos never compares them with a baseline. A failure of the last retry is listed under **Framework test failures**, failures of earlier attempts under **Framework retried failures**.
 * **A trace** goes with every snapshot of its attempt: the `argosScreenshot` screenshots and the failure screenshot. With `trace: "on-first-retry"`, only attempt #2 records a trace.
@@ -399,6 +401,14 @@ export default defineConfig({
 
 Argos supports [annotations](https://playwright.dev/docs/test-annotations) added to your tests, providing additional context and information. All annotations are displayed on the build page.
 
+To annotate every test, push the annotation in a `beforeEach`, so that it's there when `argosScreenshot` runs:
+
+```ts
+test.beforeEach(() => {
+  test.info().annotations.push({ type: "team", description: "checkout" });
+});
+```
+
 #### Example Usage
 
 ```ts
@@ -465,7 +475,7 @@ An ARIA snapshot captured with `ariaSnapshot: true` is attached to its screensho
 #### argosScreenshot(handler, name\[, options])
 
 * `handler`: Instance of the [Playwright Page](https://playwright.dev/docs/api/class-page) or [Playwright Frame](https://playwright.dev/docs/api/class-frame), or a [`Locator`](https://playwright.dev/docs/api/class-locator) to capture its element. `argosScreenshot(page.getByRole("dialog"), "dialog")` is the same as passing the page with `element: page.getByRole("dialog")`, so a `Locator` handler can't be combined with `options.element`. More on [screenshots inside iframes](#screenshots-inside-iframes).
-* `name`: Unique name for the screenshot.
+* `name`: Unique name for the screenshot. With [Playwright projects](https://playwright.dev/docs/test-projects), Argos adds the project name in front: run in `chromium`, `firefox` and `webkit`, `homepage` gives three screenshots, `chromium/homepage` and so on. Each one has its own baseline and counts in your usage.
 * `options`: Explore [`Page.screenshot` command options](https://playwright.dev/docs/api/class-page#page-screenshot) for details.
 * `options.element`: Use a [`Locator`](https://playwright.dev/docs/api/class-locator) or a string selector to capture a specific element's screenshot.
 * `options.padding`: Space to capture around the element, in CSS pixels, to include shadows, focus rings or anything else overflowing its box. A number applies to every side, and an array of 1 to 4 numbers follows the CSS `padding` shorthand, such as `[8, 16]` for 8px above and below and 16px on each side. Requires `options.element` or a `Locator` handler, and can't be combined with `clip`. The captured area is clamped to the page, or to the frame when the handler is a `Frame` or a `Locator` inside an iframe.
@@ -488,7 +498,7 @@ An ARIA snapshot captured with `ariaSnapshot: true` is attached to its screensho
 * `options.stabilize.loadImageSrcset`: Force the loading of images with `srcset` attributes when the viewport changes. Defaults to `true`.
 * `options.stabilize.pauseGifs`: Pause animated GIFs on their first frame so they don't capture a random frame on each run. Defaults to `true`. Flag GIFs served from extension-less URLs with `data-image-type="gif"` so they're detected too.
 * `options.stabilize.pauseSvgAnimations`: Pause SVG animations that repeat forever (`repeatCount="indefinite"` or `repeatDur="indefinite"`), such as spinners, on their first frame. Defaults to `true`.
-* `options.stabilize.roundImageSize`: Round image sizes to the nearest integer. Defaults to `true`.
+* `options.stabilize.roundImageSize`: Round the size of `<img>` elements to the nearest integer. Defaults to `true`.
 * `options.stabilize.stabilizeSticky`: Stabilize sticky and fixed elements by switching to `position: absolute`. Defaults to `true`.
 * `options.stabilize.waitForAriaBusy`: Wait for the `aria-busy` attribute to be removed from the document. Defaults to `true`.
 * `options.stabilize.waitForFonts`: Wait for fonts to be loaded. Defaults to `true`.
@@ -515,6 +525,8 @@ await argosScreenshot(page, "checkout-declined", {
 
 Unlike [Playwright's `screenshot` method](https://playwright.dev/docs/api/class-page#page-screenshot), set `fullPage` option to `true` by default. Feel free to override this option if you prefer partial screenshots of your pages.
 
+With an element, the screenshot is the size of the element's box: content you have to scroll to inside it isn't captured, nor is it with `fullPage`, which only covers the height of the page. To capture it all, expand the element with `argosCSS`, for example `.panel { max-height: none !important; overflow: visible !important; }`.
+
 #### argosAriaSnapshot(handler, name\[, options])
 
 * `handler`: Instance of the [Playwright Page](https://playwright.dev/docs/api/class-page) or [Playwright Frame](https://playwright.dev/docs/api/class-frame).
@@ -530,7 +542,7 @@ Unlike [Playwright's `screenshot` method](https://playwright.dev/docs/api/class-
 * `options.stabilize.loadImageSrcset`: Force the loading of images with `srcset` attributes when the viewport changes. Defaults to `true`.
 * `options.stabilize.pauseGifs`: Pause animated GIFs on their first frame so they don't capture a random frame on each run. Defaults to `true`. Flag GIFs served from extension-less URLs with `data-image-type="gif"` so they're detected too.
 * `options.stabilize.pauseSvgAnimations`: Pause SVG animations that repeat forever (`repeatCount="indefinite"` or `repeatDur="indefinite"`), such as spinners, on their first frame. Defaults to `true`.
-* `options.stabilize.roundImageSize`: Round image sizes to the nearest integer. Defaults to `true`.
+* `options.stabilize.roundImageSize`: Round the size of `<img>` elements to the nearest integer. Defaults to `true`.
 * `options.stabilize.stabilizeSticky`: Stabilize sticky and fixed elements by switching to `position: absolute`. Defaults to `true`.
 * `options.stabilize.waitForAriaBusy`: Wait for the `aria-busy` attribute to be removed from the document. Defaults to `true`.
 * `options.stabilize.waitForFonts`: Wait for fonts to be loaded. Defaults to `true`.
@@ -547,7 +559,7 @@ The Argos reporter accepts every [upload parameter](https://js-sdk-reference.arg
 
 The reporter also has its own options:
 
-* `uploadToArgos`: Upload the screenshots to Argos at the end of the run. Defaults to `true`.
+* `uploadToArgos`: Upload the screenshots to Argos at the end of the run. Defaults to `true`. Turn it off outside CI, with `!!process.env.CI` for example: a local upload is attributed to your last commit, and Argos posts its status there. See [Override Git detection](argos-command-line-interface-cli.md#override-git-detection).
 * `ignoreUploadFailures`: When `true`, an upload error is logged and doesn't fail the test run. Defaults to `false`: a failed upload marks the run as failed.
 * `buildName`: Name of the Argos build, or a dynamic name to [create multiple builds](#create-multiple-argos-builds-from-a-single-suite-of-tests).
 * `testReport`: Send a [test report](../learn/test-balancing/test-reports.md) from CI, with the build: how long each test took and whether it passed. Defaults to `true`. Set `false` to turn it off, or `{ name: "e2e" }` to name the suite when one CI run has several Playwright suites. `ARGOS_TEST_REPORT=false` also turns it off. A failed test report never fails the run.
@@ -580,6 +592,18 @@ export default defineConfig({
 </code></pre>
 
 ### Frequently asked questions
+
+<details>
+
+<summary>Can I test in Safari or Firefox?</summary>
+
+Yes. Add `firefox` and `webkit` [projects](https://playwright.dev/docs/test-projects) to your Playwright configuration. Argos captures the browser each test runs in, and each browser gets its own baselines.
+
+The `launchOptions` flags that [stabilize text rendering](../learn/reliability-and-flakiness/flaky-tests/stabilize-text-rendering.md) only exist in Chromium, so set them in the `chromium` project instead of the top-level `use`.
+
+Playwright runs the WebKit engine, not Safari itself. It renders most pages like Safari, but not all of them.
+
+</details>
 
 <details>
 

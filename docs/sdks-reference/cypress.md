@@ -125,7 +125,7 @@ To capture a single element, chain the command from it: `cy.get(".post").argosSc
 * `options.stabilize.loadImageSrcset`: Force the loading of images with `srcset` attributes when the viewport changes. Defaults to `true`.
 * `options.stabilize.pauseGifs`: Pause animated GIFs on their first frame so they don't capture a random frame on each run. Defaults to `true`. Flag GIFs served from extension-less URLs with `data-image-type="gif"` so they're detected too.
 * `options.stabilize.pauseSvgAnimations`: Pause SVG animations that repeat forever (`repeatCount="indefinite"` or `repeatDur="indefinite"`), such as spinners, on their first frame. Defaults to `true`.
-* `options.stabilize.roundImageSize`: Round image sizes to the nearest integer. Defaults to `true`.
+* `options.stabilize.roundImageSize`: Round the size of `<img>` elements to the nearest integer. Defaults to `true`.
 * `options.stabilize.stabilizeSticky`: Stabilize sticky and fixed elements by switching to `position: absolute`. Defaults to `true`.
 * `options.stabilize.waitForAriaBusy`: Wait for the `aria-busy` attribute to be removed from the document. Defaults to `true`.
 * `options.stabilize.waitForFonts`: Wait for fonts to be loaded. Defaults to `true`.

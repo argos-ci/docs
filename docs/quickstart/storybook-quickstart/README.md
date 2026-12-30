@@ -140,6 +140,8 @@ export default defineConfig({
           browser: {
             enabled: true,
             headless: true,
+            // Size of the browser for stories that don't select a viewport.
+            viewport: { width: 1200, height: 900 },
             provider: playwright({
               // Reduce text rendering differences between machines.
               launchOptions: {

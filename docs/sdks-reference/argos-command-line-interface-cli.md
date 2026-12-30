@@ -151,7 +151,7 @@ By default it uploads `**/*.{png,jpg,jpeg}`; narrow or widen that with `--files`
 - `--parallel`, `--parallel-total`, `--parallel-index` and `--parallel-nonce` drive [parallel testing](../learn/how-to-guides/ci-pipelines/parallel-testing-sharding.md).
 - `--subset` marks a [subset build](../learn/how-to-guides/ci-pipelines/subset-builds.md).
 - `--build-name` runs [multiple builds on a single commit](../learn/how-to-guides/ci-pipelines/monorepos-setup.md).
-- `--reference-branch` and `--reference-commit` pin the [baseline](../learn/platform-fundamentals/baseline-build.md) instead of letting Argos resolve it.
+- `--reference-branch` and `--reference-commit` pin the [baseline](../learn/platform-fundamentals/baseline-build.md) instead of letting Argos resolve it, in CI mode only.
 - `--diff` (or `ARGOS_DIFF`) sets the [diff settings](../learn/platform-fundamentals/how-argos-detects-visual-differences.md#diff-settings) of every screenshot that doesn't set its own, as a preset name such as `--diff sensitive` or custom detectors as JSON, such as `ARGOS_DIFF='{"detectors":[{"colorThreshold":0.1,"minDiffArea":"10px"}]}'`. An invalid value fails before the upload starts. It wins over the project's **Diff sensitivity** setting, and replaces `--threshold` and `ARGOS_THRESHOLD`.
 
 Most of these also read an `ARGOS_*` environment variable, which is usually how you set them in CI.
@@ -179,6 +179,8 @@ See [Visual testing with any test framework](../quickstart/any-test-framework.md
 ```bash
 argos finalize
 ```
+
+A build that isn't parallel doesn't need it: `upload` closes the build itself.
 
 The shards are matched by their nonce, read from `--parallel-nonce` or `ARGOS_PARALLEL_NONCE`. In most CI environments the nonce is detected automatically, so no flag is needed as long as `finalize` runs in the same pipeline as the uploads.
 
@@ -217,6 +219,8 @@ Use `-f` or `--files` to upload text-based artifacts such as JSON, YAML, XML, HT
 #### Snapshot size limit
 
 Each snapshot uploaded to Argos is limited to **50 MB**. This applies to every artifact type — a screenshot, a [non-image snapshot](#compare-non-image-files), or a [Playwright trace](playwright.md). Files larger than 50 MB are skipped and won't appear in your build.
+
+There is no limit on the width or the height of a screenshot. Above about 130 million pixels, such as 1280 pixels wide by 100,000 tall, Argos reports the screenshot as changed without showing what changed.
 
 A build is also limited to **5,000 screenshots**. Beyond that, the upload is rejected with an error — use [parallel mode](../learn/how-to-guides/ci-pipelines/parallel-testing-sharding.md) to split a larger test suite across several uploads.
 
@@ -674,9 +678,10 @@ Pipe the output to a tool such as `jq` to read a field:
 argos build get 72652 --project team/project --json | jq -r '.status'
 ```
 
-Every command exits with `0` when it succeeds and `1` when anything fails: an invalid flag or argument, missing or rejected credentials, an API error, or a network error. Error messages go to standard error, so standard output only holds the result. Two cases are worth knowing in a script:
+Every command exits with `0` when it succeeds and `1` when anything fails: an invalid flag or argument, missing or rejected credentials, an API error, or a network error. Error messages go to standard error, so standard output only holds the result. Three cases are worth knowing in a script:
 
 - While Argos is still processing a build, `build snapshots --json` exits with `1` and "Build #\<number> is still processing". Without `--json`, it prints the same message and exits with `0`. Wait until `build get` no longer reports a `pending` or `progress` `status`, then try again.
+- `upload` exits with `0` once the screenshots are uploaded, even if Argos then finds changes: the comparison runs afterwards. To block a merge on visual changes, require the [Argos status check](../learn/integrations/github-integration.md#commit-status-states). In a script, poll `build get --json` until its `status` is no longer `pending` or `progress`.
 - `upload --ignore-upload-failures` exits with `0` even when the upload fails. See [Retries and failed uploads](#retries-and-failed-uploads).
 
 ### Managing your session

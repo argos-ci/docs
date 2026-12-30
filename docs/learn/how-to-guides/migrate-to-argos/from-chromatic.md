@@ -25,6 +25,10 @@ Both select baselines automatically and gate the pull request, so the review wor
 | TurboSnap (`--only-changed`)                       | [`vitest --changed` + subset builds](../../../sdks-reference/storybook.md#capture-only-changed-stories) / [sharding](../ci-pipelines/parallel-testing-sharding.md) |
 | Modes (viewports, themes, globals)                 | [Storybook story modes](../visual-coverage/storybook-story-modes.md)             |
 | `isChromatic()` from `chromatic/isChromatic`       | [`isArgos()`](../../../sdks-reference/storybook.md#detect-an-argos-capture) from `@argos-ci/storybook` |
+| `disableSnapshot`                                  | [Story tags](../../../sdks-reference/storybook.md#choose-which-stories-are-captured) |
+| `delay`                                            | No equivalent: wait for the element or the state you need in the `play` function  |
+| `pauseAnimationAtEnd`                              | Automatic: CSS animations that end are captured in their final state              |
+| `viewport: { width, height }` in a mode            | A named viewport from `parameters.viewport.options`, or a number for the width: Argos ignores a raw size. See [Viewports](../../../sdks-reference/storybook.md#viewports) |
 | Publish Storybook (`chromatic` hosting + permalinks) | `argos deploy ./storybook-static` → [Deployments](../../deployments/)          |
 | `@chromatic-com/playwright` + `--playwright`       | `@argos-ci/playwright` reporter + `argosScreenshot`                              |
 | `@chromatic-com/cypress` + `--cypress`             | `@argos-ci/cypress` + `cy.argosScreenshot`                                       |
@@ -35,6 +39,8 @@ Both select baselines automatically and gate the pull request, so the review wor
 {% stepper %}
 {% step %}
 ### Remove the Chromatic packages
+
+To compare both tools first, skip this step: see [Can I run Argos and Chromatic side by side?](#frequently-asked-questions)
 
 ```bash
 npm uninstall chromatic @chromatic-com/storybook
@@ -238,6 +244,16 @@ Call it while the story renders, in a decorator, a loader or a component. With T
 </details>
 
 ## Frequently asked questions
+
+<details>
+
+<summary>Can I run Argos and Chromatic side by side?</summary>
+
+Yes. Skip the first step and run both in your CI: each one posts its own check on the pull request. Remove the Chromatic packages once Argos has a baseline and your team is happy with it.
+
+Argos reads the `chromatic` parameters of a story as long as it has no `argos` ones. Adding `parameters.argos` changes nothing for Chromatic. `isChromatic()` stays `false` in an Argos capture, so check `isArgos()` too.
+
+</details>
 
 <details>
 
