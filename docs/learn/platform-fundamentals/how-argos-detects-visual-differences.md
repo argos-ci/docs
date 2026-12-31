@@ -182,6 +182,20 @@ await argosScreenshot(page, "revenue-chart", { diff: "relaxed" });
 
 Each SDK reference documents the option: [Playwright](../../sdks-reference/playwright.md#argosscreenshothandler-name-options), [Cypress](../../sdks-reference/cypress.md#api-overview), [Puppeteer](../../sdks-reference/puppeteer.md#api-overview), [Vitest](../../sdks-reference/vitest.md#api-overview) and [Storybook](../../sdks-reference/storybook.md#diff-settings). [WebdriverIO](../../sdks-reference/webdriverio.md) has no per-screenshot option. To set it for every screenshot of an upload, pass `diff` to the Playwright reporter or the Vitest or Storybook plugin, or use the [CLI](../../sdks-reference/argos-command-line-interface-cli.md#uploading-from-ci)'s `--diff` flag or the `ARGOS_DIFF` environment variable, which take a preset name or custom detectors as JSON. It applies to each screenshot that doesn't set its own, and wins over the project's setting too. When you upload through the [API](https://argos-ci.com/docs/api-reference), each screenshot of `PUT /builds/{id}` takes `diff`.
 
+#### Try diff settings before you set them
+
+Compare two builds on your machine with the [CLI's `diff` command](../../sdks-reference/argos-command-line-interface-cli.md#comparing-screenshots-locally), without uploading anything. Download a build and one it can be compared with, then run `diff` with each setting you consider:
+
+```bash
+argos build download 41 --output ./build-41
+argos build download 42 --output ./build-42
+
+argos diff ./build-41 ./build-42 --diff tolerant
+argos diff ./build-41 ./build-42 --diff '{"detectors":[{"colorThreshold":0.1,"minDiffArea":"50px"}]}'
+```
+
+The result lists the screenshots each setting reports, with the detectors that fired. The settings give the same result once you set them on Argos. Downloaded screenshots don't carry the `diff` or the `baseName` your SDK set, so every screenshot is compared with the settings you pass, and with the one of the same name.
+
 #### See which settings a screenshot used
 
 When a screenshot isn't compared with `standard`, the [build page](../review-workflow/review-a-build.md) sidebar shows a chip such as **Diff: Sensitive**, or **Diff: Custom** for custom detectors. Hover it to see whether the SDK or the project set it, and the detectors of a preset.

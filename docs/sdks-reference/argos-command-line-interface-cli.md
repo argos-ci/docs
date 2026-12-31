@@ -72,6 +72,8 @@ Two read-only commands are the exception: `project contributor list` and `review
 
 `baseline download` is the opposite exception: it only accepts a project API key, and reads that API key's project. It looks the baseline up the way an upload does, so the API key needs both **Read projects** and **Upload builds**: use **Standard**, or pick both under **Advanced**.
 
+[`diff`](#comparing-screenshots-locally) and [`docs search`](#searching-the-documentation) need no API key.
+
 Tell the two apart by their prefix: a project API key starts with `argos_`, a personal API key with `arp_`. Both are 40 characters long. See [Authentication](https://argos-ci.com/docs/api-reference/authentication) in the API reference for every kind of API key and token, and the endpoints each one reaches.
 
 To create a personal API key manually, go to your personal account settings, open **API keys**, then select **Create API key**.
@@ -96,6 +98,7 @@ Run `argos <command> --help` for a command's exact arguments, flags, and default
 | `build download <buildReference>`          | Download the screenshots a build captured.                          |
 | `build subscribe \| unsubscribe`           | Follow or stop following a build's notifications.                   |
 | `baseline download`                        | Download the screenshots of a project's latest baseline.            |
+| `diff <baseline> <screenshots>`            | Compare screenshots on your machine, without uploading them.        |
 | `test list`                                | List a project's snapshot tests, flakiest first.                      |
 | `test get <testId>`                        | Fetch a snapshot test with its flakiness metrics.                     |
 | `test changes <testId>`                    | List a snapshot test's distinct changes, most frequent first.         |
@@ -449,6 +452,55 @@ With `--json`, both commands print `{ "build", "directory", "files" }`. `build` 
 ARGOS_TOKEN=<project-api-key> argos baseline download --build-name storybook --json
 ```
 
+### Comparing screenshots locally
+
+`diff` compares screenshots with a baseline on your machine, with the engine and the [diff settings](../learn/platform-fundamentals/how-argos-detects-visual-differences.md#diff-settings) Argos uses. It uploads nothing and needs no API key. Use it to see what changed before you upload, or to [try other diff settings](../learn/platform-fundamentals/how-argos-detects-visual-differences.md#try-diff-settings-before-you-set-them). It needs `@argos-ci/cli` 7.5.0 or later.
+
+Pass the baseline first, then the screenshots, as two directories or two images:
+
+```bash
+argos diff ./argos-baseline ./screenshots
+argos diff before.png after.png
+```
+
+It lists the screenshots that changed, with the share of the image that changed and the [detectors](../learn/platform-fundamentals/how-argos-detects-visual-differences.md#detectors) that fired, then the added and removed ones:
+
+```
+Compared 3 screenshots with "standard"
+Changed (1):
+  nested/small.png (0.04% changed; detector 1)
+Added (1):
+  new.png
+Removed (1):
+  old.png
+Unchanged: 2
+```
+
+**Pairing** follows the rules of a build. Files are paired by their path inside each directory, so pass the directory you give `argos upload`. When an SDK took the screenshots, its [fallback baselines](../learn/how-to-guides/visual-coverage/fallback-baselines.md) apply. Failure screenshots are not compared. `--files` and `--ignore` select the images in both directories, [as in `upload`](#choose-the-files-to-upload).
+
+**`--diff`**, or `ARGOS_DIFF`, sets the diff settings: a preset name or custom detectors as JSON, `standard` by default. The command doesn't read your project's **Diff sensitivity** setting, so pass it here if you changed it. A screenshot whose SDK set `diff` keeps its own settings.
+
+**`-o, --output`** writes a mask of the changed pixels for each changed screenshot, to a directory that is empty or doesn't exist yet.
+
+**`--json`** prints `{ "baseline", "screenshots", "diff", "output", "results" }`. Each entry of `results` has:
+
+- `name`, and the paths of its `baseline` and `screenshot`. One of them is `null` for an added or a removed screenshot.
+- `status`: `changed`, `unchanged`, `added`, `removed` or `failure`.
+- `diff`: the settings it was compared with.
+- `score`: the share of the image that changed, from 0 to 1.
+- `detectors`: for each detector, in the order of the settings, whether it `reported` a change and its `score`.
+- `mask`: the path of its mask, with `--output`.
+
+`diff`, `score` and `detectors` are `null` for a screenshot that wasn't compared.
+
+The command exits with `0` whether or not screenshots changed. To fail a script on a change, read the statuses:
+
+```bash
+argos diff ./argos-baseline ./screenshots --json | jq -e 'all(.results[]; .status != "changed")'
+```
+
+The diff engine is a native module that runs on macOS, Windows (x64) and Linux with glibc. On other systems, such as Alpine Linux, `diff` fails with a message that says so, and every other command works.
+
 ### Reviewing and commenting
 
 Every command in this group acts as a user, so they all require a [personal API key](#project-api-keys-and-personal-api-keys).
@@ -670,7 +722,7 @@ With `--json`, a command prints the objects the API returned, as is, as indented
 | `build list`      | An array of builds         | [List a project's builds](https://argos-ci.com/docs/api-reference/reference/visual-testing/builds#get-projects-owner-project-builds)                   |
 | `build snapshots` | An array of snapshot diffs | [List a build's screenshot diffs](https://argos-ci.com/docs/api-reference/reference/visual-testing/builds#get-projects-owner-project-builds-buildnumber-diffs) |
 
-`build list` and the other list commands print the results of every page they fetch, up to `--limit` (see [Paginated lists](#paginated-lists)), as a single array without the API's `pageInfo`. `build snapshots` prints every diff of the build. `build download`, `baseline download`, and `docs search` print their own shape, described in their sections. `upload` and `deploy` take no `--json`: they print the URL of the build or deployment.
+`build list` and the other list commands print the results of every page they fetch, up to `--limit` (see [Paginated lists](#paginated-lists)), as a single array without the API's `pageInfo`. `build snapshots` prints every diff of the build. `build download`, `baseline download`, `diff`, and `docs search` print their own shape, described in their sections. `upload` and `deploy` take no `--json`: they print the URL of the build or deployment.
 
 Pipe the output to a tool such as `jq` to read a field:
 
