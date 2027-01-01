@@ -6,7 +6,7 @@ description: >-
 
 # MCP server tools
 
-The [Argos MCP server](mcp-server.md) exposes 118 tools. Each tool is an operation of the [Argos REST API](https://argos-ci.com/docs/api-reference) that a personal API key or an OAuth token can call, named after the operation's `operationId`, with the same parameters and permissions. Operations only a project API key can call, such as uploading a build, are not tools.
+The [Argos MCP server](mcp-server.md) exposes 119 tools. Each tool is an operation of the [Argos REST API](https://argos-ci.com/docs/api-reference) that a personal API key or an OAuth token can call, named after the operation's `operationId`, with the same parameters and permissions. Operations only a project API key can call, such as uploading a build, are not tools.
 
 {% hint style="info" %}
 This list is generated from the [OpenAPI specification](https://api.argos-ci.com/v2/openapi.yaml), which marks every operation exposed as a tool with `x-gitbook-mcp: true`. Select a tool to see its parameters and response in the API reference.
@@ -23,13 +23,14 @@ Each table lists:
 
 ### Builds
 
-| Tool                                                                                                                                                        | Description                     | Type        | Scope            |
-| ----------------------------------------------------------------------------------------------------------------------------------------------------------- | ------------------------------- | ----------- | ---------------- |
-| [`listBuilds`](https://argos-ci.com/docs/api-reference/reference/visual-testing/builds#get-projects-owner-project-builds)                                   | List a project's builds         | Read        | `projects:read`  |
-| [`getBuild`](https://argos-ci.com/docs/api-reference/reference/visual-testing/builds#get-projects-owner-project-builds-buildnumber)                         | Get a build                     | Read        | `projects:read`  |
-| [`listBuildDiffs`](https://argos-ci.com/docs/api-reference/reference/visual-testing/builds#get-projects-owner-project-builds-buildnumber-diffs)             | List a build's screenshot diffs | Read        | `projects:read`  |
-| [`subscribeBuild`](https://argos-ci.com/docs/api-reference/reference/visual-testing/builds#post-projects-owner-project-builds-buildnumber-subscription)     | Subscribe to a build            | Write       | `comments:write` |
-| [`unsubscribeBuild`](https://argos-ci.com/docs/api-reference/reference/visual-testing/builds#delete-projects-owner-project-builds-buildnumber-subscription) | Unsubscribe from a build        | Destructive | `comments:write` |
+| Tool                                                                                                                                                        | Description                      | Type        | Scope            |
+| ----------------------------------------------------------------------------------------------------------------------------------------------------------- | -------------------------------- | ----------- | ---------------- |
+| [`listBuilds`](https://argos-ci.com/docs/api-reference/reference/visual-testing/builds#get-projects-owner-project-builds)                                   | List a project's builds          | Read        | `projects:read`  |
+| [`getBuild`](https://argos-ci.com/docs/api-reference/reference/visual-testing/builds#get-projects-owner-project-builds-buildnumber)                         | Get a build                      | Read        | `projects:read`  |
+| [`getBuildSummary`](https://argos-ci.com/docs/api-reference/reference/visual-testing/builds#get-projects-owner-project-builds-buildnumber-summary)          | Get a compact summary of a build | Read        | `projects:read`  |
+| [`listBuildDiffs`](https://argos-ci.com/docs/api-reference/reference/visual-testing/builds#get-projects-owner-project-builds-buildnumber-diffs)             | List a build's screenshot diffs  | Read        | `projects:read`  |
+| [`subscribeBuild`](https://argos-ci.com/docs/api-reference/reference/visual-testing/builds#post-projects-owner-project-builds-buildnumber-subscription)     | Subscribe to a build             | Write       | `comments:write` |
+| [`unsubscribeBuild`](https://argos-ci.com/docs/api-reference/reference/visual-testing/builds#delete-projects-owner-project-builds-buildnumber-subscription) | Unsubscribe from a build         | Destructive | `comments:write` |
 
 ### Reviews
 
