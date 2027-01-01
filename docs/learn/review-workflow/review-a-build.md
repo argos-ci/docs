@@ -132,7 +132,7 @@ The **Display settings** button, next to the view menu, holds what you set once 
 
 The bar under the snapshot starts with the tools that point at the changes:
 
-* **Changes overlay**: highlight the pixels that changed.
+* **Changes overlay**: highlight the pixels that changed or, in a text, the [words that changed](../platform-fundamentals/how-argos-detects-visual-differences.md#changed-words).
 * **Layout shift**: when content moved, line up the two screenshots so it sits side by side. See [Layout shifts](../platform-fundamentals/how-argos-detects-visual-differences.md#layout-shifts).
 * **Previous change**, **Highlight changes** and **Next change**: go from one change to the next, or flash them all.
 
