@@ -17,6 +17,7 @@ Every agent feature is available on every plan, including the free [Hobby plan](
 ### Where to start
 
 - To review builds with an AI agent in a pull request, follow the [Review builds with AI agents](../learn/review-workflow/review-builds-with-ai-agents.md) guide — it combines the CLI and agent skills.
+- To have the agent that changed your UI tell reviewers why each snapshot changed, follow [Explain changes with AI agents](../learn/review-workflow/explain-changes-with-ai-agents.md).
 - To let an agent track down what makes a screenshot unstable, follow [Fix flaky tests with AI agents](../learn/reliability-and-flakiness/fix-flaky-tests-with-ai-agents.md).
 - To let an agent find why CI got slower, or fix a flaky Playwright or Vitest test, connect it to the [MCP server](mcp-server.md) or the [CLI](../sdks-reference/argos-command-line-interface-cli.md#reading-test-insights): both read [Test insights](../learn/test-balancing/test-insights.md).
 - To let an agent create and test automations, such as a Slack post when a build needs review, follow [Build automations with AI agents](../learn/automations/build-automations-with-ai-agents.md).

@@ -6,7 +6,7 @@ description: >-
 
 # MCP server tools
 
-The [Argos MCP server](mcp-server.md) exposes 119 tools. Each tool is an operation of the [Argos REST API](https://argos-ci.com/docs/api-reference) that a personal API key or an OAuth token can call, named after the operation's `operationId`, with the same parameters and permissions. Operations only a project API key can call, such as uploading a build, are not tools.
+The [Argos MCP server](mcp-server.md) exposes 123 tools. Each tool is an operation of the [Argos REST API](https://argos-ci.com/docs/api-reference) that a personal API key or an OAuth token can call, named after the operation's `operationId`, with the same parameters and permissions. Operations only a project API key can call, such as uploading a build, are not tools.
 
 {% hint style="info" %}
 This list is generated from the [OpenAPI specification](https://api.argos-ci.com/v2/openapi.yaml), which marks every operation exposed as a tool with `x-gitbook-mcp: true`. Select a tool to see its parameters and response in the API reference.
@@ -34,14 +34,18 @@ Each table lists:
 
 ### Reviews
 
-| Tool                                                                                                                                                                | Description                           | Type        | Scope           |
-| ------------------------------------------------------------------------------------------------------------------------------------------------------------------- | ------------------------------------- | ----------- | --------------- |
-| [`listReviews`](https://argos-ci.com/docs/api-reference/reference/visual-testing/reviews#get-projects-owner-project-builds-buildnumber-reviews)                     | List the reviews submitted on a build | Read        | `projects:read` |
-| [`createReview`](https://argos-ci.com/docs/api-reference/reference/visual-testing/reviews#post-projects-owner-project-builds-buildnumber-reviews)                   | Create a review on a build            | Write       | `reviews:write` |
-| [`listBuildReviewers`](https://argos-ci.com/docs/api-reference/reference/visual-testing/reviews#get-projects-owner-project-builds-buildnumber-reviewers)            | List a build's requested reviewers    | Read        | `projects:read` |
-| [`addBuildReviewers`](https://argos-ci.com/docs/api-reference/reference/visual-testing/reviews#post-projects-owner-project-builds-buildnumber-reviewers)            | Request reviewers on a build          | Write       | `reviews:write` |
-| [`removeBuildReviewers`](https://argos-ci.com/docs/api-reference/reference/visual-testing/reviews#delete-projects-owner-project-builds-buildnumber-reviewers)       | Cancel review requests on a build     | Destructive | `reviews:write` |
-| [`dismissReview`](https://argos-ci.com/docs/api-reference/reference/visual-testing/reviews#post-projects-owner-project-builds-buildnumber-reviews-reviewid-dismiss) | Dismiss a submitted review on a build | Destructive | `reviews:write` |
+| Tool                                                                                                                                                                             | Description                                | Type        | Scope            |
+| -------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- | ------------------------------------------ | ----------- | ---------------- |
+| [`listReviews`](https://argos-ci.com/docs/api-reference/reference/visual-testing/reviews#get-projects-owner-project-builds-buildnumber-reviews)                                  | List the reviews submitted on a build      | Read        | `projects:read`  |
+| [`createReview`](https://argos-ci.com/docs/api-reference/reference/visual-testing/reviews#post-projects-owner-project-builds-buildnumber-reviews)                                | Create a review on a build                 | Write       | `reviews:write`  |
+| [`listBuildReviewers`](https://argos-ci.com/docs/api-reference/reference/visual-testing/reviews#get-projects-owner-project-builds-buildnumber-reviewers)                         | List a build's requested reviewers         | Read        | `projects:read`  |
+| [`addBuildReviewers`](https://argos-ci.com/docs/api-reference/reference/visual-testing/reviews#post-projects-owner-project-builds-buildnumber-reviewers)                         | Request reviewers on a build               | Write       | `reviews:write`  |
+| [`removeBuildReviewers`](https://argos-ci.com/docs/api-reference/reference/visual-testing/reviews#delete-projects-owner-project-builds-buildnumber-reviewers)                    | Cancel review requests on a build          | Destructive | `reviews:write`  |
+| [`dismissReview`](https://argos-ci.com/docs/api-reference/reference/visual-testing/reviews#post-projects-owner-project-builds-buildnumber-reviews-reviewid-dismiss)              | Dismiss a submitted review on a build      | Destructive | `reviews:write`  |
+| [`listBuildExplanations`](https://argos-ci.com/docs/api-reference/reference/visual-testing/reviews#get-projects-owner-project-builds-buildnumber-explanations)                   | List the explanations of a build's changes | Read        | `projects:read`  |
+| [`createBuildExplanation`](https://argos-ci.com/docs/api-reference/reference/visual-testing/reviews#post-projects-owner-project-builds-buildnumber-explanations)                 | Explain changes of a build                 | Write       | `comments:write` |
+| [`updateBuildExplanation`](https://argos-ci.com/docs/api-reference/reference/visual-testing/reviews#patch-projects-owner-project-builds-buildnumber-explanations-explanationid)  | Update an explanation of a build's changes | Write       | `comments:write` |
+| [`deleteBuildExplanation`](https://argos-ci.com/docs/api-reference/reference/visual-testing/reviews#delete-projects-owner-project-builds-buildnumber-explanations-explanationid) | Delete an explanation of a build's changes | Destructive | `comments:write` |
 
 ### Snapshot tests
 
