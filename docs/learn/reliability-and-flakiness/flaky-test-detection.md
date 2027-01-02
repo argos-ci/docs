@@ -10,10 +10,9 @@ Argos flags unstable snapshots so you can decide with confidence. The build revi
 
 ### See flakiness in your build review
 
-1. Open a build in Argos and select a changed snapshot.
-2. Open the **Snapshot** tab of the right sidebar.
-3. Read the **Change** section: **Occurrences** counts the auto-approved builds that showed this exact change in the last seven days. Above one, Argos calls the change flaky and safe to ignore.
-4. Read the **Snapshot insights** section: the flakiness score of the snapshot, with the builds, changes, stability, and consistency behind it.
+1. Open a build in Argos and select a changed snapshot. The right sidebar is about that snapshot.
+2. Read the **Change** section: **Occurrences** counts the auto-approved builds that showed this exact change in the last seven days. Above one, Argos calls the change flaky and safe to ignore.
+3. Read the **Snapshot insights** section: the flakiness score of the snapshot, with the builds, changes, stability, and consistency behind it.
 
 ### Explore the snapshot page
 
