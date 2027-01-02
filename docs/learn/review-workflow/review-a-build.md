@@ -82,7 +82,7 @@ In an [orphan build](../platform-fundamentals/baseline-build.md#orphan-builds), 
 
 The **Display options** button, next to the filter button above the snapshot list, changes how the snapshot list is laid out. Your choices are kept in your browser and apply to every build.
 
-* **Group by**: **Status**, the default, lists snapshots in one section per status, changes first. **Test** lists them in one section per test.
+* **Group by**: **Status**, the default, lists snapshots in one section per status, changes first. **Test** lists them in one section per test. **Explanation** lists the changes by what [explains them](explain-changes-with-ai-agents.md): unexpected, unsure, without an explanation, then expected. It is there when the build has explanations.
 * **Show**: **Screenshots** shows a thumbnail of each snapshot. **Names** shows a compact list of their names, to scan a large build at a glance.
 
 Switching either option keeps the snapshot you are reviewing open and in view.
@@ -143,6 +143,10 @@ The rest of the bar is for your verdict: comment, ignore the change, reject it o
 When a test gives a screenshot a description, it appears at the top of the **Snapshot** tab in the right sidebar, in a **Description** panel above **Metadata**. Line breaks are kept, and URLs and `#123` references to your repository are linked.
 
 To add one, pass the `description` option to the screenshot function of [Playwright](../../sdks-reference/playwright.md#api-overview), [Puppeteer](../../sdks-reference/puppeteer.md#api-overview), [Cypress](../../sdks-reference/cypress.md#api-overview) or [Vitest](../../sdks-reference/vitest.md#api-overview), or set `description` in the [screenshot metadata](../../sdks-reference/screenshot-metadata.md#description) of a CLI upload.
+
+### Read why a snapshot changed
+
+When a coding agent [explained the changes](explain-changes-with-ai-agents.md) of the build, the sidebar says why the snapshot changed, and whether the change is expected. The overview lists every explanation, and approves the changes of an expected one together.
 
 ### Review similar changes together
 

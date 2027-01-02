@@ -26,6 +26,7 @@
   * [Summary checks](learn/review-workflow/summary-checks.md)
   * [Tags](learn/review-workflow/tags.md)
   * [Review builds with AI agents](learn/review-workflow/review-builds-with-ai-agents.md "AI agents")
+  * [Explain changes with AI agents](learn/review-workflow/explain-changes-with-ai-agents.md)
 * [Automations](learn/automations/README.md)
   * [Triggers and conditions](learn/automations/triggers-and-conditions.md)
   * [Steps](learn/automations/steps.md)

@@ -13,7 +13,7 @@ By default, ask the agent to summarize the visual changes first. If you want it 
 * A pull request with an Argos build.
 * The [Argos CLI](../../sdks-reference/argos-command-line-interface-cli.md).
 * The [Argos agent skills](../../agents/agent-skills.md), when your assistant supports skills.
-* An Argos [project API key](../account-and-access/project-api-keys.md) with the **Read projects** permission, to read build data with `build get` and `build snapshots`.
+* An Argos [project API key](../account-and-access/project-api-keys.md) with the **Read projects** permission, to read build data with `build summary` and `build snapshots`.
 * A personal API key or an `argos login` session to create a build review, only if you want the agent to approve or request changes.
 
 ### Quick start
@@ -72,7 +72,7 @@ The button is there when you are signed in and the build can be reviewed.
 
 The agent will inspect the pull request, find the Argos build from the pull request status check or Argos comment, and use Argos build data to understand the visual changes.
 
-It should first summarize what changed visually. Then it compares the screenshots with the pull request intent.
+It should first summarize what changed visually. Then it compares the screenshots with the pull request intent. When the changes come with [explanations](explain-changes-with-ai-agents.md), it checks them against the screenshots and the code.
 
 When the screenshots match the pull request intent, the agent can suggest approving the build. When they reveal a regression, it can suggest requesting changes and explain which snapshots are affected.
 

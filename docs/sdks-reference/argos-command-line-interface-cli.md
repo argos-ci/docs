@@ -66,7 +66,7 @@ Do not use `argos login` in CI. CI uploads should use `ARGOS_TOKEN` or [GitHub O
 
 #### Project API keys and personal API keys
 
-Uploads and read-only commands (`build list`, `build get`, `build snapshots`, `build download`, `test list`, `test get`, `test changes`, `change list`, `project get`, `project deployments`, `project domain get`, `media list`, `media get`, `media versions`, `test-insights`, `test-run list`, `test-case list`, `test-case variants`, `test-case get`, `test-case runs`) work with a **project API key** that has the matching [permissions](../learn/account-and-access/project-api-keys.md#permissions): **Upload builds** for uploads (and **Upload deployments** for `deploy`), **Read projects** for read-only commands, and the media permissions for `media` commands. The default, **Standard**, includes them all. Anything attributed to a user requires a **personal API key**, because the action is checked against that user's permissions: submitting or dismissing a review, requesting reviewers, posting comments (on builds, tests, and media alike), ignoring a change, resolving a test, configuring a project, and administering a team.
+Uploads and read-only commands (`build list`, `build get`, `build summary`, `build snapshots`, `build download`, `explanation list`, `test list`, `test get`, `test changes`, `change list`, `project get`, `project deployments`, `project domain get`, `media list`, `media get`, `media versions`, `test-insights`, `test-run list`, `test-case list`, `test-case variants`, `test-case get`, `test-case runs`) work with a **project API key** that has the matching [permissions](../learn/account-and-access/project-api-keys.md#permissions): **Upload builds** for uploads (and **Upload deployments** for `deploy`), **Read projects** for read-only commands, and the media permissions for `media` commands. The default, **Standard**, includes them all. Anything attributed to a user requires a **personal API key**, because the action is checked against that user's permissions: submitting or dismissing a review, requesting reviewers, posting comments (on builds, tests, and media alike), explaining changes, ignoring a change, resolving a test, configuring a project, and administering a team.
 
 Two read-only commands are the exception: `project contributor list` and `review reviewer list` return users, so they need a personal API key to resolve them against. A project API key carries no identity.
 
@@ -94,6 +94,7 @@ Run `argos <command> --help` for a command's exact arguments, flags, and default
 | `deploy [directory]`                       | Deploy a static build, or link a deployment hosted elsewhere.       |
 | `build list`                               | List a project's builds, most recent first.                         |
 | `build get <buildReference>`               | Fetch a build's status, branch, commit, stats, and URL.             |
+| `build summary <buildReference>`           | Summarize what changed in a build, similar changes together.        |
 | `build snapshots <buildReference>`         | Fetch a build's snapshot diffs, with flakiness data on each.        |
 | `build download <buildReference>`          | Download the screenshots a build captured.                          |
 | `build subscribe \| unsubscribe`           | Follow or stop following a build's notifications.                   |
@@ -113,6 +114,8 @@ Run `argos <command> --help` for a command's exact arguments, flags, and default
 | `review create \| list \| dismiss`         | Submit, list, and dismiss reviews on a build.                       |
 | `review reviewer list \| add \| remove`    | List, request, and cancel review requests on a build.               |
 | `comment <subcommand>`                     | List, post, and act on the comments on a build.                     |
+| `explanation list`                         | List why the snapshots of a build changed.                          |
+| `explanation create \| update \| delete`   | Explain why snapshots changed, next to their diffs.                 |
 | `test comment <subcommand>`                | The same, on the comments on a snapshot test.                         |
 | `project get \| update`                    | Read a project's settings, and change them one flag at a time.      |
 | `project transfer`                         | Move a project to another account.                                  |
@@ -315,8 +318,16 @@ argos build list --branch main --limit 10
 A `<buildReference>` is a build number or a full Argos build URL; with a number, add `--project team/project`, since a URL already carries it.
 
 ```bash
+argos build summary https://app.argos-ci.com/team/project/builds/72652
+```
+
+`build summary` is the place to start: in one request, it says what changed in the build and where to look. It lists the changes that look alike together, with the images of one of them, and for each diff where it changed, its text diff and its flakiness. It also names an earlier build of the branch with exactly the same changes, with its reviews, and what differs in how the screenshots were captured, such as a new browser version. It returns 20 groups of changes: pass `--limit` for more.
+
+`build get` and `build snapshots` go into the details:
+
+```bash
 argos build get https://app.argos-ci.com/team/project/builds/72652
-argos build snapshots 72652 --project team/project --needs-review --json
+argos build snapshots https://app.argos-ci.com/team/project/builds/72652 --needs-review --json
 ```
 
 `build get` returns the build's status, branch, commit, stats, and URL. `build snapshots` returns its diffs — each with a status, score, diff mask URL, baseline file, current file, and the metadata your SDK provided. Add `--needs-review` to get only the diffs awaiting a decision. See [JSON output and exit codes](#json-output-and-exit-codes) for the schemas of their `--json` output.
@@ -503,7 +514,7 @@ The diff engine is a native module that runs on macOS, Windows (x64) and Linux w
 
 ### Reviewing and commenting
 
-Every command in this group acts as a user, so they all require a [personal API key](#project-api-keys-and-personal-api-keys).
+The commands in this group act as a user, so they require a [personal API key](#project-api-keys-and-personal-api-keys), except `explanation list`.
 
 ```bash
 argos review create <buildReference> --event approve
@@ -534,6 +545,30 @@ argos review reviewer remove <buildReference> <userId>
 ```
 
 User ids come from `argos account member list --json` or `argos whoami --json`. You cannot request yourself.
+
+#### Explaining changes
+
+`explanation` tells reviewers [why the snapshots of a build changed](../learn/review-workflow/explain-changes-with-ai-agents.md). Write one explanation per cause, covering every diff it accounts for:
+
+```bash
+argos explanation create <buildReference> --verdict expected \
+  --reason "The card padding goes from 12px to 16px." \
+  --diff <screenshotDiffId> <screenshotDiffId>
+argos explanation list <buildReference> --json
+```
+
+`--verdict` is one of `expected`, `unexpected`, or `unsure`. `--reason` is plain text, 1,000 characters at most. `--diff` takes the `id` of up to 1,000 added, changed or removed snapshots, from `build summary` or `build snapshots`.
+
+`explanation list` also returns the changes no explanation covers, in `unexplainedScreenshotDiffIds`. That list is empty too when the build has no explanation at all. A project API key is enough to read it.
+
+`update` and `delete` are for the author, on the build the explanation was written on, its `buildNumber`:
+
+```bash
+argos explanation update <buildReference> <explanationId> --verdict unsure
+argos explanation delete <buildReference> <explanationId>
+```
+
+#### Following a build or a snapshot test
 
 To follow a build or a snapshot test without commenting on it, subscribe to its notifications. Unsubscribing is recorded as intentional, so Argos won't subscribe you again automatically:
 
@@ -720,6 +755,7 @@ With `--json`, a command prints the objects the API returned, as is, as indented
 | ----------------- | -------------------------- | ------------------------------------------------------------------------------------------------------------------------------------------------------ |
 | `build get`       | A build                    | [Get a build](https://argos-ci.com/docs/api-reference/reference/visual-testing/builds#get-projects-owner-project-builds-buildnumber)                   |
 | `build list`      | An array of builds         | [List a project's builds](https://argos-ci.com/docs/api-reference/reference/visual-testing/builds#get-projects-owner-project-builds)                   |
+| `build summary`   | What changed in a build    | [Get a compact summary of a build](https://argos-ci.com/docs/api-reference/reference/visual-testing/builds#get-projects-owner-project-builds-buildnumber-summary) |
 | `build snapshots` | An array of snapshot diffs | [List a build's screenshot diffs](https://argos-ci.com/docs/api-reference/reference/visual-testing/builds#get-projects-owner-project-builds-buildnumber-diffs) |
 
 `build list` and the other list commands print the results of every page they fetch, up to `--limit` (see [Paginated lists](#paginated-lists)), as a single array without the API's `pageInfo`. `build snapshots` prints every diff of the build. `build download`, `baseline download`, `diff`, and `docs search` print their own shape, described in their sections. `upload` and `deploy` take no `--json`: they print the URL of the build or deployment.
@@ -817,6 +853,7 @@ The [`argos-javascript`](https://github.com/argos-ci/argos-javascript) repositor
 
 * [`argos-cli`](https://github.com/argos-ci/argos-javascript/tree/main/skills/argos-cli): use Argos CLI commands, flags, authentication, and output formats.
 * [`argos-pr-review`](https://github.com/argos-ci/argos-javascript/tree/main/skills/argos-pr-review): review a pull request with an Argos build as visual evidence.
+* [`argos-explain-changes`](https://github.com/argos-ci/argos-javascript/tree/main/skills/argos-explain-changes): explain why the snapshots of a build changed, next to the diffs.
 * [`argos-upload`](https://github.com/argos-ci/argos-javascript/tree/main/skills/argos-upload): share a screenshot or a screen recording by link, and embed it in a pull request.
 * [`argos-automation`](https://github.com/argos-ci/argos-javascript/tree/main/skills/argos-automation): build an automation end to end. See [Build automations with AI agents](../learn/automations/build-automations-with-ai-agents.md).
 
