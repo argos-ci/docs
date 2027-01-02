@@ -11,7 +11,7 @@ When a build detects visual changes, the build page is where your team decides w
 
 Every reviewer's decision counts on its own, so a build reflects your whole team's input rather than just the last person to weigh in.
 
-![The build review page with the baseline and changes panes and the reviewers sidebar](../../.gitbook/assets/review-build-overview.png)
+![The build review page with the snapshot list, the baseline and changes panes, and the sidebar about the snapshot](../../.gitbook/assets/review-build-overview.png)
 
 ### Open a build
 
@@ -102,6 +102,20 @@ Grouping by test lets you review a build test by test, each change next to the o
 
 Similar changes are not stacked when grouping by test: they usually come from different tests, so each snapshot is listed and reviewed on its own.
 
+#### Approve a whole group
+
+Every group with changes to review has an approve button in its header, next to its count. It marks all of them as accepted at once: every added snapshot, or every change of one test.
+
+Press `⇧` `Y` to do the same for the group of the snapshot you are reviewing.
+
+* **Only what the list shows is accepted.** Search or [filter](tags.md) the list first to accept part of a group.
+* **A rejected snapshot stays rejected.** The button then accepts the ones left to review.
+* **It can be undone.** Select **Undo** in the message that confirms it, or press `⌘` `Z` (`Ctrl` `Z` on Windows and Linux), to take the whole group back.
+
+When the list is not grouped by status, an accepted group keeps its place: select its button again to remove the marks.
+
+These are the same marks as the ones you make [one change at a time](#accept-or-reject-each-change): nothing is approved until you submit your review.
+
 ### Compare baseline and changes
 
 #### Choose a view
@@ -140,7 +154,7 @@ The rest of the bar is for your verdict: comment, ignore the change, reject it o
 
 ### Read the screenshot description
 
-When a test gives a screenshot a description, it appears at the top of the **Snapshot** tab in the right sidebar, in a **Description** panel above **Metadata**. Line breaks are kept, and URLs and `#123` references to your repository are linked.
+When a test gives a screenshot a description, it appears at the top of the right sidebar, in a **Description** panel. Line breaks are kept, and URLs and `#123` references to your repository are linked.
 
 To add one, pass the `description` option to the screenshot function of [Playwright](../../sdks-reference/playwright.md#api-overview), [Puppeteer](../../sdks-reference/puppeteer.md#api-overview), [Cypress](../../sdks-reference/cypress.md#api-overview) or [Vitest](../../sdks-reference/vitest.md#api-overview), or set `description` in the [screenshot metadata](../../sdks-reference/screenshot-metadata.md#description) of a CLI upload.
 
@@ -150,6 +164,8 @@ When the same change shows up in several screenshots of a build, Argos groups th
 
 * While the group is collapsed, accepting or rejecting the row applies to every screenshot in it.
 * Expand the group with the **N similar** button or `G` to see each screenshot and review them one by one.
+
+To accept everything in a section of the list, similar or not, see [Approve a whole group](#approve-a-whole-group).
 
 ### Follow a journey step by step
 
@@ -204,6 +220,8 @@ Press `?` on a build page to see the full list of shortcuts. The ones you'll use
 | `Space`           | Toggle fit to screen                          |
 | `L`               | Toggle the ARIA snapshot                      |
 | `Y` / `N`         | Mark a change as accepted / rejected          |
+| `⇧` `Y`           | Mark a whole group as accepted                |
+| `⌘` `Z`           | Undo the last mark                            |
 | `I`               | Ignore a flaky change                         |
 | `C`               | Toggle the comment tool                       |
 | `↵`               | Start the review from the overview            |
@@ -230,7 +248,7 @@ On the screenshot itself:
 
 The rest opens as sheets. Drag a sheet by its handle to resize it or close it:
 
-* Tap the snapshot's name in the header for the **snapshot list**: search, status chips that scroll to their group, the review progress of each group, and **Submit review** pinned at the bottom. The list opens large and goes full screen when you drag it up or tap its handle.
+* Tap the snapshot's name in the header for the **snapshot list**: search, status chips that scroll to their group, the review progress of each group with a button that [approves the whole group](#approve-a-whole-group), and **Submit review** pinned at the bottom. The list opens large and goes full screen when you drag it up or tap its handle.
 * Tap the info button for **Details**, with **Snapshot**, **Build** and **Activity** tabs: the snapshot's metadata and variants, **Ignore change**, the build, and the comments. The comment form shows **Post comment** and **Add to review** buttons, since a phone has no `Alt` key.
 * **Submit your review** shows your progress by verdict, a summary field and the **Comment**, **Reject** and **Approve** buttons, as on a computer.
 
@@ -244,14 +262,14 @@ A few tools stay on a computer: side-by-side view, the overlay color and opacity
 
 ### Request reviewers
 
-Use the **Reviewers** section to request the people you want to weigh in. It is on the overview of the build, and in the **Review** tab of the sidebar while you go through the snapshots.
+Use the **Reviewers** section to request the people you want to weigh in. It is on the [overview](#open-a-build) of the build: while you go through the snapshots, select the home button above the snapshot list to come back to it.
 
 1. In the **Reviewers** section, click the **+** button (**Add reviewer**).
 2. Search for and select one or more project members.
 
 You can request several reviewers, add or remove them at any time, and each reviewer's verdict is tracked **individually** — a new review never overwrites someone else's.
 
-![Requesting reviewers from the Reviewers section in the Review tab of the sidebar](../../.gitbook/assets/review-request-reviewers.png)
+![Requesting reviewers from the Reviewers section of the build overview](../../.gitbook/assets/review-request-reviewers.png)
 
 Each reviewer shows one of the following states:
 
@@ -288,7 +306,7 @@ As you work through a build, the **Submit review** button counts the changes you
 
 #### Accept or reject each change
 
-While you go through a build, mark each change as accepted (`Y`) or rejected (`N`). Marked changes move to the **Accepted** and **Rejected** groups of the snapshot list, and the **Submit review** button counts them. A mark only records your decision on that change: it doesn't change the build's status.
+While you go through a build, mark each change as accepted (`Y`) or rejected (`N`), or [accept a whole group](#approve-a-whole-group) at once. Marked changes move to the **Accepted** and **Rejected** groups of the snapshot list, and the **Submit review** button counts them. A mark only records your decision on that change: it doesn't change the build's status.
 
 Your marks are saved with your review when you submit it:
 
@@ -362,7 +380,7 @@ Everything on the build page updates live — comments, replies, reactions, reso
 
 **Presence dots** show who else is on the build and whether they're online, and each teammate's user card shows their role and current local time, so you know who's around before you wait on a review.
 
-Review notifications arrive as a single digest rather than one message per action. To control your own notifications for a build, use the subscribe toggle in the **Activity** section of the sidebar.
+Review notifications arrive as a single digest rather than one message per action. To control your own notifications for a build, use the subscribe toggle in the **Activity** section of its overview.
 
 ![A user card showing a teammate's role, online status, and local time](../../.gitbook/assets/review-presence-user-card.png)
 
